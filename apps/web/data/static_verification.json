@@ -1,0 +1,1014 @@
+{
+  "generatedAt": "2026-12-06T05:42:29.814Z",
+  "mode": "snapshot",
+  "results": {
+    "dec_VAP-001": {
+      "normal": {
+        "decisionId": "dec_VAP-001",
+        "verified": true,
+        "mode": "snapshot",
+        "tamper": false,
+        "root": {
+          "stored": "637a56a85390f31a763282030936e7c769d7e364914d0c1f0f559c465ef8e360",
+          "recomputed": "637a56a85390f31a763282030936e7c769d7e364914d0c1f0f559c465ef8e360",
+          "matches": true
+        },
+        "meko": {
+          "status": "unavailable",
+          "storedDigest": "1146a88b18dde093e010d4a613eb2e920b365f4a67e8ddd051ffbea8c0c7d1b3",
+          "recomputedDigest": null,
+          "matches": false,
+          "conversationId": "3e4947c94bd4e19660ab03f8582930d7",
+          "detail": "Meko is not reachable in this data mode; the PostgreSQL root was still recomputed."
+        },
+        "signature": {
+          "valid": true,
+          "publicKey": "MCowBQYDK2VwAyEA7JFxU+w29MJQUu2hC+20CrIYCxeNYjZeLyteAhSknt4=",
+          "detail": "Ed25519 signature verifies against the embedded public key."
+        },
+        "leafCount": 7,
+        "tamperedLeaf": null,
+        "firstMismatchIdx": null,
+        "checkedAt": "2026-12-06T05:42:29.787Z"
+      },
+      "tamper": {
+        "decisionId": "dec_VAP-001",
+        "verified": false,
+        "mode": "snapshot",
+        "tamper": true,
+        "root": {
+          "stored": "637a56a85390f31a763282030936e7c769d7e364914d0c1f0f559c465ef8e360",
+          "recomputed": "9bf686e35e6e5560802b711542c72fc6a891d2586285c7d313e60b4b5f18176d",
+          "matches": false
+        },
+        "meko": {
+          "status": "unavailable",
+          "storedDigest": "1146a88b18dde093e010d4a613eb2e920b365f4a67e8ddd051ffbea8c0c7d1b3",
+          "recomputedDigest": null,
+          "matches": false,
+          "conversationId": "3e4947c94bd4e19660ab03f8582930d7",
+          "detail": "Meko is not reachable in this data mode; the PostgreSQL root was still recomputed."
+        },
+        "signature": {
+          "valid": true,
+          "publicKey": "MCowBQYDK2VwAyEA7JFxU+w29MJQUu2hC+20CrIYCxeNYjZeLyteAhSknt4=",
+          "detail": "Ed25519 signature verifies against the embedded public key."
+        },
+        "leafCount": 7,
+        "tamperedLeaf": {
+          "idx": 5,
+          "agent": "gate",
+          "kind": "gate_verdict",
+          "originalHash": "e599132a4ad23fb982d7495bc1d82eda1ce537cb35ff526bbeca905fdb4162b8",
+          "tamperedHash": "0bdc6e90336141ef8b59d63c6742a0db48ca06e8929d88cca2f303e4f084dbe4",
+          "proof": {
+            "leafIndex": 5,
+            "leafHash": "e599132a4ad23fb982d7495bc1d82eda1ce537cb35ff526bbeca905fdb4162b8",
+            "root": "637a56a85390f31a763282030936e7c769d7e364914d0c1f0f559c465ef8e360",
+            "steps": [
+              {
+                "sibling": "f616c71c972ceb3ba7e93320c8a87896d0d5c1ab549967793eb342ab67675c65",
+                "side": "left"
+              },
+              {
+                "sibling": "f213a08c0b2fa65d29d125de4ecc6146d6c6ce2928d694e6e348956856819496",
+                "side": "right"
+              },
+              {
+                "sibling": "64a6e45c8180ebb205fb0ad75141a3a5d6e42b43b1834c560093b5c9108b9153",
+                "side": "left"
+              }
+            ]
+          },
+          "proofValidAgainstStoredRoot": false
+        },
+        "firstMismatchIdx": 5,
+        "checkedAt": "2026-12-06T05:42:29.794Z"
+      }
+    },
+    "dec_VAP-002": {
+      "normal": {
+        "decisionId": "dec_VAP-002",
+        "verified": true,
+        "mode": "snapshot",
+        "tamper": false,
+        "root": {
+          "stored": "c4ff5555472b5cfca37d77bf366ff08f299f75af4ebbd1d3cb990a8d32f22bf7",
+          "recomputed": "c4ff5555472b5cfca37d77bf366ff08f299f75af4ebbd1d3cb990a8d32f22bf7",
+          "matches": true
+        },
+        "meko": {
+          "status": "unavailable",
+          "storedDigest": "8aa38f60af01073a11dd69cdb6968c21eb22b18cc37f806ee36c7fbefb73a0ee",
+          "recomputedDigest": null,
+          "matches": false,
+          "conversationId": "436c3f1cf980621d079ecf6446359c14",
+          "detail": "Meko is not reachable in this data mode; the PostgreSQL root was still recomputed."
+        },
+        "signature": {
+          "valid": true,
+          "publicKey": "MCowBQYDK2VwAyEA7JFxU+w29MJQUu2hC+20CrIYCxeNYjZeLyteAhSknt4=",
+          "detail": "Ed25519 signature verifies against the embedded public key."
+        },
+        "leafCount": 7,
+        "tamperedLeaf": null,
+        "firstMismatchIdx": null,
+        "checkedAt": "2026-12-06T05:42:29.796Z"
+      },
+      "tamper": {
+        "decisionId": "dec_VAP-002",
+        "verified": false,
+        "mode": "snapshot",
+        "tamper": true,
+        "root": {
+          "stored": "c4ff5555472b5cfca37d77bf366ff08f299f75af4ebbd1d3cb990a8d32f22bf7",
+          "recomputed": "9cb39c3c5335e48c6f6f3b92fd4e18337822e8f20305d9a99aa272ae4babd408",
+          "matches": false
+        },
+        "meko": {
+          "status": "unavailable",
+          "storedDigest": "8aa38f60af01073a11dd69cdb6968c21eb22b18cc37f806ee36c7fbefb73a0ee",
+          "recomputedDigest": null,
+          "matches": false,
+          "conversationId": "436c3f1cf980621d079ecf6446359c14",
+          "detail": "Meko is not reachable in this data mode; the PostgreSQL root was still recomputed."
+        },
+        "signature": {
+          "valid": true,
+          "publicKey": "MCowBQYDK2VwAyEA7JFxU+w29MJQUu2hC+20CrIYCxeNYjZeLyteAhSknt4=",
+          "detail": "Ed25519 signature verifies against the embedded public key."
+        },
+        "leafCount": 7,
+        "tamperedLeaf": {
+          "idx": 5,
+          "agent": "gate",
+          "kind": "gate_verdict",
+          "originalHash": "86a24c08d40ab8d6f77fd63f964b297d5b76ba18db2396f7fc8f7c08916decd3",
+          "tamperedHash": "1da5e19e6e0082ed7c8e3701ecbbb5359e2b255951c34f5ae53c2ee7ee24a4f8",
+          "proof": {
+            "leafIndex": 5,
+            "leafHash": "86a24c08d40ab8d6f77fd63f964b297d5b76ba18db2396f7fc8f7c08916decd3",
+            "root": "c4ff5555472b5cfca37d77bf366ff08f299f75af4ebbd1d3cb990a8d32f22bf7",
+            "steps": [
+              {
+                "sibling": "db84c4ed88db9f6512b7d6704af82021a0738f08f0f4149be5efb51fc23ad93a",
+                "side": "left"
+              },
+              {
+                "sibling": "8a8d7472dce1baddbdfa26909cde0c584eea120d2ad19acc918c55b9370092d7",
+                "side": "right"
+              },
+              {
+                "sibling": "c1b284bc767f23064299bb6834c9dc5cbea1b394abeee26e32dacb79c16219e2",
+                "side": "left"
+              }
+            ]
+          },
+          "proofValidAgainstStoredRoot": false
+        },
+        "firstMismatchIdx": 5,
+        "checkedAt": "2026-12-06T05:42:29.797Z"
+      }
+    },
+    "dec_VAP-003": {
+      "normal": {
+        "decisionId": "dec_VAP-003",
+        "verified": true,
+        "mode": "snapshot",
+        "tamper": false,
+        "root": {
+          "stored": "d3031c4b002ad6a0d9b180801b087ec858d4717db99e4287fdc29941f623e6d3",
+          "recomputed": "d3031c4b002ad6a0d9b180801b087ec858d4717db99e4287fdc29941f623e6d3",
+          "matches": true
+        },
+        "meko": {
+          "status": "unavailable",
+          "storedDigest": "cff037a194d48280ac9125a93458357bfd5ab7557b6602be937707c0e3bb10f5",
+          "recomputedDigest": null,
+          "matches": false,
+          "conversationId": "5c294e4bb801da5148b000448d3db802",
+          "detail": "Meko is not reachable in this data mode; the PostgreSQL root was still recomputed."
+        },
+        "signature": {
+          "valid": true,
+          "publicKey": "MCowBQYDK2VwAyEA7JFxU+w29MJQUu2hC+20CrIYCxeNYjZeLyteAhSknt4=",
+          "detail": "Ed25519 signature verifies against the embedded public key."
+        },
+        "leafCount": 7,
+        "tamperedLeaf": null,
+        "firstMismatchIdx": null,
+        "checkedAt": "2026-12-06T05:42:29.798Z"
+      },
+      "tamper": {
+        "decisionId": "dec_VAP-003",
+        "verified": false,
+        "mode": "snapshot",
+        "tamper": true,
+        "root": {
+          "stored": "d3031c4b002ad6a0d9b180801b087ec858d4717db99e4287fdc29941f623e6d3",
+          "recomputed": "d5974eb5f3081047a1f4c1cdba2ec55fb7183ae63b3d36f8a9e8832fe97d0581",
+          "matches": false
+        },
+        "meko": {
+          "status": "unavailable",
+          "storedDigest": "cff037a194d48280ac9125a93458357bfd5ab7557b6602be937707c0e3bb10f5",
+          "recomputedDigest": null,
+          "matches": false,
+          "conversationId": "5c294e4bb801da5148b000448d3db802",
+          "detail": "Meko is not reachable in this data mode; the PostgreSQL root was still recomputed."
+        },
+        "signature": {
+          "valid": true,
+          "publicKey": "MCowBQYDK2VwAyEA7JFxU+w29MJQUu2hC+20CrIYCxeNYjZeLyteAhSknt4=",
+          "detail": "Ed25519 signature verifies against the embedded public key."
+        },
+        "leafCount": 7,
+        "tamperedLeaf": {
+          "idx": 5,
+          "agent": "gate",
+          "kind": "gate_verdict",
+          "originalHash": "704faeb85b98b848f1d04de170bc834f4b7560a23662a5c0a74e8a1f93d91df0",
+          "tamperedHash": "74a9b0eb03da02885af20b53acd48aca9febb07665fbc3838395e0a2e59b2a7c",
+          "proof": {
+            "leafIndex": 5,
+            "leafHash": "704faeb85b98b848f1d04de170bc834f4b7560a23662a5c0a74e8a1f93d91df0",
+            "root": "d3031c4b002ad6a0d9b180801b087ec858d4717db99e4287fdc29941f623e6d3",
+            "steps": [
+              {
+                "sibling": "ea380525863b6e4fa07e8d7d03bed77e08e5bfed0a47adde708f4ec1b1d0f2b4",
+                "side": "left"
+              },
+              {
+                "sibling": "33f00cd4dc9ed98b574578215b919ee5fc8f11d1531ae766626ba670e4f60fe3",
+                "side": "right"
+              },
+              {
+                "sibling": "60f377932711a1d2df8a61a1fbe5bbab14e69cbf4f465d768cec012fc0ca1f64",
+                "side": "left"
+              }
+            ]
+          },
+          "proofValidAgainstStoredRoot": false
+        },
+        "firstMismatchIdx": 5,
+        "checkedAt": "2026-12-06T05:42:29.798Z"
+      }
+    },
+    "dec_VAP-004": {
+      "normal": {
+        "decisionId": "dec_VAP-004",
+        "verified": true,
+        "mode": "snapshot",
+        "tamper": false,
+        "root": {
+          "stored": "85143969ab4cff59afb4d103f1246eb9b44e2df78caeacdb2fe59b919474ebac",
+          "recomputed": "85143969ab4cff59afb4d103f1246eb9b44e2df78caeacdb2fe59b919474ebac",
+          "matches": true
+        },
+        "meko": {
+          "status": "unavailable",
+          "storedDigest": "cca79b475698600ba24c88bb7bc4822b5aebd0386d9b37fdff20680523892c3a",
+          "recomputedDigest": null,
+          "matches": false,
+          "conversationId": "b97870aa2da9b5c1929674a50dd29361",
+          "detail": "Meko is not reachable in this data mode; the PostgreSQL root was still recomputed."
+        },
+        "signature": {
+          "valid": true,
+          "publicKey": "MCowBQYDK2VwAyEA7JFxU+w29MJQUu2hC+20CrIYCxeNYjZeLyteAhSknt4=",
+          "detail": "Ed25519 signature verifies against the embedded public key."
+        },
+        "leafCount": 7,
+        "tamperedLeaf": null,
+        "firstMismatchIdx": null,
+        "checkedAt": "2026-12-06T05:42:29.799Z"
+      },
+      "tamper": {
+        "decisionId": "dec_VAP-004",
+        "verified": false,
+        "mode": "snapshot",
+        "tamper": true,
+        "root": {
+          "stored": "85143969ab4cff59afb4d103f1246eb9b44e2df78caeacdb2fe59b919474ebac",
+          "recomputed": "9a0b7408ea69e730594bf5f36314c3e772f8370cb382c29852716b46fda969d9",
+          "matches": false
+        },
+        "meko": {
+          "status": "unavailable",
+          "storedDigest": "cca79b475698600ba24c88bb7bc4822b5aebd0386d9b37fdff20680523892c3a",
+          "recomputedDigest": null,
+          "matches": false,
+          "conversationId": "b97870aa2da9b5c1929674a50dd29361",
+          "detail": "Meko is not reachable in this data mode; the PostgreSQL root was still recomputed."
+        },
+        "signature": {
+          "valid": true,
+          "publicKey": "MCowBQYDK2VwAyEA7JFxU+w29MJQUu2hC+20CrIYCxeNYjZeLyteAhSknt4=",
+          "detail": "Ed25519 signature verifies against the embedded public key."
+        },
+        "leafCount": 7,
+        "tamperedLeaf": {
+          "idx": 5,
+          "agent": "gate",
+          "kind": "gate_verdict",
+          "originalHash": "e2fd6b040e0e00087d62eb911cb104eb15cf2af99c89c3b383ee7e1f4f84699c",
+          "tamperedHash": "558891b7847a874a489a6aa89ddd24d3ca503b70c879bfa3f5522270e226cbd2",
+          "proof": {
+            "leafIndex": 5,
+            "leafHash": "e2fd6b040e0e00087d62eb911cb104eb15cf2af99c89c3b383ee7e1f4f84699c",
+            "root": "85143969ab4cff59afb4d103f1246eb9b44e2df78caeacdb2fe59b919474ebac",
+            "steps": [
+              {
+                "sibling": "af364d8fef42a77ee2aec2c4f1d6afe9708db132d9722cd0b46fcc47ce9eb54c",
+                "side": "left"
+              },
+              {
+                "sibling": "73b594b9697e61ee6583f19ea65b870c6c7b1c541a92021a0d4de51a844534a3",
+                "side": "right"
+              },
+              {
+                "sibling": "a8762ad0366d0a2ff44cb561ea682f0105dc0b826aeec1fc21b4abcfae6d8886",
+                "side": "left"
+              }
+            ]
+          },
+          "proofValidAgainstStoredRoot": false
+        },
+        "firstMismatchIdx": 5,
+        "checkedAt": "2026-12-06T05:42:29.800Z"
+      }
+    },
+    "dec_VAP-005": {
+      "normal": {
+        "decisionId": "dec_VAP-005",
+        "verified": true,
+        "mode": "snapshot",
+        "tamper": false,
+        "root": {
+          "stored": "00638f27ecf920b5178401f082f4595d6d5d55ee33a7ff9e2bc6da7f5b2be374",
+          "recomputed": "00638f27ecf920b5178401f082f4595d6d5d55ee33a7ff9e2bc6da7f5b2be374",
+          "matches": true
+        },
+        "meko": {
+          "status": "unavailable",
+          "storedDigest": "18f7f3f37266ce7c280875dd32b1c7314e25da3a42579519d3eb7cb7d3823f02",
+          "recomputedDigest": null,
+          "matches": false,
+          "conversationId": "c921f8fdd6ae1d78b6ef1638740a4255",
+          "detail": "Meko is not reachable in this data mode; the PostgreSQL root was still recomputed."
+        },
+        "signature": {
+          "valid": true,
+          "publicKey": "MCowBQYDK2VwAyEA7JFxU+w29MJQUu2hC+20CrIYCxeNYjZeLyteAhSknt4=",
+          "detail": "Ed25519 signature verifies against the embedded public key."
+        },
+        "leafCount": 7,
+        "tamperedLeaf": null,
+        "firstMismatchIdx": null,
+        "checkedAt": "2026-12-06T05:42:29.801Z"
+      },
+      "tamper": {
+        "decisionId": "dec_VAP-005",
+        "verified": false,
+        "mode": "snapshot",
+        "tamper": true,
+        "root": {
+          "stored": "00638f27ecf920b5178401f082f4595d6d5d55ee33a7ff9e2bc6da7f5b2be374",
+          "recomputed": "98880e56c1687700fe9c9855c94b4c6b0d791894e2c56199f51e0baf978824fa",
+          "matches": false
+        },
+        "meko": {
+          "status": "unavailable",
+          "storedDigest": "18f7f3f37266ce7c280875dd32b1c7314e25da3a42579519d3eb7cb7d3823f02",
+          "recomputedDigest": null,
+          "matches": false,
+          "conversationId": "c921f8fdd6ae1d78b6ef1638740a4255",
+          "detail": "Meko is not reachable in this data mode; the PostgreSQL root was still recomputed."
+        },
+        "signature": {
+          "valid": true,
+          "publicKey": "MCowBQYDK2VwAyEA7JFxU+w29MJQUu2hC+20CrIYCxeNYjZeLyteAhSknt4=",
+          "detail": "Ed25519 signature verifies against the embedded public key."
+        },
+        "leafCount": 7,
+        "tamperedLeaf": {
+          "idx": 5,
+          "agent": "gate",
+          "kind": "gate_verdict",
+          "originalHash": "6b0c00a2c350aa945eb77d0ea28cd818a8bcd1cbe4b301f96499b6bfcd3b7db7",
+          "tamperedHash": "d6b2bd2a65c9616de8259eacda80226726e7118f2034c5772b10ee1a30640b9f",
+          "proof": {
+            "leafIndex": 5,
+            "leafHash": "6b0c00a2c350aa945eb77d0ea28cd818a8bcd1cbe4b301f96499b6bfcd3b7db7",
+            "root": "00638f27ecf920b5178401f082f4595d6d5d55ee33a7ff9e2bc6da7f5b2be374",
+            "steps": [
+              {
+                "sibling": "689e4c2218ba6b0c6f7adbf5a0db932d9b21d0c04ab4312a34ebaac0dd5cfec7",
+                "side": "left"
+              },
+              {
+                "sibling": "47d48234009e45246dcb1bcbd7c87a4d05951ffbaed2e199b7c049079c170ce4",
+                "side": "right"
+              },
+              {
+                "sibling": "7d7fa067180445927f9719ff006734d67caa966d356d8a2329e90cc8766f13bb",
+                "side": "left"
+              }
+            ]
+          },
+          "proofValidAgainstStoredRoot": false
+        },
+        "firstMismatchIdx": 5,
+        "checkedAt": "2026-12-06T05:42:29.802Z"
+      }
+    },
+    "dec_VAP-006": {
+      "normal": {
+        "decisionId": "dec_VAP-006",
+        "verified": true,
+        "mode": "snapshot",
+        "tamper": false,
+        "root": {
+          "stored": "773c024b2022f3222eee0b949f8106b037713d966aadb74e3b220ec554986a96",
+          "recomputed": "773c024b2022f3222eee0b949f8106b037713d966aadb74e3b220ec554986a96",
+          "matches": true
+        },
+        "meko": {
+          "status": "unavailable",
+          "storedDigest": "348ea84b9ea2b691a17d7a701bc6d1e30b1e9037b7b3e38aae75d0e4b9f6b7d7",
+          "recomputedDigest": null,
+          "matches": false,
+          "conversationId": "ec6d2d842acc101119e3dffdd7086195",
+          "detail": "Meko is not reachable in this data mode; the PostgreSQL root was still recomputed."
+        },
+        "signature": {
+          "valid": true,
+          "publicKey": "MCowBQYDK2VwAyEA7JFxU+w29MJQUu2hC+20CrIYCxeNYjZeLyteAhSknt4=",
+          "detail": "Ed25519 signature verifies against the embedded public key."
+        },
+        "leafCount": 7,
+        "tamperedLeaf": null,
+        "firstMismatchIdx": null,
+        "checkedAt": "2026-12-06T05:42:29.803Z"
+      },
+      "tamper": {
+        "decisionId": "dec_VAP-006",
+        "verified": false,
+        "mode": "snapshot",
+        "tamper": true,
+        "root": {
+          "stored": "773c024b2022f3222eee0b949f8106b037713d966aadb74e3b220ec554986a96",
+          "recomputed": "34c0e3152c58b2aff2ce12b02d468117b99e11e2ce6411dd5c1bdffd2d4fbcde",
+          "matches": false
+        },
+        "meko": {
+          "status": "unavailable",
+          "storedDigest": "348ea84b9ea2b691a17d7a701bc6d1e30b1e9037b7b3e38aae75d0e4b9f6b7d7",
+          "recomputedDigest": null,
+          "matches": false,
+          "conversationId": "ec6d2d842acc101119e3dffdd7086195",
+          "detail": "Meko is not reachable in this data mode; the PostgreSQL root was still recomputed."
+        },
+        "signature": {
+          "valid": true,
+          "publicKey": "MCowBQYDK2VwAyEA7JFxU+w29MJQUu2hC+20CrIYCxeNYjZeLyteAhSknt4=",
+          "detail": "Ed25519 signature verifies against the embedded public key."
+        },
+        "leafCount": 7,
+        "tamperedLeaf": {
+          "idx": 5,
+          "agent": "gate",
+          "kind": "gate_verdict",
+          "originalHash": "f285dacd6c1fe2481fad78056ae4f8150ab1257c71c1c8d37a090cefe4d845a5",
+          "tamperedHash": "ad30c42579a537cd4a86c10537556d30ec29beb3d1d9d08094518cf387a5fc1d",
+          "proof": {
+            "leafIndex": 5,
+            "leafHash": "f285dacd6c1fe2481fad78056ae4f8150ab1257c71c1c8d37a090cefe4d845a5",
+            "root": "773c024b2022f3222eee0b949f8106b037713d966aadb74e3b220ec554986a96",
+            "steps": [
+              {
+                "sibling": "6e1177c65d4c84b5a68df191200234c06cbcb0a57842102dd09bb937dad0f9b2",
+                "side": "left"
+              },
+              {
+                "sibling": "6a1d3bf3479b5a5ac07f507f0e28a37bb5e7ae79e9e7224bd8c199b61a616399",
+                "side": "right"
+              },
+              {
+                "sibling": "843f6e9a961d6be3008052cf494b8ae61d894f64bc153f93c5ad7f2a7d7cea1f",
+                "side": "left"
+              }
+            ]
+          },
+          "proofValidAgainstStoredRoot": false
+        },
+        "firstMismatchIdx": 5,
+        "checkedAt": "2026-12-06T05:42:29.804Z"
+      }
+    },
+    "dec_VAP-007": {
+      "normal": {
+        "decisionId": "dec_VAP-007",
+        "verified": true,
+        "mode": "snapshot",
+        "tamper": false,
+        "root": {
+          "stored": "3987804c99d346fb7d5a12ff1ffcd92f15dabb7bd41ad4d2e56ed85789f24b46",
+          "recomputed": "3987804c99d346fb7d5a12ff1ffcd92f15dabb7bd41ad4d2e56ed85789f24b46",
+          "matches": true
+        },
+        "meko": {
+          "status": "unavailable",
+          "storedDigest": "abd044fd4169d14c6c12a64dcf74a1b6a507003e63d23783eab796064dcb14dc",
+          "recomputedDigest": null,
+          "matches": false,
+          "conversationId": "cf737b63a268f360515b2ece1a39d2f9",
+          "detail": "Meko is not reachable in this data mode; the PostgreSQL root was still recomputed."
+        },
+        "signature": {
+          "valid": true,
+          "publicKey": "MCowBQYDK2VwAyEA7JFxU+w29MJQUu2hC+20CrIYCxeNYjZeLyteAhSknt4=",
+          "detail": "Ed25519 signature verifies against the embedded public key."
+        },
+        "leafCount": 7,
+        "tamperedLeaf": null,
+        "firstMismatchIdx": null,
+        "checkedAt": "2026-12-06T05:42:29.805Z"
+      },
+      "tamper": {
+        "decisionId": "dec_VAP-007",
+        "verified": false,
+        "mode": "snapshot",
+        "tamper": true,
+        "root": {
+          "stored": "3987804c99d346fb7d5a12ff1ffcd92f15dabb7bd41ad4d2e56ed85789f24b46",
+          "recomputed": "4e62d5dc1d9b1dd609b4bd13d52453c5d0ea1f6777a2f826fdcf8b54cac451dd",
+          "matches": false
+        },
+        "meko": {
+          "status": "unavailable",
+          "storedDigest": "abd044fd4169d14c6c12a64dcf74a1b6a507003e63d23783eab796064dcb14dc",
+          "recomputedDigest": null,
+          "matches": false,
+          "conversationId": "cf737b63a268f360515b2ece1a39d2f9",
+          "detail": "Meko is not reachable in this data mode; the PostgreSQL root was still recomputed."
+        },
+        "signature": {
+          "valid": true,
+          "publicKey": "MCowBQYDK2VwAyEA7JFxU+w29MJQUu2hC+20CrIYCxeNYjZeLyteAhSknt4=",
+          "detail": "Ed25519 signature verifies against the embedded public key."
+        },
+        "leafCount": 7,
+        "tamperedLeaf": {
+          "idx": 5,
+          "agent": "gate",
+          "kind": "gate_verdict",
+          "originalHash": "a38f25fa17a0c0827fbf927a44a23a0ebed1ea89d44e8e2c87e3120c64b2dd19",
+          "tamperedHash": "fc9f34b37544031a8b76b27f67ee155b2aac7ffed294266410817a014c33c050",
+          "proof": {
+            "leafIndex": 5,
+            "leafHash": "a38f25fa17a0c0827fbf927a44a23a0ebed1ea89d44e8e2c87e3120c64b2dd19",
+            "root": "3987804c99d346fb7d5a12ff1ffcd92f15dabb7bd41ad4d2e56ed85789f24b46",
+            "steps": [
+              {
+                "sibling": "8749a6fac8a86cb2ae6e73e94b32529b3afd9ca7e4ad5f3d5f26ba6898f50e78",
+                "side": "left"
+              },
+              {
+                "sibling": "5a4f9c9c964caf14a2d3eaa6fee9a12c9bc5cd17ccacfb9c9cd558b754b1d044",
+                "side": "right"
+              },
+              {
+                "sibling": "50a9a7dc62b33aee47049e421b55b73c2402e1d42dda1a9391f129e2abc8d4cf",
+                "side": "left"
+              }
+            ]
+          },
+          "proofValidAgainstStoredRoot": false
+        },
+        "firstMismatchIdx": 5,
+        "checkedAt": "2026-12-06T05:42:29.805Z"
+      }
+    },
+    "dec_VAP-008": {
+      "normal": {
+        "decisionId": "dec_VAP-008",
+        "verified": true,
+        "mode": "snapshot",
+        "tamper": false,
+        "root": {
+          "stored": "af03dd1b3e6bbe101877e0d5c6955c2c1d6cdfb4cc93af1e21bf6ffdcb71ffb6",
+          "recomputed": "af03dd1b3e6bbe101877e0d5c6955c2c1d6cdfb4cc93af1e21bf6ffdcb71ffb6",
+          "matches": true
+        },
+        "meko": {
+          "status": "unavailable",
+          "storedDigest": "9b226b80e75afaf44e5828a53106300858085f9d9a8e95d4c846667bb9c68964",
+          "recomputedDigest": null,
+          "matches": false,
+          "conversationId": "e1708db870f7d6794bb0d7d7027c413c",
+          "detail": "Meko is not reachable in this data mode; the PostgreSQL root was still recomputed."
+        },
+        "signature": {
+          "valid": true,
+          "publicKey": "MCowBQYDK2VwAyEA7JFxU+w29MJQUu2hC+20CrIYCxeNYjZeLyteAhSknt4=",
+          "detail": "Ed25519 signature verifies against the embedded public key."
+        },
+        "leafCount": 7,
+        "tamperedLeaf": null,
+        "firstMismatchIdx": null,
+        "checkedAt": "2026-12-06T05:42:29.806Z"
+      },
+      "tamper": {
+        "decisionId": "dec_VAP-008",
+        "verified": false,
+        "mode": "snapshot",
+        "tamper": true,
+        "root": {
+          "stored": "af03dd1b3e6bbe101877e0d5c6955c2c1d6cdfb4cc93af1e21bf6ffdcb71ffb6",
+          "recomputed": "489f14b33cf9439c8a88095f7b40c603b002163d06740fbcb4ffdb531f4b2984",
+          "matches": false
+        },
+        "meko": {
+          "status": "unavailable",
+          "storedDigest": "9b226b80e75afaf44e5828a53106300858085f9d9a8e95d4c846667bb9c68964",
+          "recomputedDigest": null,
+          "matches": false,
+          "conversationId": "e1708db870f7d6794bb0d7d7027c413c",
+          "detail": "Meko is not reachable in this data mode; the PostgreSQL root was still recomputed."
+        },
+        "signature": {
+          "valid": true,
+          "publicKey": "MCowBQYDK2VwAyEA7JFxU+w29MJQUu2hC+20CrIYCxeNYjZeLyteAhSknt4=",
+          "detail": "Ed25519 signature verifies against the embedded public key."
+        },
+        "leafCount": 7,
+        "tamperedLeaf": {
+          "idx": 5,
+          "agent": "gate",
+          "kind": "gate_verdict",
+          "originalHash": "f0be8375b491ede76813bddb25886faaa64593e87a86fda3568408b6d316c771",
+          "tamperedHash": "9b4e19e00689305c2638d1af192e703db80dc7c28b0bfbe4583e586c590a33de",
+          "proof": {
+            "leafIndex": 5,
+            "leafHash": "f0be8375b491ede76813bddb25886faaa64593e87a86fda3568408b6d316c771",
+            "root": "af03dd1b3e6bbe101877e0d5c6955c2c1d6cdfb4cc93af1e21bf6ffdcb71ffb6",
+            "steps": [
+              {
+                "sibling": "332834ca9e92651d4ef8696a0a68e8dbefce34fb363392528f16ef8105c76e78",
+                "side": "left"
+              },
+              {
+                "sibling": "ec1ffacc3567c0b783328b8d3ffa88260371cb997a89f3871b24e13712535b86",
+                "side": "right"
+              },
+              {
+                "sibling": "b185133a78d446f92d92df6fd00e16d7e1fcd0c6b6bd65012bf4a738ca79f263",
+                "side": "left"
+              }
+            ]
+          },
+          "proofValidAgainstStoredRoot": false
+        },
+        "firstMismatchIdx": 5,
+        "checkedAt": "2026-12-06T05:42:29.807Z"
+      }
+    },
+    "dec_VAP-009": {
+      "normal": {
+        "decisionId": "dec_VAP-009",
+        "verified": true,
+        "mode": "snapshot",
+        "tamper": false,
+        "root": {
+          "stored": "993e1c6e65ea1aa22448eab7b695ab91c6004dac62bb4dd6855c52b522e5b2f8",
+          "recomputed": "993e1c6e65ea1aa22448eab7b695ab91c6004dac62bb4dd6855c52b522e5b2f8",
+          "matches": true
+        },
+        "meko": {
+          "status": "unavailable",
+          "storedDigest": "a7676fc0b76650ecf6b09096cad8678f8d8dd5169f60996b636631c2eb9dcca0",
+          "recomputedDigest": null,
+          "matches": false,
+          "conversationId": "848fd91f30ad21cec68e1f81d74e024e",
+          "detail": "Meko is not reachable in this data mode; the PostgreSQL root was still recomputed."
+        },
+        "signature": {
+          "valid": true,
+          "publicKey": "MCowBQYDK2VwAyEA7JFxU+w29MJQUu2hC+20CrIYCxeNYjZeLyteAhSknt4=",
+          "detail": "Ed25519 signature verifies against the embedded public key."
+        },
+        "leafCount": 7,
+        "tamperedLeaf": null,
+        "firstMismatchIdx": null,
+        "checkedAt": "2026-12-06T05:42:29.808Z"
+      },
+      "tamper": {
+        "decisionId": "dec_VAP-009",
+        "verified": false,
+        "mode": "snapshot",
+        "tamper": true,
+        "root": {
+          "stored": "993e1c6e65ea1aa22448eab7b695ab91c6004dac62bb4dd6855c52b522e5b2f8",
+          "recomputed": "9d8e3475d5d8b89f3bb3daa5af270dad7977ed006b8b9f5aa1e47fcfbe331dea",
+          "matches": false
+        },
+        "meko": {
+          "status": "unavailable",
+          "storedDigest": "a7676fc0b76650ecf6b09096cad8678f8d8dd5169f60996b636631c2eb9dcca0",
+          "recomputedDigest": null,
+          "matches": false,
+          "conversationId": "848fd91f30ad21cec68e1f81d74e024e",
+          "detail": "Meko is not reachable in this data mode; the PostgreSQL root was still recomputed."
+        },
+        "signature": {
+          "valid": true,
+          "publicKey": "MCowBQYDK2VwAyEA7JFxU+w29MJQUu2hC+20CrIYCxeNYjZeLyteAhSknt4=",
+          "detail": "Ed25519 signature verifies against the embedded public key."
+        },
+        "leafCount": 7,
+        "tamperedLeaf": {
+          "idx": 5,
+          "agent": "gate",
+          "kind": "gate_verdict",
+          "originalHash": "a9083c713da23eeaf684402342ce209da9556f0e5a2a3451603c8c7c41d9f218",
+          "tamperedHash": "76b321374410a87adc186d579f1d234ce881e4c41cca3b29ee8bb73b9ad16d2b",
+          "proof": {
+            "leafIndex": 5,
+            "leafHash": "a9083c713da23eeaf684402342ce209da9556f0e5a2a3451603c8c7c41d9f218",
+            "root": "993e1c6e65ea1aa22448eab7b695ab91c6004dac62bb4dd6855c52b522e5b2f8",
+            "steps": [
+              {
+                "sibling": "7815f4844a7cd42a57e8584b0c6e4bf6f017a30b3d6ee4e669032abe329261b8",
+                "side": "left"
+              },
+              {
+                "sibling": "7a9aceb2e2a437c2f3ab2140e17b1b3e541a0da439b3736d720f6b6a919409a6",
+                "side": "right"
+              },
+              {
+                "sibling": "eb66afbac8894509f46f55ff5d37af512ea62305939f94118d8b7af967e03451",
+                "side": "left"
+              }
+            ]
+          },
+          "proofValidAgainstStoredRoot": false
+        },
+        "firstMismatchIdx": 5,
+        "checkedAt": "2026-12-06T05:42:29.808Z"
+      }
+    },
+    "dec_VAP-010": {
+      "normal": {
+        "decisionId": "dec_VAP-010",
+        "verified": true,
+        "mode": "snapshot",
+        "tamper": false,
+        "root": {
+          "stored": "09945200d0511833013887fe5657e9dad353f85ce7618f14119061c769cfe35d",
+          "recomputed": "09945200d0511833013887fe5657e9dad353f85ce7618f14119061c769cfe35d",
+          "matches": true
+        },
+        "meko": {
+          "status": "unavailable",
+          "storedDigest": "2dd139a34ed6be51969f69690cf6bfed8fa0f6e54a8851a224d3c964b61cb8b4",
+          "recomputedDigest": null,
+          "matches": false,
+          "conversationId": "edc1fc61d19a762ed7b8c5eb7e6a2a6d",
+          "detail": "Meko is not reachable in this data mode; the PostgreSQL root was still recomputed."
+        },
+        "signature": {
+          "valid": true,
+          "publicKey": "MCowBQYDK2VwAyEA7JFxU+w29MJQUu2hC+20CrIYCxeNYjZeLyteAhSknt4=",
+          "detail": "Ed25519 signature verifies against the embedded public key."
+        },
+        "leafCount": 7,
+        "tamperedLeaf": null,
+        "firstMismatchIdx": null,
+        "checkedAt": "2026-12-06T05:42:29.809Z"
+      },
+      "tamper": {
+        "decisionId": "dec_VAP-010",
+        "verified": false,
+        "mode": "snapshot",
+        "tamper": true,
+        "root": {
+          "stored": "09945200d0511833013887fe5657e9dad353f85ce7618f14119061c769cfe35d",
+          "recomputed": "cf48132123020ccb6d2af3b0761d8c31bc681657c06bdc012e9692880824a400",
+          "matches": false
+        },
+        "meko": {
+          "status": "unavailable",
+          "storedDigest": "2dd139a34ed6be51969f69690cf6bfed8fa0f6e54a8851a224d3c964b61cb8b4",
+          "recomputedDigest": null,
+          "matches": false,
+          "conversationId": "edc1fc61d19a762ed7b8c5eb7e6a2a6d",
+          "detail": "Meko is not reachable in this data mode; the PostgreSQL root was still recomputed."
+        },
+        "signature": {
+          "valid": true,
+          "publicKey": "MCowBQYDK2VwAyEA7JFxU+w29MJQUu2hC+20CrIYCxeNYjZeLyteAhSknt4=",
+          "detail": "Ed25519 signature verifies against the embedded public key."
+        },
+        "leafCount": 7,
+        "tamperedLeaf": {
+          "idx": 5,
+          "agent": "gate",
+          "kind": "gate_verdict",
+          "originalHash": "9e4a4695d719ff05e8f82c5fc0e340cdc813540862f469ca1a15339053d772dc",
+          "tamperedHash": "6d408380bd2a1ba86ca2bf735998b3d54b4fbf0b9cfb72ff3058b4f583b56b26",
+          "proof": {
+            "leafIndex": 5,
+            "leafHash": "9e4a4695d719ff05e8f82c5fc0e340cdc813540862f469ca1a15339053d772dc",
+            "root": "09945200d0511833013887fe5657e9dad353f85ce7618f14119061c769cfe35d",
+            "steps": [
+              {
+                "sibling": "ce6bb83ed73ee497892e2e9a5a3a73ea7c796453232a141f5ba0590e3ddcac5d",
+                "side": "left"
+              },
+              {
+                "sibling": "218aedcbaab85b1055aef785d65619ac2d7a0fccebc15cc6ca8031627ab07580",
+                "side": "right"
+              },
+              {
+                "sibling": "cbb4f5db679cd9662b49e7561b1ca170a712dcc6d7f2c583fc470ef9304c9857",
+                "side": "left"
+              }
+            ]
+          },
+          "proofValidAgainstStoredRoot": false
+        },
+        "firstMismatchIdx": 5,
+        "checkedAt": "2026-12-06T05:42:29.810Z"
+      }
+    },
+    "dec_VAP-011": {
+      "normal": {
+        "decisionId": "dec_VAP-011",
+        "verified": true,
+        "mode": "snapshot",
+        "tamper": false,
+        "root": {
+          "stored": "8f750a03e15b01d170389b7390cba6d7d2383515acbaf209e53a367dad7bf010",
+          "recomputed": "8f750a03e15b01d170389b7390cba6d7d2383515acbaf209e53a367dad7bf010",
+          "matches": true
+        },
+        "meko": {
+          "status": "unavailable",
+          "storedDigest": "178942791837c92b3149fc89c4c0538ca96005367c544fda971184f53435a77d",
+          "recomputedDigest": null,
+          "matches": false,
+          "conversationId": "cb31c80d6a64c5ec0089e77e9285053e",
+          "detail": "Meko is not reachable in this data mode; the PostgreSQL root was still recomputed."
+        },
+        "signature": {
+          "valid": true,
+          "publicKey": "MCowBQYDK2VwAyEA7JFxU+w29MJQUu2hC+20CrIYCxeNYjZeLyteAhSknt4=",
+          "detail": "Ed25519 signature verifies against the embedded public key."
+        },
+        "leafCount": 7,
+        "tamperedLeaf": null,
+        "firstMismatchIdx": null,
+        "checkedAt": "2026-12-06T05:42:29.811Z"
+      },
+      "tamper": {
+        "decisionId": "dec_VAP-011",
+        "verified": false,
+        "mode": "snapshot",
+        "tamper": true,
+        "root": {
+          "stored": "8f750a03e15b01d170389b7390cba6d7d2383515acbaf209e53a367dad7bf010",
+          "recomputed": "5fb1e379a0ed381196948468d23637be5f7cf7c9a4ef80ceff502801ee401e64",
+          "matches": false
+        },
+        "meko": {
+          "status": "unavailable",
+          "storedDigest": "178942791837c92b3149fc89c4c0538ca96005367c544fda971184f53435a77d",
+          "recomputedDigest": null,
+          "matches": false,
+          "conversationId": "cb31c80d6a64c5ec0089e77e9285053e",
+          "detail": "Meko is not reachable in this data mode; the PostgreSQL root was still recomputed."
+        },
+        "signature": {
+          "valid": true,
+          "publicKey": "MCowBQYDK2VwAyEA7JFxU+w29MJQUu2hC+20CrIYCxeNYjZeLyteAhSknt4=",
+          "detail": "Ed25519 signature verifies against the embedded public key."
+        },
+        "leafCount": 7,
+        "tamperedLeaf": {
+          "idx": 5,
+          "agent": "gate",
+          "kind": "gate_verdict",
+          "originalHash": "1945cb528901369955639daf73e585c16f1844529c7ee0e5c813710f5dc3f1e1",
+          "tamperedHash": "7f4336fd361bfe02e1e8dede9d63a2a8cfc8d0f9d91a8c7fc651f5c6d24d5002",
+          "proof": {
+            "leafIndex": 5,
+            "leafHash": "1945cb528901369955639daf73e585c16f1844529c7ee0e5c813710f5dc3f1e1",
+            "root": "8f750a03e15b01d170389b7390cba6d7d2383515acbaf209e53a367dad7bf010",
+            "steps": [
+              {
+                "sibling": "a637d74056e242331177e6aedf57c48d06c687901e01af015fa21bd3ecfe5a5f",
+                "side": "left"
+              },
+              {
+                "sibling": "631c359141094ca48bd9f3bb05619ad4455c52e562fe4e001d401c0e84d3ecab",
+                "side": "right"
+              },
+              {
+                "sibling": "51057aa7513a7363f4e5e9847aacf0ee5b2cf5cc6dc2bed088d7abdc9787a8d6",
+                "side": "left"
+              }
+            ]
+          },
+          "proofValidAgainstStoredRoot": false
+        },
+        "firstMismatchIdx": 5,
+        "checkedAt": "2026-12-06T05:42:29.811Z"
+      }
+    },
+    "dec_VAP-012": {
+      "normal": {
+        "decisionId": "dec_VAP-012",
+        "verified": true,
+        "mode": "snapshot",
+        "tamper": false,
+        "root": {
+          "stored": "d619ee564bc37e0790e1ef682531532c04986297f2cb4d5f875ed6a39f2fcca1",
+          "recomputed": "d619ee564bc37e0790e1ef682531532c04986297f2cb4d5f875ed6a39f2fcca1",
+          "matches": true
+        },
+        "meko": {
+          "status": "unavailable",
+          "storedDigest": "0a695b7cc493d630f4624940ce465dd0c9f5cb8b7e038382cc9a10779ad24fee",
+          "recomputedDigest": null,
+          "matches": false,
+          "conversationId": "4d37f4347c3109ddc8e0208ca5cb9e8c",
+          "detail": "Meko is not reachable in this data mode; the PostgreSQL root was still recomputed."
+        },
+        "signature": {
+          "valid": true,
+          "publicKey": "MCowBQYDK2VwAyEA7JFxU+w29MJQUu2hC+20CrIYCxeNYjZeLyteAhSknt4=",
+          "detail": "Ed25519 signature verifies against the embedded public key."
+        },
+        "leafCount": 7,
+        "tamperedLeaf": null,
+        "firstMismatchIdx": null,
+        "checkedAt": "2026-12-06T05:42:29.812Z"
+      },
+      "tamper": {
+        "decisionId": "dec_VAP-012",
+        "verified": false,
+        "mode": "snapshot",
+        "tamper": true,
+        "root": {
+          "stored": "d619ee564bc37e0790e1ef682531532c04986297f2cb4d5f875ed6a39f2fcca1",
+          "recomputed": "358b0a7f02d5283ecdf99abc6e7bea2da885a26205969da4cfaaba101657cffb",
+          "matches": false
+        },
+        "meko": {
+          "status": "unavailable",
+          "storedDigest": "0a695b7cc493d630f4624940ce465dd0c9f5cb8b7e038382cc9a10779ad24fee",
+          "recomputedDigest": null,
+          "matches": false,
+          "conversationId": "4d37f4347c3109ddc8e0208ca5cb9e8c",
+          "detail": "Meko is not reachable in this data mode; the PostgreSQL root was still recomputed."
+        },
+        "signature": {
+          "valid": true,
+          "publicKey": "MCowBQYDK2VwAyEA7JFxU+w29MJQUu2hC+20CrIYCxeNYjZeLyteAhSknt4=",
+          "detail": "Ed25519 signature verifies against the embedded public key."
+        },
+        "leafCount": 7,
+        "tamperedLeaf": {
+          "idx": 5,
+          "agent": "gate",
+          "kind": "gate_verdict",
+          "originalHash": "87e2098ac86387ffdeae0b079a2140c90bf9a434ba7d060633229e754c9b113c",
+          "tamperedHash": "40ff8f5ceb52d754bef548cdb00a5ac155a512c7605b21090ba0fac9e285fca8",
+          "proof": {
+            "leafIndex": 5,
+            "leafHash": "87e2098ac86387ffdeae0b079a2140c90bf9a434ba7d060633229e754c9b113c",
+            "root": "d619ee564bc37e0790e1ef682531532c04986297f2cb4d5f875ed6a39f2fcca1",
+            "steps": [
+              {
+                "sibling": "4eb04d2ff35fa9342ebed0338a392f4d9801cf06e3a757f59a20d001c929e17f",
+                "side": "left"
+              },
+              {
+                "sibling": "82243deacf92c5e5169b75670e4a111e6e4e324bcf5d457cdfee3eb1752e510f",
+                "side": "right"
+              },
+              {
+                "sibling": "d393d7ebd1ea4a18546ba211736975895178df13ba23257f6616bf5a5239a310",
+                "side": "left"
+              }
+            ]
+          },
+          "proofValidAgainstStoredRoot": false
+        },
+        "firstMismatchIdx": 5,
+        "checkedAt": "2026-12-06T05:42:29.813Z"
+      }
+    }
+  }
+}

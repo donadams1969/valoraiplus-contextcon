@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { buildTree, getProof } from "@valoraiplus/core";
-import { getDecisionDetail, verifyDecision } from "@/lib/valoraiplus_store";
+import { getDecisionDetail, listDecisions, verifyDecision } from "@/lib/valoraiplus_store";
 import { MerkleBadge, RuleChips, StatusBadge, VerdictBadge } from "@/components/valor_badges";
 import { TraceTimeline } from "@/components/valor_trace_timeline";
 import { ContextInspector } from "@/components/valor_context_inspector";
@@ -12,6 +12,13 @@ import { FlowPanel } from "@/components/valor_flow_panel";
 export const dynamic = "force-dynamic";
 
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+
+// Used only by `NEXT_STATIC_EXPORT=1`; ignored by the live server, which stays
+// force-dynamic so every verification re-reads PostgreSQL and Meko.
+export async function generateStaticParams() {
+  const { decisions } = await listDecisions();
+  return decisions.map((decision) => ({ id: decision.id }));
+}
 
 export default async function DecisionPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

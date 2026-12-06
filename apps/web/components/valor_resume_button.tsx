@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
+const STATIC_SITE = process.env.NEXT_PUBLIC_STATIC_SITE === "1";
+
 export function ResumeButton({ decisionId }: { decisionId: string }) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
@@ -10,6 +12,10 @@ export function ResumeButton({ decisionId }: { decisionId: string }) {
   const [error, setError] = useState<string | null>(null);
 
   async function resume() {
+    if (STATIC_SITE) {
+      setMessage("This permanent mirror is read-only. The live stack resumes from the sealed checkpoint — run pnpm setup, then pnpm dev.");
+      return;
+    }
     setLoading(true);
     setError(null);
     setMessage(null);

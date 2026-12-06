@@ -11,6 +11,9 @@ interface Props {
   leafKind: string;
 }
 
+const STATIC_SITE = process.env.NEXT_PUBLIC_STATIC_SITE === "1";
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 function short(hash: string | null | undefined, size = 16): string {
   if (!hash) return "—";
   return hash.length <= size * 2 ? hash : `${hash.slice(0, size)}…${hash.slice(-6)}`;
@@ -35,6 +38,17 @@ export function ProofPanel({ decisionId, initial, proof, leafKind }: Props) {
     setLoading(true);
     setError(null);
     try {
+      if (STATIC_SITE) {
+        const response = await fetch(`${BASE_PATH}/data/static_verification.json`);
+        if (!response.ok) throw new Error("Build-time verification bundle is unavailable");
+        const bundle = (await response.json()) as {
+          results: Record<string, { normal: VerificationResult; tamper: VerificationResult }>;
+        };
+        const entry = bundle.results[decisionId];
+        if (!entry) throw new Error("No build-time verification result for this decision");
+        setResult(tamper ? entry.tamper : entry.normal);
+        return;
+      }
       const response = await fetch(`/api/decisions/${decisionId}/verify?tamper=${tamper ? 1 : 0}`, { method: "POST" });
       const payload = (await response.json()) as VerificationResult & { error?: string };
       if (!response.ok) throw new Error(payload.error ?? "Verification failed");
@@ -57,7 +71,9 @@ export function ProofPanel({ decisionId, initial, proof, leafKind }: Props) {
       </div>
 
       <p className="text-[11.5px] muted mt-2 leading-relaxed">
-        The verifier recomputes the SHA-256 tree from the PostgreSQL leaves, re-fetches the three agent-owned Meko conversations, compares the combined digest, and checks the Ed25519 manifest signature.
+        {STATIC_SITE
+          ? "This permanent mirror runs the same verifier over the sealed snapshot at build time: it recomputes the SHA-256 tree, compares the stored digest, and checks the Ed25519 manifest signature. The live stack additionally re-fetches the three agent-owned Meko conversations."
+          : "The verifier recomputes the SHA-256 tree from the PostgreSQL leaves, re-fetches the three agent-owned Meko conversations, compares the combined digest, and checks the Ed25519 manifest signature."}
       </p>
 
       <div className="flex flex-wrap gap-2 mt-3">
@@ -67,6 +83,7 @@ export function ProofPanel({ decisionId, initial, proof, leafKind }: Props) {
         <button className="btn btn-danger" onClick={() => run(true)} disabled={loading}>
           Simulate tamper
         </button>
+        {STATIC_SITE ? <span className="badge badge-gray self-center">Build-time verification · snapshot</span> : null}
       </div>
       {error ? <p className="text-xs mt-2" style={{ color: "var(--red)" }}>{error}</p> : null}
 

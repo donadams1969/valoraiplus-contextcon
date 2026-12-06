@@ -111,6 +111,8 @@ export async function listDecisions(): Promise<{ decisions: DecisionSummary[]; m
       tags: [],
       hasFailure: Boolean(decision.failure),
       resumedFrom: decision.resumedFrom,
+      flow: decision.flow,
+      riskIndex: decision.gate?.riskIndex,
     })) ?? [];
   return { decisions, mode: snapshot ? "snapshot" : mode };
 }

@@ -11,7 +11,6 @@ coverage/
 .DS_Store
 .vitest/
 valoraiplus_snapshot.local.json
-apps/web/data/snapshot.json
 apps/web/public/screenshots/
 test-results/
 __pycache__/

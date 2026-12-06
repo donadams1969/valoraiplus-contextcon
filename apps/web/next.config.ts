@@ -18,12 +18,26 @@ for (const candidate of [resolve(process.cwd(), ".env"), resolve(process.cwd(), 
   break;
 }
 
+// The permanent judge mirror is a static export of the sealed snapshot. The
+// live development and self-hosted builds keep the dynamic server behaviour.
+const staticExport = process.env.NEXT_STATIC_EXPORT === "1";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   serverExternalPackages: ["pg"],
   experimental: {
     externalDir: true,
   },
+  ...(staticExport
+    ? {
+        output: "export" as const,
+        trailingSlash: true,
+        basePath,
+        assetPrefix: basePath || undefined,
+        images: { unoptimized: true },
+      }
+    : {}),
   webpack: (config) => {
     config.resolve.extensionAlias = {
       ...(config.resolve.extensionAlias ?? {}),
