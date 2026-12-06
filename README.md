@@ -50,7 +50,7 @@ A longer, screenshot-led walkthrough is in [`docs/valoraiplus_judge_script.md`](
 ### One command
 
 ```bash
-git clone <this-repo> valoraiplus-contextcon
+git clone https://github.com/donadams1969/valoraiplus-contextcon.git
 cd valoraiplus-contextcon
 docker compose up -d postgres          # or point DATABASE_URL at your own Postgres/YugabyteDB
 pnpm install
