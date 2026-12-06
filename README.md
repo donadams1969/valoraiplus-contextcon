@@ -262,7 +262,7 @@ pnpm secrets:scan
 - **Flow, solver, and coder unit tests**: flow vectors and pruning, solver agreement and contradiction, coder policy compilation and query planning.
 - **Integration test**: all 12 scenarios against a disposable PostgreSQL database and the mock Meko client; asserts every expected verdict, VAP-008 precedent resolution, VAP-012 failure/resume with Agent 1 reuse, all 12 live verifications, tamper detection, three flow vectors per decision, solver agreement, a bounded Risk Index, a compiled policy set, and the coder's patched-and-resumed self-heal.
 
-The GitHub Actions workflow starts PostgreSQL 16, creates `valoraiplus_test`, then runs typecheck, tests, build, and the secrets scan. Meko is not required in CI because the integration test uses the labelled mock.
+The GitHub Actions workflow template is at [`docs/valoraiplus_ci.yml`](docs/valoraiplus_ci.yml). Copy it to `.github/workflows/ci.yml` to enable it; it starts PostgreSQL 16, creates `valoraiplus_test`, then runs typecheck, tests, build, and the secrets scan. Meko is not required in CI because the integration test uses the labelled mock.
 
 ---
 
