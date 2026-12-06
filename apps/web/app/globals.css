@@ -137,6 +137,39 @@ button {
   box-shadow: 0 0 0 1px rgba(245, 181, 68, 0.35), 0 10px 30px rgba(245, 181, 68, 0.12);
 }
 
+.logo-badge {
+  display: block;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(245, 181, 68, 0.45);
+  box-shadow: 0 0 0 1px rgba(245, 181, 68, 0.12), 0 10px 30px rgba(245, 181, 68, 0.12);
+}
+
+.logo-badge img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.graphics-frame {
+  display: block;
+  width: 100%;
+  height: 1040px;
+  border: 0;
+  border-radius: 12px;
+  background: #071019;
+}
+
+@media (max-width: 800px) {
+  .graphics-frame {
+    height: 1560px;
+  }
+}
+
 .nav-link {
   color: var(--muted);
   font-size: 0.86rem;

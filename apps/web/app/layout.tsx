@@ -27,13 +27,16 @@ function ModePill({ mode }: { mode: "live" | "mock" | "snapshot" }) {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const mode = dataMode();
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   return (
     <html lang="en">
       <body>
         <header className="border-b hairline sticky top-0 z-30 backdrop-blur-md" style={{ background: "rgba(7, 11, 15, 0.82)" }}>
           <div className="shell flex items-center justify-between gap-4 py-3">
             <Link href="/" className="flex items-center gap-3" aria-label="ValorAiPlus home">
-              <span className="logo-tile" aria-hidden="true">V+</span>
+              <span className="logo-badge" aria-hidden="true">
+                <img src={`${basePath}/brand/valor_logo_128.webp`} alt="" width={42} height={42} />
+              </span>
               <span className="leading-tight">
                 <span className="brandmark text-[15px]">
                   ValorAiPlus<span className="slash">//e</span><sup>®©™</sup>
@@ -45,7 +48,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <Link className="nav-link" href="/#judge-test">2-minute test</Link>
               <Link className="nav-link" href="/#decisions">Decision feed</Link>
               <Link className="nav-link" href="/#benchmark">Benchmark</Link>
-              <Link className="nav-link" href="/valorchain">VALORCHAIN-G</Link>
+              <Link className="nav-link" href="/graphics">Graphics</Link>
+              <Link className="nav-link" href="/research">Research</Link>
               <a className="nav-link" href="https://github.com/donadams1969/valoraiplus-contextcon" target="_blank" rel="noreferrer">GitHub ↗</a>
             </nav>
             <ModePill mode={mode} />
@@ -55,9 +59,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <footer className="border-t hairline mt-20">
           <div className="shell py-8 flex flex-col md:flex-row md:items-start md:justify-between gap-5">
             <div>
-              <div className="brandmark text-sm">
-                ValorAiPlus<span className="slash">//e</span><sup>®©™</sup>
-                <span className="muted font-normal ml-2">ValorAiAgent++</span>
+              <div className="flex items-center gap-2.5">
+                <img src={`${basePath}/brand/valor_logo_64.png`} alt="" width={30} height={30} style={{ borderRadius: 8 }} />
+                <div className="brandmark text-sm">
+                  ValorAiPlus<span className="slash">//e</span><sup>®©™</sup>
+                  <span className="muted font-normal ml-2">ValorAiAgent++</span>
+                </div>
               </div>
               <p className="text-xs muted mt-2 max-w-xl">
                 Synthetic vendors, synthetic requests, no real credentials or PII. Meko is the shared context layer; PostgreSQL/YugabyteDB is the structured audit store.

@@ -66,6 +66,9 @@ export default function ResearchPage() {
           <a className="btn btn-primary" href={`${basePath}/research/navier-stokes-review.pdf`} target="_blank" rel="noreferrer">
             Read the full review (PDF) ↗
           </a>
+          <a className="btn" href={`${basePath}/research/valoraiplus_ns_2026_6.pdf`} target="_blank" rel="noreferrer">
+            Read the 2026.6 preprint (PDF) ↗
+          </a>
           <Link className="btn" href="/valorchain">VALORCHAIN-G research note</Link>
         </div>
       </section>
@@ -82,7 +85,7 @@ export default function ResearchPage() {
         ))}
       </section>
 
-      <section className="mt-6 surface-strong p-5">
+      <section className="mt-6 surface p-5">
         <div className="kicker">Why this page is part of the submission</div>
         <h2 className="text-lg font-bold tracking-tight mt-1">Auditability includes publishing the negative result.</h2>
         <div className="grid md:grid-cols-3 gap-4 mt-3 text-sm muted">
@@ -102,6 +105,21 @@ export default function ResearchPage() {
             policy is lawful, or that a mathematical theorem holds.
           </p>
         </div>
+      </section>
+
+      <section className="mt-6 surface p-5">
+        <div className="kicker">Companion manuscript</div>
+        <h2 className="text-lg font-bold tracking-tight mt-1">Conditional regularity and residual-based verification</h2>
+        <p className="text-sm muted mt-2 max-w-4xl leading-relaxed">
+          The 2026.6 preprint develops conditional compactness and finite-horizon verification results for the 3D
+          Navier–Stokes equations, with an explicit evidence-status paragraph in each section. It states that it neither
+          proves a universal regularity estimate nor constructs an admissible singular solution, and that no Millennium
+          Prize solution, formal proof certification, or Clay submission is claimed. It is published here as a research
+          preprint for independent review, not as a validated result.
+        </p>
+        <a className="btn mt-4" href={`${basePath}/research/valoraiplus_ns_2026_6.pdf`} target="_blank" rel="noreferrer">
+          Open the 2026.6 preprint (PDF) ↗
+        </a>
       </section>
 
       <div className="mt-6 flex flex-wrap gap-2">

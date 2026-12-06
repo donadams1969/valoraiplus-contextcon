@@ -217,6 +217,10 @@ Navier–Stokes flow pruning removed 310 redundant token(s) per task in the Meko
 
 The narrative layer is deterministic; no LLM call is made during the benchmark. The Meko arm's retrieval latency is higher than the baseline's local SQL reads — the token win is real but not free. Full method and raw JSON are in [`docs/valoraiplus_benchmark_method.md`](docs/valoraiplus_benchmark_method.md) and `output/benchmark.json`.
 
+### Graphics engine: ValorGraphix Aquarium & Waterfall Codex
+
+The [graphics page](https://donadams1969.github.io/valoraiplus-contextcon/graphics/) embeds the ValorGraphix Codex: a 160 × 160 staggered-grid 2D flow and passive-dye instrument with waterfall, aquarium, and cylinder scenes; viscosity, jet-strength, and pressure-iteration controls; live divergence, energy, and dye diagnostics; and a SHA-256 diagnostic chain. It is an educational demonstration, not a free-surface water solver, a validated CFD instrument, or a proof. The standalone engine is at [`apps/web/public/graphics/aquarium.html`](apps/web/public/graphics/aquarium.html), and the companion 2026.6 preprint is at [`apps/web/public/research/valoraiplus_ns_2026_6.pdf`](apps/web/public/research/valoraiplus_ns_2026_6.pdf).
+
 ### Research extension: VALORCHAIN-G v4
 
 The [VALORCHAIN-G research page](https://donadams1969.github.io/valoraiplus-contextcon/valorchain/) reports a separate local prototype's cryptographic commitment benchmark: 41.1806% weighted byte reduction over 120 paired synthetic executions, SHA3-256 commitments, and Ed25519-signed Merkle manifests. Its numbers were reported by that prototype, not re-run against this repository's live Meko + PostgreSQL pipeline, and are labelled accordingly. Details and blocked measurements are in [`docs/valorchain_benchmark.md`](docs/valorchain_benchmark.md).
