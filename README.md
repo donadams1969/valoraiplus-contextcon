@@ -221,6 +221,10 @@ The narrative layer is deterministic; no LLM call is made during the benchmark. 
 
 The [VALORCHAIN-G research page](https://donadams1969.github.io/valoraiplus-contextcon/valorchain/) reports a separate local prototype's cryptographic commitment benchmark: 41.1806% weighted byte reduction over 120 paired synthetic executions, SHA3-256 commitments, and Ed25519-signed Merkle manifests. Its numbers were reported by that prototype, not re-run against this repository's live Meko + PostgreSQL pipeline, and are labelled accordingly. Details and blocked measurements are in [`docs/valorchain_benchmark.md`](docs/valorchain_benchmark.md).
 
+### Research integrity: what we do not claim
+
+The [research-integrity page](https://donadams1969.github.io/valoraiplus-contextcon/research/) publishes a critical review of a supplied Navier–Stokes and spectral-zeta specification. The review finds the standard identities correct but the claimed global-regularity and Riemann-Hypothesis conclusions unsupported. The flow engine and Millennium solver are therefore labelled heuristics, not PDE solvers or Millennium Prize solutions. The full review is at [`apps/web/public/research/navier-stokes-review.pdf`](apps/web/public/research/navier-stokes-review.pdf).
+
 ---
 
 ## Failure, checkpoint, and resume

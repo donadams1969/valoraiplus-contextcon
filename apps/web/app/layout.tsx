@@ -67,7 +67,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <div>YugabyteDB ContextCon · Challenge 7: Show Your Work</div>
               <div>Authored by Donny Gillson SGAU · That&apos;s Edutainment</div>
               <div className="faint">www.18fu.ai · www.18fu.cash</div>
-              <div className="mt-1"><Link className="hover:text-white" href="/valorchain">Research extension: VALORCHAIN-G v4 →</Link></div>
+              <div className="mt-1">
+                <Link className="hover:text-white" href="/valorchain">Research extension: VALORCHAIN-G v4 →</Link>
+                <span className="faint"> · </span>
+                <Link className="hover:text-white" href="/research">Research integrity review →</Link>
+              </div>
             </div>
           </div>
         </footer>
