@@ -11,7 +11,22 @@ ROOT="$PWD"
 WEB="$ROOT/apps/web"
 API_DIR="$WEB/app/api"
 TMP="$(mktemp -d)"
-trap 'rm -rf "$API_DIR"; if [ -d "$TMP/api" ]; then cp -R "$TMP/api" "$API_DIR"; fi; cp "$TMP/page.tsx" "$WEB/app/page.tsx"; cp "$TMP/decision_page.tsx" "$WEB/app/decision/[id]/page.tsx"; rm -rf "$TMP"' EXIT
+
+cleanup() {
+  rm -rf "$API_DIR"
+  if [ -d "$TMP/api" ]; then cp -R "$TMP/api" "$API_DIR"; fi
+  if [ -f "$TMP/page.tsx" ]; then cp "$TMP/page.tsx" "$WEB/app/page.tsx"; fi
+  if [ -f "$TMP/decision_page.tsx" ]; then cp "$TMP/decision_page.tsx" "$WEB/app/decision/[id]/page.tsx"; fi
+  rm -rf "$TMP"
+}
+trap cleanup EXIT INT TERM
+
+# A previous run may have been killed before its trap could restore the live
+# pages. The live versions are committed, so recover them before starting.
+if [ ! -d "$API_DIR" ] || ! grep -q 'force-dynamic' "$WEB/app/page.tsx"; then
+  echo "==> Recovering live sources from git"
+  git checkout -- apps/web/app/api apps/web/app/page.tsx "apps/web/app/decision/[id]/page.tsx"
+fi
 
 cp -R "$API_DIR" "$TMP/api"
 cp "$WEB/app/page.tsx" "$TMP/page.tsx"
