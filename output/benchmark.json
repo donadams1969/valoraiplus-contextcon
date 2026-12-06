@@ -1,35 +1,41 @@
 {
   "baseline": {
-    "generatedAt": "2026-12-06T03:50:00.224Z",
+    "generatedAt": "2026-12-06T04:45:01.558Z",
     "model": "gpt-5-mini",
     "runs": 10,
     "scenarios": 12,
     "inputPricePerMillionUsd": 0.25,
     "arm": "baseline",
-    "totalTokens": 49993,
-    "tokensPerTask": 4166.083333333333,
+    "totalTokens": 49800,
+    "tokensPerTask": 4150,
     "tokensPerTaskStdDev": 0,
-    "latencyMs": 7.759261900000155,
-    "latencyMsStdDev": 1.329318001487615,
-    "estimatedCostUsd": 0.01249825,
+    "latencyMs": 7.334044141666678,
+    "latencyMsStdDev": 0.28597500437987317,
+    "estimatedCostUsd": 0.01245,
     "qualityScore": 1,
-    "decisions": 120
+    "decisions": 120,
+    "contextVelocityTokensPerSec": 566704.8032572847,
+    "contextVelocityStdDev": 21843.546016064312,
+    "prunedTokensPerTask": 0
   },
   "meko": {
-    "generatedAt": "2026-12-06T03:50:00.225Z",
+    "generatedAt": "2026-12-06T04:45:01.559Z",
     "model": "gpt-5-mini",
     "runs": 10,
     "scenarios": 12,
     "inputPricePerMillionUsd": 0.25,
     "arm": "meko",
-    "totalTokens": 19933,
-    "tokensPerTask": 1661.0833333333333,
+    "totalTokens": 14430,
+    "tokensPerTask": 1202.5,
     "tokensPerTaskStdDev": 0,
-    "latencyMs": 1023.0637453999997,
-    "latencyMsStdDev": 293.5175753685733,
-    "estimatedCostUsd": 0.00498325,
+    "latencyMs": 717.8922044833333,
+    "latencyMsStdDev": 5.210686652827557,
+    "estimatedCostUsd": 0.0036075,
     "qualityScore": 1,
-    "decisions": 120
+    "decisions": 120,
+    "contextVelocityTokensPerSec": 1675.1308080923675,
+    "contextVelocityStdDev": 12.157730920422939,
+    "prunedTokensPerTask": 310.1666666666667
   },
   "runs": [
     {
@@ -37,7 +43,7 @@
       "arm": "baseline",
       "scenarioId": "VAP-001",
       "contextTokens": 3645,
-      "latencyMs": 30.00964900000008,
+      "latencyMs": 5.574780000000828,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -48,14 +54,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 653837.4608503759
     },
     {
       "run": 1,
       "arm": "meko",
       "scenarioId": "VAP-001",
-      "contextTokens": 1513,
-      "latencyMs": 671.3449119999999,
+      "contextTokens": 1134,
+      "latencyMs": 593.0397350000003,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -66,14 +73,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1912.1821575749884
     },
     {
       "run": 1,
       "arm": "baseline",
       "scenarioId": "VAP-002",
       "contextTokens": 3643,
-      "latencyMs": 6.76304499999992,
+      "latencyMs": 5.002436000000671,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -84,14 +92,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 728245.1989389792
     },
     {
       "run": 1,
       "arm": "meko",
       "scenarioId": "VAP-002",
-      "contextTokens": 1695,
-      "latencyMs": 874.3132010000002,
+      "contextTokens": 1338,
+      "latencyMs": 895.982806,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -102,14 +111,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1493.3322280740285
     },
     {
       "run": 1,
       "arm": "baseline",
       "scenarioId": "VAP-003",
       "contextTokens": 3709,
-      "latencyMs": 7.154673999999886,
+      "latencyMs": 5.341948000001139,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -121,14 +131,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-6.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 694316.0060710454
     },
     {
       "run": 1,
       "arm": "meko",
       "scenarioId": "VAP-003",
-      "contextTokens": 2250,
-      "latencyMs": 651.0246240000001,
+      "contextTokens": 1241,
+      "latencyMs": 608.625055999999,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -140,14 +151,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-6.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 2039.0221989151923
     },
     {
       "run": 1,
       "arm": "baseline",
       "scenarioId": "VAP-004",
       "contextTokens": 3781,
-      "latencyMs": 6.4781520000001365,
+      "latencyMs": 7.3264280000003055,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -158,14 +170,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 516076.86583418853
     },
     {
       "run": 1,
       "arm": "meko",
       "scenarioId": "VAP-004",
-      "contextTokens": 1504,
-      "latencyMs": 636.7210180000002,
+      "contextTokens": 1125,
+      "latencyMs": 662.6503780000003,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -176,14 +189,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1697.7278476705246
     },
     {
       "run": 1,
       "arm": "baseline",
       "scenarioId": "VAP-005",
       "contextTokens": 3993,
-      "latencyMs": 6.4131609999999455,
+      "latencyMs": 7.484356000000844,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -194,14 +208,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 533512.8366421305
     },
     {
       "run": 1,
       "arm": "meko",
       "scenarioId": "VAP-005",
-      "contextTokens": 1463,
-      "latencyMs": 586.7066529999997,
+      "contextTokens": 1108,
+      "latencyMs": 606.0638769999987,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -212,14 +227,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1828.1901331664458
     },
     {
       "run": 1,
       "arm": "baseline",
       "scenarioId": "VAP-006",
       "contextTokens": 4126,
-      "latencyMs": 7.689284000000043,
+      "latencyMs": 7.60187600000063,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -230,14 +246,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 542760.7606332514
     },
     {
       "run": 1,
       "arm": "meko",
       "scenarioId": "VAP-006",
-      "contextTokens": 1902,
-      "latencyMs": 885.0972739999997,
+      "contextTokens": 1368,
+      "latencyMs": 928.1448930000024,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -248,14 +265,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1473.907802884389
     },
     {
       "run": 1,
       "arm": "baseline",
       "scenarioId": "VAP-007",
       "contextTokens": 4157,
-      "latencyMs": 6.795659000000342,
+      "latencyMs": 9.306459999999788,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -266,14 +284,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 446678.97353022464
     },
     {
       "run": 1,
       "arm": "meko",
       "scenarioId": "VAP-007",
-      "contextTokens": 1443,
-      "latencyMs": 600.9236460000002,
+      "contextTokens": 1101,
+      "latencyMs": 616.2123610000017,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -284,14 +303,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1786.721704532631
     },
     {
       "run": 1,
       "arm": "baseline",
       "scenarioId": "VAP-008",
-      "contextTokens": 4449,
-      "latencyMs": 7.099964,
+      "contextTokens": 4380,
+      "latencyMs": 8.384519999999611,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -303,14 +323,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-4.2"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 522391.2639006411
     },
     {
       "run": 1,
       "arm": "meko",
       "scenarioId": "VAP-008",
-      "contextTokens": 1845,
-      "latencyMs": 646.0376860000006,
+      "contextTokens": 1292,
+      "latencyMs": 641.8886090000015,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -322,14 +343,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-4.2"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 2012.8102943169645
     },
     {
       "run": 1,
       "arm": "baseline",
       "scenarioId": "VAP-009",
-      "contextTokens": 4486,
-      "latencyMs": 8.207408999999643,
+      "contextTokens": 4368,
+      "latencyMs": 7.916569000000891,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -340,14 +362,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 551754.1753251324
     },
     {
       "run": 1,
       "arm": "meko",
       "scenarioId": "VAP-009",
-      "contextTokens": 1446,
-      "latencyMs": 600.4277970000003,
+      "contextTokens": 1057,
+      "latencyMs": 617.6380339999996,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -358,14 +381,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1711.3583390494387
     },
     {
       "run": 1,
       "arm": "baseline",
       "scenarioId": "VAP-010",
-      "contextTokens": 4585,
-      "latencyMs": 12.641564000000471,
+      "contextTokens": 4583,
+      "latencyMs": 10.442860000002838,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -376,14 +400,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 438864.44901097537
     },
     {
       "run": 1,
       "arm": "meko",
       "scenarioId": "VAP-010",
-      "contextTokens": 1730,
-      "latencyMs": 901.189367,
+      "contextTokens": 1350,
+      "latencyMs": 911.1189900000027,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -394,14 +419,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1481.6945040295955
     },
     {
       "run": 1,
       "arm": "baseline",
       "scenarioId": "VAP-011",
-      "contextTokens": 4666,
-      "latencyMs": 7.92044900000019,
+      "contextTokens": 4664,
+      "latencyMs": 7.9716389999994135,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -412,14 +438,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 585074.1610351828
     },
     {
       "run": 1,
       "arm": "meko",
       "scenarioId": "VAP-011",
-      "contextTokens": 1181,
-      "latencyMs": 612.1685410000009,
+      "contextTokens": 734,
+      "latencyMs": 601.6312660000003,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -430,14 +457,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1220.0163812630037
     },
     {
       "run": 1,
       "arm": "baseline",
       "scenarioId": "VAP-012",
-      "contextTokens": 4753,
-      "latencyMs": 6.617480999999316,
+      "contextTokens": 4751,
+      "latencyMs": 7.222610999997414,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -448,14 +476,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 657795.359600801
     },
     {
       "run": 1,
       "arm": "meko",
       "scenarioId": "VAP-012",
-      "contextTokens": 1961,
-      "latencyMs": 940.0527119999988,
+      "contextTokens": 1582,
+      "latencyMs": 884.9957849999992,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -466,14 +495,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1787.579135193284
     },
     {
       "run": 2,
       "arm": "baseline",
       "scenarioId": "VAP-001",
       "contextTokens": 3645,
-      "latencyMs": 8.217886999998882,
+      "latencyMs": 7.106732999996893,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -484,14 +514,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 512893.89934891235
     },
     {
       "run": 2,
       "arm": "meko",
       "scenarioId": "VAP-001",
-      "contextTokens": 1513,
-      "latencyMs": 592.2725300000002,
+      "contextTokens": 1134,
+      "latencyMs": 617.1755479999993,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -502,14 +533,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1837.4026703987329
     },
     {
       "run": 2,
       "arm": "baseline",
       "scenarioId": "VAP-002",
       "contextTokens": 3643,
-      "latencyMs": 6.779642999999851,
+      "latencyMs": 6.975609000000986,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -520,14 +552,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 522248.308355512
     },
     {
       "run": 2,
       "arm": "meko",
       "scenarioId": "VAP-002",
-      "contextTokens": 1695,
-      "latencyMs": 892.6233209999991,
+      "contextTokens": 1338,
+      "latencyMs": 891.8925029999991,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -538,14 +571,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1500.1807902852183
     },
     {
       "run": 2,
       "arm": "baseline",
       "scenarioId": "VAP-003",
       "contextTokens": 3709,
-      "latencyMs": 6.059733000000051,
+      "latencyMs": 7.2707659999978205,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -557,14 +591,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-6.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 510125.0679778598
     },
     {
       "run": 2,
       "arm": "meko",
       "scenarioId": "VAP-003",
-      "contextTokens": 2250,
-      "latencyMs": 616.0270199999995,
+      "contextTokens": 1241,
+      "latencyMs": 632.038783,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -576,14 +611,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-6.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1963.487104556367
     },
     {
       "run": 2,
       "arm": "baseline",
       "scenarioId": "VAP-004",
       "contextTokens": 3781,
-      "latencyMs": 6.009469999999055,
+      "latencyMs": 7.565413000000262,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -594,14 +630,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 499774.43399320944
     },
     {
       "run": 2,
       "arm": "meko",
       "scenarioId": "VAP-004",
-      "contextTokens": 1504,
-      "latencyMs": 578.2002140000004,
+      "contextTokens": 1125,
+      "latencyMs": 616.706392,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -612,14 +649,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1824.2068099076876
     },
     {
       "run": 2,
       "arm": "baseline",
       "scenarioId": "VAP-005",
       "contextTokens": 3993,
-      "latencyMs": 6.064041999999972,
+      "latencyMs": 6.890656000003219,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -630,14 +668,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 579480.3861922775
     },
     {
       "run": 2,
       "arm": "meko",
       "scenarioId": "VAP-005",
-      "contextTokens": 1463,
-      "latencyMs": 612.4511519999996,
+      "contextTokens": 1108,
+      "latencyMs": 606.5664279999983,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -648,14 +687,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1826.6754453479302
     },
     {
       "run": 2,
       "arm": "baseline",
       "scenarioId": "VAP-006",
       "contextTokens": 4126,
-      "latencyMs": 9.990243999998711,
+      "latencyMs": 9.863263999999617,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -666,14 +706,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 418319.9395251065
     },
     {
       "run": 2,
       "arm": "meko",
       "scenarioId": "VAP-006",
-      "contextTokens": 1902,
-      "latencyMs": 849.9712060000002,
+      "contextTokens": 1368,
+      "latencyMs": 971.2323529999994,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -684,14 +725,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1408.5198004107272
     },
     {
       "run": 2,
       "arm": "baseline",
       "scenarioId": "VAP-007",
       "contextTokens": 4157,
-      "latencyMs": 6.101586999999199,
+      "latencyMs": 7.018652999999176,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -702,14 +744,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 592278.888840991
     },
     {
       "run": 2,
       "arm": "meko",
       "scenarioId": "VAP-007",
-      "contextTokens": 1443,
-      "latencyMs": 565.2190799999989,
+      "contextTokens": 1101,
+      "latencyMs": 598.9901580000005,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -720,14 +763,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1838.093640263116
     },
     {
       "run": 2,
       "arm": "baseline",
       "scenarioId": "VAP-008",
-      "contextTokens": 4449,
-      "latencyMs": 9.701495999999679,
+      "contextTokens": 4380,
+      "latencyMs": 7.156512000001385,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -739,14 +783,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-4.2"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 612029.9944999956
     },
     {
       "run": 2,
       "arm": "meko",
       "scenarioId": "VAP-008",
-      "contextTokens": 1845,
-      "latencyMs": 624.0701659999995,
+      "contextTokens": 1292,
+      "latencyMs": 726.6924199999994,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -758,14 +803,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-4.2"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1777.9186412870538
     },
     {
       "run": 2,
       "arm": "baseline",
       "scenarioId": "VAP-009",
-      "contextTokens": 4486,
-      "latencyMs": 6.757505999999921,
+      "contextTokens": 4368,
+      "latencyMs": 7.932708000000275,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -776,14 +822,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 550631.6380232134
     },
     {
       "run": 2,
       "arm": "meko",
       "scenarioId": "VAP-009",
-      "contextTokens": 1446,
-      "latencyMs": 593.7633519999999,
+      "contextTokens": 1057,
+      "latencyMs": 616.4483120000004,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -794,14 +841,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1714.6611961198773
     },
     {
       "run": 2,
       "arm": "baseline",
       "scenarioId": "VAP-010",
-      "contextTokens": 4585,
-      "latencyMs": 6.142948000000615,
+      "contextTokens": 4583,
+      "latencyMs": 7.515568999999232,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -812,14 +860,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 609800.8015095688
     },
     {
       "run": 2,
       "arm": "meko",
       "scenarioId": "VAP-010",
-      "contextTokens": 1730,
-      "latencyMs": 906.963029999999,
+      "contextTokens": 1350,
+      "latencyMs": 942.5976960000007,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -830,14 +879,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1432.2122849746484
     },
     {
       "run": 2,
       "arm": "baseline",
       "scenarioId": "VAP-011",
-      "contextTokens": 4666,
-      "latencyMs": 6.9303840000029595,
+      "contextTokens": 4664,
+      "latencyMs": 8.235494000000472,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -848,14 +898,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 566329.1115262464
     },
     {
       "run": 2,
       "arm": "meko",
       "scenarioId": "VAP-011",
-      "contextTokens": 1181,
-      "latencyMs": 628.5153109999992,
+      "contextTokens": 734,
+      "latencyMs": 610.0302929999998,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -866,14 +917,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1203.2189358832386
     },
     {
       "run": 2,
       "arm": "baseline",
       "scenarioId": "VAP-012",
-      "contextTokens": 4753,
-      "latencyMs": 6.144097000000329,
+      "contextTokens": 4751,
+      "latencyMs": 7.475979999999254,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -884,14 +936,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 635501.9676350759
     },
     {
       "run": 2,
       "arm": "meko",
       "scenarioId": "VAP-012",
-      "contextTokens": 1961,
-      "latencyMs": 1699.8228229999986,
+      "contextTokens": 1582,
+      "latencyMs": 875.8136999999988,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -902,14 +955,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1806.320225408671
     },
     {
       "run": 3,
       "arm": "baseline",
       "scenarioId": "VAP-001",
       "contextTokens": 3645,
-      "latencyMs": 16.754953999999998,
+      "latencyMs": 6.724586999996973,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -920,14 +974,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 542040.7230959523
     },
     {
       "run": 3,
       "arm": "meko",
       "scenarioId": "VAP-001",
-      "contextTokens": 1513,
-      "latencyMs": 1083.203921999997,
+      "contextTokens": 1134,
+      "latencyMs": 644.8591030000025,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -938,14 +993,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1758.5236755198532
     },
     {
       "run": 3,
       "arm": "baseline",
       "scenarioId": "VAP-002",
       "contextTokens": 3643,
-      "latencyMs": 5.884426000000531,
+      "latencyMs": 7.508273999999801,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -956,14 +1012,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 485198.0628304316
     },
     {
       "run": 3,
       "arm": "meko",
       "scenarioId": "VAP-002",
-      "contextTokens": 1695,
-      "latencyMs": 1536.2078049999982,
+      "contextTokens": 1338,
+      "latencyMs": 881.2910970000012,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -974,14 +1031,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1518.2270699825285
     },
     {
       "run": 3,
       "arm": "baseline",
       "scenarioId": "VAP-003",
       "contextTokens": 3709,
-      "latencyMs": 9.12554199999795,
+      "latencyMs": 7.254831999998714,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -993,14 +1051,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-6.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 511245.4706050612
     },
     {
       "run": 3,
       "arm": "meko",
       "scenarioId": "VAP-003",
-      "contextTokens": 2250,
-      "latencyMs": 1091.3526579999998,
+      "contextTokens": 1241,
+      "latencyMs": 605.0131370000017,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -1012,14 +1071,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-6.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 2051.195129668724
     },
     {
       "run": 3,
       "arm": "baseline",
       "scenarioId": "VAP-004",
       "contextTokens": 3781,
-      "latencyMs": 7.455147000000579,
+      "latencyMs": 8.77121199999965,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -1030,14 +1090,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 431069.2752609503
     },
     {
       "run": 3,
       "arm": "meko",
       "scenarioId": "VAP-004",
-      "contextTokens": 1504,
-      "latencyMs": 1102.1039759999985,
+      "contextTokens": 1125,
+      "latencyMs": 615.3353360000001,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -1048,14 +1109,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1828.2714061459324
     },
     {
       "run": 3,
       "arm": "baseline",
       "scenarioId": "VAP-005",
       "contextTokens": 3993,
-      "latencyMs": 9.298173999999563,
+      "latencyMs": 7.025922000000719,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -1066,14 +1128,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 568323.9865172985
     },
     {
       "run": 3,
       "arm": "meko",
       "scenarioId": "VAP-005",
-      "contextTokens": 1463,
-      "latencyMs": 1344.7704400000002,
+      "contextTokens": 1108,
+      "latencyMs": 624.128127,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -1084,14 +1147,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1775.2765050436512
     },
     {
       "run": 3,
       "arm": "baseline",
       "scenarioId": "VAP-006",
       "contextTokens": 4126,
-      "latencyMs": 6.092486999998073,
+      "latencyMs": 7.186853999999585,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -1102,14 +1166,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 574103.7733617851
     },
     {
       "run": 3,
       "arm": "meko",
       "scenarioId": "VAP-006",
-      "contextTokens": 1902,
-      "latencyMs": 1602.7404869999991,
+      "contextTokens": 1368,
+      "latencyMs": 894.8644700000004,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -1120,14 +1185,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1528.7231149092324
     },
     {
       "run": 3,
       "arm": "baseline",
       "scenarioId": "VAP-007",
       "contextTokens": 4157,
-      "latencyMs": 5.963112000001274,
+      "latencyMs": 7.100382000004174,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -1138,14 +1204,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 585461.4582704925
     },
     {
       "run": 3,
       "arm": "meko",
       "scenarioId": "VAP-007",
-      "contextTokens": 1443,
-      "latencyMs": 1066.8533720000014,
+      "contextTokens": 1101,
+      "latencyMs": 620.7537310000043,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -1156,14 +1223,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1773.6502336060744
     },
     {
       "run": 3,
       "arm": "baseline",
       "scenarioId": "VAP-008",
-      "contextTokens": 4449,
-      "latencyMs": 4.376162000000477,
+      "contextTokens": 4380,
+      "latencyMs": 7.059438999996928,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -1175,14 +1243,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-4.2"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 620445.902287973
     },
     {
       "run": 3,
       "arm": "meko",
       "scenarioId": "VAP-008",
-      "contextTokens": 1845,
-      "latencyMs": 1162.950463000001,
+      "contextTokens": 1292,
+      "latencyMs": 712.2449229999984,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -1194,14 +1263,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-4.2"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1813.9827442476594
     },
     {
       "run": 3,
       "arm": "baseline",
       "scenarioId": "VAP-009",
-      "contextTokens": 4486,
-      "latencyMs": 5.985486999998102,
+      "contextTokens": 4368,
+      "latencyMs": 7.058061000003363,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -1212,14 +1282,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 618866.8530915104
     },
     {
       "run": 3,
       "arm": "meko",
       "scenarioId": "VAP-009",
-      "contextTokens": 1446,
-      "latencyMs": 1329.8351769999972,
+      "contextTokens": 1057,
+      "latencyMs": 619.0025499999974,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -1230,14 +1301,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1707.5858572795935
     },
     {
       "run": 3,
       "arm": "baseline",
       "scenarioId": "VAP-010",
-      "contextTokens": 4585,
-      "latencyMs": 7.674605000000156,
+      "contextTokens": 4583,
+      "latencyMs": 7.17110899999534,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -1248,14 +1320,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 639092.2240901621
     },
     {
       "run": 3,
       "arm": "meko",
       "scenarioId": "VAP-010",
-      "contextTokens": 1730,
-      "latencyMs": 1703.6410450000003,
+      "contextTokens": 1350,
+      "latencyMs": 887.3852980000011,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -1266,14 +1339,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1521.3233789681271
     },
     {
       "run": 3,
       "arm": "baseline",
       "scenarioId": "VAP-011",
-      "contextTokens": 4666,
-      "latencyMs": 5.950173000001087,
+      "contextTokens": 4664,
+      "latencyMs": 7.518948999997519,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -1284,14 +1358,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 620299.4594060339
     },
     {
       "run": 3,
       "arm": "meko",
       "scenarioId": "VAP-011",
-      "contextTokens": 1181,
-      "latencyMs": 1110.533787999997,
+      "contextTokens": 734,
+      "latencyMs": 624.1487790000028,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -1302,14 +1377,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1176.0016596940209
     },
     {
       "run": 3,
       "arm": "baseline",
       "scenarioId": "VAP-012",
-      "contextTokens": 4753,
-      "latencyMs": 10.220557000000554,
+      "contextTokens": 4751,
+      "latencyMs": 7.242598999997426,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -1320,14 +1396,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 655979.9872948492
     },
     {
       "run": 3,
       "arm": "meko",
       "scenarioId": "VAP-012",
-      "contextTokens": 1961,
-      "latencyMs": 1609.7649470000033,
+      "contextTokens": 1582,
+      "latencyMs": 869.0229099999997,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -1338,14 +1415,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1820.4353208593782
     },
     {
       "run": 4,
       "arm": "baseline",
       "scenarioId": "VAP-001",
       "contextTokens": 3645,
-      "latencyMs": 12.44517800000176,
+      "latencyMs": 6.857540999997582,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -1356,14 +1434,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 531531.6379444592
     },
     {
       "run": 4,
       "arm": "meko",
       "scenarioId": "VAP-001",
-      "contextTokens": 1513,
-      "latencyMs": 1058.8457239999989,
+      "contextTokens": 1134,
+      "latencyMs": 611.3235360000035,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -1374,14 +1453,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1854.991560475423
     },
     {
       "run": 4,
       "arm": "baseline",
       "scenarioId": "VAP-002",
       "contextTokens": 3643,
-      "latencyMs": 8.193207000003895,
+      "latencyMs": 6.783088999996835,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -1392,14 +1472,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 537070.9421624425
     },
     {
       "run": 4,
       "arm": "meko",
       "scenarioId": "VAP-002",
-      "contextTokens": 1695,
-      "latencyMs": 1605.4371050000045,
+      "contextTokens": 1338,
+      "latencyMs": 906.1536840000044,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -1410,14 +1491,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1476.5707226325126
     },
     {
       "run": 4,
       "arm": "baseline",
       "scenarioId": "VAP-003",
       "contextTokens": 3709,
-      "latencyMs": 6.750531999998202,
+      "latencyMs": 7.456838999998581,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -1429,14 +1511,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-6.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 497395.7463746643
     },
     {
       "run": 4,
       "arm": "meko",
       "scenarioId": "VAP-003",
-      "contextTokens": 2250,
-      "latencyMs": 1315.2121100000004,
+      "contextTokens": 1241,
+      "latencyMs": 619.0331809999989,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -1448,14 +1531,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-6.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 2004.7390642215062
     },
     {
       "run": 4,
       "arm": "baseline",
       "scenarioId": "VAP-004",
       "contextTokens": 3781,
-      "latencyMs": 6.993233999994118,
+      "latencyMs": 6.900822999996308,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -1466,14 +1550,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 547905.6628465942
     },
     {
       "run": 4,
       "arm": "meko",
       "scenarioId": "VAP-004",
-      "contextTokens": 1504,
-      "latencyMs": 1059.3711259999982,
+      "contextTokens": 1125,
+      "latencyMs": 614.4058079999959,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -1484,14 +1569,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1831.037378474794
     },
     {
       "run": 4,
       "arm": "baseline",
       "scenarioId": "VAP-005",
       "contextTokens": 3993,
-      "latencyMs": 6.225341999997909,
+      "latencyMs": 6.835224000002199,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -1502,14 +1588,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 584179.8308290576
     },
     {
       "run": 4,
       "arm": "meko",
       "scenarioId": "VAP-005",
-      "contextTokens": 1463,
-      "latencyMs": 1529.356660999998,
+      "contextTokens": 1108,
+      "latencyMs": 601.2155459999994,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -1520,14 +1607,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1842.9330501709965
     },
     {
       "run": 4,
       "arm": "baseline",
       "scenarioId": "VAP-006",
       "contextTokens": 4126,
-      "latencyMs": 16.01090600000316,
+      "latencyMs": 6.803077000004123,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -1538,14 +1626,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 606490.2690352468
     },
     {
       "run": 4,
       "arm": "meko",
       "scenarioId": "VAP-006",
-      "contextTokens": 1902,
-      "latencyMs": 2599.8221129999947,
+      "contextTokens": 1368,
+      "latencyMs": 885.0480279999974,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -1556,14 +1645,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1545.6788295335357
     },
     {
       "run": 4,
       "arm": "baseline",
       "scenarioId": "VAP-007",
       "contextTokens": 4157,
-      "latencyMs": 7.029524999998102,
+      "latencyMs": 6.8780209999968065,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -1574,14 +1664,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 604388.9659542956
     },
     {
       "run": 4,
       "arm": "meko",
       "scenarioId": "VAP-007",
-      "contextTokens": 1443,
-      "latencyMs": 1307.9910640000016,
+      "contextTokens": 1101,
+      "latencyMs": 602.5240179999964,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -1592,14 +1683,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1827.3130482908093
     },
     {
       "run": 4,
       "arm": "baseline",
       "scenarioId": "VAP-008",
-      "contextTokens": 4449,
-      "latencyMs": 13.268363999995927,
+      "contextTokens": 4380,
+      "latencyMs": 8.383199999996577,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -1611,14 +1703,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-4.2"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 522473.51846571575
     },
     {
       "run": 4,
       "arm": "meko",
       "scenarioId": "VAP-008",
-      "contextTokens": 1845,
-      "latencyMs": 1227.6802029999963,
+      "contextTokens": 1292,
+      "latencyMs": 657.2438040000052,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -1630,14 +1723,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-4.2"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1965.7849828889218
     },
     {
       "run": 4,
       "arm": "baseline",
       "scenarioId": "VAP-009",
-      "contextTokens": 4486,
-      "latencyMs": 4.383783999997831,
+      "contextTokens": 4368,
+      "latencyMs": 7.056904999997641,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -1648,14 +1742,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 618968.2304071629
     },
     {
       "run": 4,
       "arm": "meko",
       "scenarioId": "VAP-009",
-      "contextTokens": 1446,
-      "latencyMs": 1099.5626049999992,
+      "contextTokens": 1057,
+      "latencyMs": 615.6022139999986,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -1666,14 +1761,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1717.017866345754
     },
     {
       "run": 4,
       "arm": "baseline",
       "scenarioId": "VAP-010",
-      "contextTokens": 4585,
-      "latencyMs": 7.381607000002987,
+      "contextTokens": 4583,
+      "latencyMs": 6.935241999999562,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -1684,14 +1780,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 660827.6971445682
     },
     {
       "run": 4,
       "arm": "meko",
       "scenarioId": "VAP-010",
-      "contextTokens": 1730,
-      "latencyMs": 1831.0639600000068,
+      "contextTokens": 1350,
+      "latencyMs": 936.09663,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -1702,14 +1799,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1442.158807899992
     },
     {
       "run": 4,
       "arm": "baseline",
       "scenarioId": "VAP-011",
-      "contextTokens": 4666,
-      "latencyMs": 11.449452000000747,
+      "contextTokens": 4664,
+      "latencyMs": 7.253741000000446,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -1720,14 +1818,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 642978.5678865173
     },
     {
       "run": 4,
       "arm": "meko",
       "scenarioId": "VAP-011",
-      "contextTokens": 1181,
-      "latencyMs": 1346.2769889999981,
+      "contextTokens": 734,
+      "latencyMs": 617.0455699999948,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -1738,14 +1837,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1189.5393722703595
     },
     {
       "run": 4,
       "arm": "baseline",
       "scenarioId": "VAP-012",
-      "contextTokens": 4753,
-      "latencyMs": 17.490733000006003,
+      "contextTokens": 4751,
+      "latencyMs": 7.018055000000459,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -1756,14 +1856,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 676968.1913293197
     },
     {
       "run": 4,
       "arm": "meko",
       "scenarioId": "VAP-012",
-      "contextTokens": 1961,
-      "latencyMs": 2169.6650080000036,
+      "contextTokens": 1582,
+      "latencyMs": 883.9128920000003,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -1774,14 +1875,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1789.7691212767147
     },
     {
       "run": 5,
       "arm": "baseline",
       "scenarioId": "VAP-001",
       "contextTokens": 3645,
-      "latencyMs": 14.423899000001256,
+      "latencyMs": 14.309497000002011,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -1792,14 +1894,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 254725.93481095022
     },
     {
       "run": 5,
       "arm": "meko",
       "scenarioId": "VAP-001",
-      "contextTokens": 1513,
-      "latencyMs": 1116.6259470000005,
+      "contextTokens": 1134,
+      "latencyMs": 645.5017220000009,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -1810,14 +1913,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1756.7730051694555
     },
     {
       "run": 5,
       "arm": "baseline",
       "scenarioId": "VAP-002",
       "contextTokens": 3643,
-      "latencyMs": 9.372501999998349,
+      "latencyMs": 6.6174730000057025,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -1828,14 +1932,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 550512.2574730356
     },
     {
       "run": 5,
       "arm": "meko",
       "scenarioId": "VAP-002",
-      "contextTokens": 1695,
-      "latencyMs": 2138.875659000005,
+      "contextTokens": 1338,
+      "latencyMs": 876.2061570000005,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -1846,14 +1951,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1527.0378886415417
     },
     {
       "run": 5,
       "arm": "baseline",
       "scenarioId": "VAP-003",
       "contextTokens": 3709,
-      "latencyMs": 14.044174000002386,
+      "latencyMs": 6.6306169999952544,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -1865,14 +1971,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-6.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 559374.7912151546
     },
     {
       "run": 5,
       "arm": "meko",
       "scenarioId": "VAP-003",
-      "contextTokens": 2250,
-      "latencyMs": 1379.9776180000044,
+      "contextTokens": 1241,
+      "latencyMs": 621.5622010000006,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -1884,14 +1991,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-6.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1996.5821570285589
     },
     {
       "run": 5,
       "arm": "baseline",
       "scenarioId": "VAP-004",
       "contextTokens": 3781,
-      "latencyMs": 12.69785000000411,
+      "latencyMs": 7.0881159999989904,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -1902,14 +2010,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 533428.0646649319
     },
     {
       "run": 5,
       "arm": "meko",
       "scenarioId": "VAP-004",
-      "contextTokens": 1504,
-      "latencyMs": 1066.8738759999978,
+      "contextTokens": 1125,
+      "latencyMs": 621.9903019999983,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -1920,14 +2029,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1808.7098727786965
     },
     {
       "run": 5,
       "arm": "baseline",
       "scenarioId": "VAP-005",
       "contextTokens": 3993,
-      "latencyMs": 5.964359000005061,
+      "latencyMs": 7.038493000000017,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -1938,14 +2048,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 567308.9395698752
     },
     {
       "run": 5,
       "arm": "meko",
       "scenarioId": "VAP-005",
-      "contextTokens": 1463,
-      "latencyMs": 1066.511249999996,
+      "contextTokens": 1108,
+      "latencyMs": 621.670908,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -1956,14 +2067,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1782.2934702937714
     },
     {
       "run": 5,
       "arm": "baseline",
       "scenarioId": "VAP-006",
       "contextTokens": 4126,
-      "latencyMs": 5.875541000001249,
+      "latencyMs": 8.118280000002414,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -1974,14 +2086,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 508235.73466285627
     },
     {
       "run": 5,
       "arm": "meko",
       "scenarioId": "VAP-006",
-      "contextTokens": 1902,
-      "latencyMs": 1683.8584580000024,
+      "contextTokens": 1368,
+      "latencyMs": 995.7362639999992,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -1992,14 +2105,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1373.857766819268
     },
     {
       "run": 5,
       "arm": "baseline",
       "scenarioId": "VAP-007",
       "contextTokens": 4157,
-      "latencyMs": 5.9203239999988,
+      "latencyMs": 6.961465000000317,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -2010,14 +2124,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 597144.422905209
     },
     {
       "run": 5,
       "arm": "meko",
       "scenarioId": "VAP-007",
-      "contextTokens": 1443,
-      "latencyMs": 1051.1432180000047,
+      "contextTokens": 1101,
+      "latencyMs": 621.4919660000014,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -2028,14 +2143,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1771.5434152530902
     },
     {
       "run": 5,
       "arm": "baseline",
       "scenarioId": "VAP-008",
-      "contextTokens": 4449,
-      "latencyMs": 5.8212730000013835,
+      "contextTokens": 4380,
+      "latencyMs": 7.020770000002813,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -2047,14 +2163,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-4.2"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 623863.1944926619
     },
     {
       "run": 5,
       "arm": "meko",
       "scenarioId": "VAP-008",
-      "contextTokens": 1845,
-      "latencyMs": 1132.2457680000007,
+      "contextTokens": 1292,
+      "latencyMs": 634.1657520000008,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -2066,14 +2183,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-4.2"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 2037.3222551444221
     },
     {
       "run": 5,
       "arm": "baseline",
       "scenarioId": "VAP-009",
-      "contextTokens": 4486,
-      "latencyMs": 7.308345999997982,
+      "contextTokens": 4368,
+      "latencyMs": 5.142765999997209,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -2084,14 +2202,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 849348.3856746291
     },
     {
       "run": 5,
       "arm": "meko",
       "scenarioId": "VAP-009",
-      "contextTokens": 1446,
-      "latencyMs": 1040.044157000004,
+      "contextTokens": 1057,
+      "latencyMs": 616.7815100000007,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -2102,14 +2221,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1713.7349010348878
     },
     {
       "run": 5,
       "arm": "baseline",
       "scenarioId": "VAP-010",
-      "contextTokens": 4585,
-      "latencyMs": 8.94213700000546,
+      "contextTokens": 4583,
+      "latencyMs": 6.824072999996133,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -2120,14 +2240,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 671593.0500747276
     },
     {
       "run": 5,
       "arm": "meko",
       "scenarioId": "VAP-010",
-      "contextTokens": 1730,
-      "latencyMs": 2051.840885999998,
+      "contextTokens": 1350,
+      "latencyMs": 880.3168829999995,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -2138,14 +2259,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1533.5386905217413
     },
     {
       "run": 5,
       "arm": "baseline",
       "scenarioId": "VAP-011",
-      "contextTokens": 4666,
-      "latencyMs": 5.84974499999953,
+      "contextTokens": 4664,
+      "latencyMs": 6.8793989999976475,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -2156,14 +2278,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 677966.2002453405
     },
     {
       "run": 5,
       "arm": "meko",
       "scenarioId": "VAP-011",
-      "contextTokens": 1181,
-      "latencyMs": 1396.95631899999,
+      "contextTokens": 734,
+      "latencyMs": 598.578333999998,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -2174,14 +2297,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1226.2388367701972
     },
     {
       "run": 5,
       "arm": "baseline",
       "scenarioId": "VAP-012",
-      "contextTokens": 4753,
-      "latencyMs": 6.040764000004856,
+      "contextTokens": 4751,
+      "latencyMs": 7.168967999998131,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -2192,14 +2316,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 662717.423205298
     },
     {
       "run": 5,
       "arm": "meko",
       "scenarioId": "VAP-012",
-      "contextTokens": 1961,
-      "latencyMs": 1523.5014630000078,
+      "contextTokens": 1582,
+      "latencyMs": 889.3675989999974,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -2210,14 +2335,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1778.792033551477
     },
     {
       "run": 6,
       "arm": "baseline",
       "scenarioId": "VAP-001",
       "contextTokens": 3645,
-      "latencyMs": 4.145111000005272,
+      "latencyMs": 6.678976000002876,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -2228,14 +2354,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 545742.3413407131
     },
     {
       "run": 6,
       "arm": "meko",
       "scenarioId": "VAP-001",
-      "contextTokens": 1513,
-      "latencyMs": 1005.7629860000015,
+      "contextTokens": 1134,
+      "latencyMs": 619.5960620000042,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -2246,14 +2373,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1830.2246730548013
     },
     {
       "run": 6,
       "arm": "baseline",
       "scenarioId": "VAP-002",
       "contextTokens": 3643,
-      "latencyMs": 15.694376999992528,
+      "latencyMs": 6.866533000000345,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -2264,14 +2392,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 530544.3081683022
     },
     {
       "run": 6,
       "arm": "meko",
       "scenarioId": "VAP-002",
-      "contextTokens": 1695,
-      "latencyMs": 1780.2283959999913,
+      "contextTokens": 1338,
+      "latencyMs": 927.7652610000005,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -2282,14 +2411,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1442.1751452062608
     },
     {
       "run": 6,
       "arm": "baseline",
       "scenarioId": "VAP-003",
       "contextTokens": 3709,
-      "latencyMs": 10.13251000001037,
+      "latencyMs": 8.545992999999726,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -2301,14 +2431,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-6.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 434004.5679887778
     },
     {
       "run": 6,
       "arm": "meko",
       "scenarioId": "VAP-003",
-      "contextTokens": 2250,
-      "latencyMs": 1091.9891710000084,
+      "contextTokens": 1241,
+      "latencyMs": 618.4114919999993,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -2320,14 +2451,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-6.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 2006.7544281664182
     },
     {
       "run": 6,
       "arm": "baseline",
       "scenarioId": "VAP-004",
       "contextTokens": 3781,
-      "latencyMs": 9.927287999991677,
+      "latencyMs": 7.275943000000552,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -2338,14 +2470,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 519657.7268403165
     },
     {
       "run": 6,
       "arm": "meko",
       "scenarioId": "VAP-004",
-      "contextTokens": 1504,
-      "latencyMs": 1071.55180500001,
+      "contextTokens": 1125,
+      "latencyMs": 628.2998619999998,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -2356,14 +2489,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1790.546310831436
     },
     {
       "run": 6,
       "arm": "baseline",
       "scenarioId": "VAP-005",
       "contextTokens": 3993,
-      "latencyMs": 12.093975999989198,
+      "latencyMs": 8.087164999997185,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -2374,14 +2508,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 493745.3359739031
     },
     {
       "run": 6,
       "arm": "meko",
       "scenarioId": "VAP-005",
-      "contextTokens": 1463,
-      "latencyMs": 980.4405049999914,
+      "contextTokens": 1108,
+      "latencyMs": 630.1222310000012,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -2392,14 +2527,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1758.3890005620162
     },
     {
       "run": 6,
       "arm": "baseline",
       "scenarioId": "VAP-006",
       "contextTokens": 4126,
-      "latencyMs": 6.1088569999992615,
+      "latencyMs": 6.8309230000013486,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -2410,14 +2546,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 604017.9343258861
     },
     {
       "run": 6,
       "arm": "meko",
       "scenarioId": "VAP-006",
-      "contextTokens": 1902,
-      "latencyMs": 1739.2784729999985,
+      "contextTokens": 1368,
+      "latencyMs": 912.2279930000004,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -2428,14 +2565,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1499.6251052339712
     },
     {
       "run": 6,
       "arm": "baseline",
       "scenarioId": "VAP-007",
       "contextTokens": 4157,
-      "latencyMs": 16.269461000003503,
+      "latencyMs": 6.8968920000043,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -2446,14 +2584,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 602735.2610418444
     },
     {
       "run": 6,
       "arm": "meko",
       "scenarioId": "VAP-007",
-      "contextTokens": 1443,
-      "latencyMs": 1069.1967409999925,
+      "contextTokens": 1101,
+      "latencyMs": 630.1040740000026,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -2464,14 +2603,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1747.3303941850018
     },
     {
       "run": 6,
       "arm": "baseline",
       "scenarioId": "VAP-008",
-      "contextTokens": 4449,
-      "latencyMs": 8.801931000009063,
+      "contextTokens": 4380,
+      "latencyMs": 7.182924000000639,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -2483,14 +2623,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-4.2"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 609779.5271117459
     },
     {
       "run": 6,
       "arm": "meko",
       "scenarioId": "VAP-008",
-      "contextTokens": 1845,
-      "latencyMs": 1066.517989999993,
+      "contextTokens": 1292,
+      "latencyMs": 663.0259090000036,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -2502,14 +2643,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-4.2"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1948.6417988531318
     },
     {
       "run": 6,
       "arm": "baseline",
       "scenarioId": "VAP-009",
-      "contextTokens": 4486,
-      "latencyMs": 5.702269000001252,
+      "contextTokens": 4368,
+      "latencyMs": 7.177146999994875,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -2520,14 +2662,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 608598.3748142708
     },
     {
       "run": 6,
       "arm": "meko",
       "scenarioId": "VAP-009",
-      "contextTokens": 1446,
-      "latencyMs": 1001.5410790000024,
+      "contextTokens": 1057,
+      "latencyMs": 594.0105560000011,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -2538,14 +2681,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1779.4296571389516
     },
     {
       "run": 6,
       "arm": "baseline",
       "scenarioId": "VAP-010",
-      "contextTokens": 4585,
-      "latencyMs": 7.2874379999993835,
+      "contextTokens": 4583,
+      "latencyMs": 7.20819499999925,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -2556,14 +2700,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 635804.1090731419
     },
     {
       "run": 6,
       "arm": "meko",
       "scenarioId": "VAP-010",
-      "contextTokens": 1730,
-      "latencyMs": 1072.2514240000019,
+      "contextTokens": 1350,
+      "latencyMs": 935.6614889999983,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -2574,14 +2719,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1442.829501770808
     },
     {
       "run": 6,
       "arm": "baseline",
       "scenarioId": "VAP-011",
-      "contextTokens": 4666,
-      "latencyMs": 5.885090999989188,
+      "contextTokens": 4664,
+      "latencyMs": 6.9640980000040145,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -2592,14 +2738,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 669720.6156486183
     },
     {
       "run": 6,
       "arm": "meko",
       "scenarioId": "VAP-011",
-      "contextTokens": 1181,
-      "latencyMs": 611.8581009999907,
+      "contextTokens": 734,
+      "latencyMs": 627.8319140000021,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -2610,14 +2757,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1169.1027226118317
     },
     {
       "run": 6,
       "arm": "baseline",
       "scenarioId": "VAP-012",
-      "contextTokens": 4753,
-      "latencyMs": 5.862724999999045,
+      "contextTokens": 4751,
+      "latencyMs": 6.980901000002632,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -2628,14 +2776,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 680571.175554303
     },
     {
       "run": 6,
       "arm": "meko",
       "scenarioId": "VAP-012",
-      "contextTokens": 1961,
-      "latencyMs": 1149.8909110000095,
+      "contextTokens": 1582,
+      "latencyMs": 917.7816460000031,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -2646,14 +2795,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1723.7215484694873
     },
     {
       "run": 7,
       "arm": "baseline",
       "scenarioId": "VAP-001",
       "contextTokens": 3645,
-      "latencyMs": 6.174652000001515,
+      "latencyMs": 6.8732359999994515,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -2664,14 +2814,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 530317.8881098061
     },
     {
       "run": 7,
       "arm": "meko",
       "scenarioId": "VAP-001",
-      "contextTokens": 1513,
-      "latencyMs": 1022.6640040000057,
+      "contextTokens": 1134,
+      "latencyMs": 695.0549639999954,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -2682,14 +2833,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1631.5256472292565
     },
     {
       "run": 7,
       "arm": "baseline",
       "scenarioId": "VAP-002",
       "contextTokens": 3643,
-      "latencyMs": 8.693264999994426,
+      "latencyMs": 7.234031999993022,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -2700,14 +2852,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 503591.91112280317
     },
     {
       "run": 7,
       "arm": "meko",
       "scenarioId": "VAP-002",
-      "contextTokens": 1695,
-      "latencyMs": 1556.6577459999971,
+      "contextTokens": 1338,
+      "latencyMs": 863.1281529999978,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -2718,14 +2871,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1550.175365441942
     },
     {
       "run": 7,
       "arm": "baseline",
       "scenarioId": "VAP-003",
       "contextTokens": 3709,
-      "latencyMs": 12.028154999992694,
+      "latencyMs": 7.2096719999972265,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -2737,14 +2891,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-6.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 514447.81399229076
     },
     {
       "run": 7,
       "arm": "meko",
       "scenarioId": "VAP-003",
-      "contextTokens": 2250,
-      "latencyMs": 1093.2365989999962,
+      "contextTokens": 1241,
+      "latencyMs": 629.8502549999976,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -2756,14 +2911,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-6.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1970.309593666839
     },
     {
       "run": 7,
       "arm": "baseline",
       "scenarioId": "VAP-004",
       "contextTokens": 3781,
-      "latencyMs": 7.144360999998753,
+      "latencyMs": 8.993375999998534,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -2774,14 +2930,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 420420.5406290826
     },
     {
       "run": 7,
       "arm": "meko",
       "scenarioId": "VAP-004",
-      "contextTokens": 1504,
-      "latencyMs": 972.3232229999994,
+      "contextTokens": 1125,
+      "latencyMs": 602.1439890000038,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -2792,14 +2949,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1868.3238902182131
     },
     {
       "run": 7,
       "arm": "baseline",
       "scenarioId": "VAP-005",
       "contextTokens": 3993,
-      "latencyMs": 5.711655000006431,
+      "latencyMs": 7.4443000000028405,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -2810,14 +2968,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 536383.5417700089
     },
     {
       "run": 7,
       "arm": "meko",
       "scenarioId": "VAP-005",
-      "contextTokens": 1463,
-      "latencyMs": 594.2026879999903,
+      "contextTokens": 1108,
+      "latencyMs": 610.2861279999925,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -2828,14 +2987,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1815.5418404004977
     },
     {
       "run": 7,
       "arm": "baseline",
       "scenarioId": "VAP-006",
       "contextTokens": 4126,
-      "latencyMs": 14.553028000009363,
+      "latencyMs": 7.016568000006373,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -2846,14 +3006,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 588036.772393035
     },
     {
       "run": 7,
       "arm": "meko",
       "scenarioId": "VAP-006",
-      "contextTokens": 1902,
-      "latencyMs": 859.5863399999944,
+      "contextTokens": 1368,
+      "latencyMs": 931.6842269999906,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -2864,14 +3025,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1468.3086397254356
     },
     {
       "run": 7,
       "arm": "baseline",
       "scenarioId": "VAP-007",
       "contextTokens": 4157,
-      "latencyMs": 5.77276599999459,
+      "latencyMs": 6.924320000005537,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -2882,14 +3044,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 600347.7597795416
     },
     {
       "run": 7,
       "arm": "meko",
       "scenarioId": "VAP-007",
-      "contextTokens": 1443,
-      "latencyMs": 614.757998999994,
+      "contextTokens": 1101,
+      "latencyMs": 622.6731979999895,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -2900,14 +3063,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1768.1827378091496
     },
     {
       "run": 7,
       "arm": "baseline",
       "scenarioId": "VAP-008",
-      "contextTokens": 4449,
-      "latencyMs": 4.071931999991648,
+      "contextTokens": 4380,
+      "latencyMs": 6.863752000004752,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -2919,14 +3083,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-4.2"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 638134.9442691064
     },
     {
       "run": 7,
       "arm": "meko",
       "scenarioId": "VAP-008",
-      "contextTokens": 1845,
-      "latencyMs": 666.3225180000009,
+      "contextTokens": 1292,
+      "latencyMs": 672.4908159999904,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -2938,14 +3103,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-4.2"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1921.2158281727648
     },
     {
       "run": 7,
       "arm": "baseline",
       "scenarioId": "VAP-009",
-      "contextTokens": 4486,
-      "latencyMs": 6.237206000005244,
+      "contextTokens": 4368,
+      "latencyMs": 6.7562009999965085,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -2956,14 +3122,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 646517.177331204
     },
     {
       "run": 7,
       "arm": "meko",
       "scenarioId": "VAP-009",
-      "contextTokens": 1446,
-      "latencyMs": 591.3958849999908,
+      "contextTokens": 1057,
+      "latencyMs": 624.7431660000002,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -2974,14 +3141,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1691.8952579626932
     },
     {
       "run": 7,
       "arm": "baseline",
       "scenarioId": "VAP-010",
-      "contextTokens": 4585,
-      "latencyMs": 5.660710999989533,
+      "contextTokens": 4583,
+      "latencyMs": 6.872350999998162,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -2992,14 +3160,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 666875.1348703268
     },
     {
       "run": 7,
       "arm": "meko",
       "scenarioId": "VAP-010",
-      "contextTokens": 1730,
-      "latencyMs": 1094.0760299999965,
+      "contextTokens": 1350,
+      "latencyMs": 916.1653339999903,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -3010,14 +3179,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1473.533160336772
     },
     {
       "run": 7,
       "arm": "baseline",
       "scenarioId": "VAP-011",
-      "contextTokens": 4666,
-      "latencyMs": 5.823678000000655,
+      "contextTokens": 4664,
+      "latencyMs": 6.909609000009368,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -3028,14 +3198,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 675002.0153084894
     },
     {
       "run": 7,
       "arm": "meko",
       "scenarioId": "VAP-011",
-      "contextTokens": 1181,
-      "latencyMs": 567.2946950000041,
+      "contextTokens": 734,
+      "latencyMs": 605.2547939999931,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -3046,14 +3217,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1212.7124101721834
     },
     {
       "run": 7,
       "arm": "baseline",
       "scenarioId": "VAP-012",
-      "contextTokens": 4753,
-      "latencyMs": 5.640289000002667,
+      "contextTokens": 4751,
+      "latencyMs": 6.7094579999975394,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -3064,14 +3236,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 708104.8871610408
     },
     {
       "run": 7,
       "arm": "meko",
       "scenarioId": "VAP-012",
-      "contextTokens": 1961,
-      "latencyMs": 839.8237660000013,
+      "contextTokens": 1582,
+      "latencyMs": 890.5685820000072,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -3082,14 +3255,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1776.393230094869
     },
     {
       "run": 8,
       "arm": "baseline",
       "scenarioId": "VAP-001",
       "contextTokens": 3645,
-      "latencyMs": 7.188496000002488,
+      "latencyMs": 6.824949999994715,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -3100,14 +3274,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 534069.8466659569
     },
     {
       "run": 8,
       "arm": "meko",
       "scenarioId": "VAP-001",
-      "contextTokens": 1513,
-      "latencyMs": 591.3164939999988,
+      "contextTokens": 1134,
+      "latencyMs": 612.2004980000056,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -3118,14 +3293,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1852.33433116219
     },
     {
       "run": 8,
       "arm": "baseline",
       "scenarioId": "VAP-002",
       "contextTokens": 3643,
-      "latencyMs": 6.550578000009409,
+      "latencyMs": 6.4925769999972545,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -3136,14 +3312,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 561102.3173081413
     },
     {
       "run": 8,
       "arm": "meko",
       "scenarioId": "VAP-002",
-      "contextTokens": 1695,
-      "latencyMs": 1001.0418550000031,
+      "contextTokens": 1338,
+      "latencyMs": 924.707963000008,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -3154,14 +3331,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1446.9433091709934
     },
     {
       "run": 8,
       "arm": "baseline",
       "scenarioId": "VAP-003",
       "contextTokens": 3709,
-      "latencyMs": 5.960011000002851,
+      "latencyMs": 6.5563700000057,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -3173,14 +3351,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-6.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 565709.3788173601
     },
     {
       "run": 8,
       "arm": "meko",
       "scenarioId": "VAP-003",
-      "contextTokens": 2250,
-      "latencyMs": 598.2030550000054,
+      "contextTokens": 1241,
+      "latencyMs": 633.2433519999904,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -3192,14 +3371,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-6.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1959.7521175398283
     },
     {
       "run": 8,
       "arm": "baseline",
       "scenarioId": "VAP-004",
       "contextTokens": 3781,
-      "latencyMs": 5.948852999994415,
+      "latencyMs": 6.934429000000819,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -3210,14 +3390,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 545250.3731741364
     },
     {
       "run": 8,
       "arm": "meko",
       "scenarioId": "VAP-004",
-      "contextTokens": 1504,
-      "latencyMs": 587.8389049999969,
+      "contextTokens": 1125,
+      "latencyMs": 624.0629849999968,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -3228,14 +3409,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1802.7026550853768
     },
     {
       "run": 8,
       "arm": "baseline",
       "scenarioId": "VAP-005",
       "contextTokens": 3993,
-      "latencyMs": 5.83496799999557,
+      "latencyMs": 7.39023800000723,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -3246,14 +3428,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 540307.3622251535
     },
     {
       "run": 8,
       "arm": "meko",
       "scenarioId": "VAP-005",
-      "contextTokens": 1463,
-      "latencyMs": 605.3603549999971,
+      "contextTokens": 1108,
+      "latencyMs": 622.4908120000036,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -3264,14 +3447,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1779.9459504311424
     },
     {
       "run": 8,
       "arm": "baseline",
       "scenarioId": "VAP-006",
       "contextTokens": 4126,
-      "latencyMs": 5.769780000002356,
+      "latencyMs": 5.561914999998407,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -3282,14 +3466,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 741830.8262534003
     },
     {
       "run": 8,
       "arm": "meko",
       "scenarioId": "VAP-006",
-      "contextTokens": 1902,
-      "latencyMs": 886.6407529999997,
+      "contextTokens": 1368,
+      "latencyMs": 897.9497680000059,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -3300,14 +3485,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1523.470520012419
     },
     {
       "run": 8,
       "arm": "baseline",
       "scenarioId": "VAP-007",
       "contextTokens": 4157,
-      "latencyMs": 5.74081699999806,
+      "latencyMs": 6.78135000000475,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -3318,14 +3504,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 613004.785182462
     },
     {
       "run": 8,
       "arm": "meko",
       "scenarioId": "VAP-007",
-      "contextTokens": 1443,
-      "latencyMs": 626.9304059999995,
+      "contextTokens": 1101,
+      "latencyMs": 617.7135520000011,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -3336,14 +3523,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1782.3795453980877
     },
     {
       "run": 8,
       "arm": "baseline",
       "scenarioId": "VAP-008",
-      "contextTokens": 4449,
-      "latencyMs": 5.641355999992811,
+      "contextTokens": 4380,
+      "latencyMs": 7.785854999994626,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -3355,14 +3543,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-4.2"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 562558.6399956105
     },
     {
       "run": 8,
       "arm": "meko",
       "scenarioId": "VAP-008",
-      "contextTokens": 1845,
-      "latencyMs": 628.3386909999972,
+      "contextTokens": 1292,
+      "latencyMs": 659.4084759999969,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -3374,14 +3563,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-4.2"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1959.331805737975
     },
     {
       "run": 8,
       "arm": "baseline",
       "scenarioId": "VAP-009",
-      "contextTokens": 4486,
-      "latencyMs": 10.304323000003933,
+      "contextTokens": 4368,
+      "latencyMs": 6.740348999999696,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -3392,14 +3582,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 648037.6609579411
     },
     {
       "run": 8,
       "arm": "meko",
       "scenarioId": "VAP-009",
-      "contextTokens": 1446,
-      "latencyMs": 597.8568259999884,
+      "contextTokens": 1057,
+      "latencyMs": 602.9820020000043,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -3410,14 +3601,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1752.9544770724226
     },
     {
       "run": 8,
       "arm": "baseline",
       "scenarioId": "VAP-010",
-      "contextTokens": 4585,
-      "latencyMs": 5.653804000001401,
+      "contextTokens": 4583,
+      "latencyMs": 6.848473999998532,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -3428,14 +3620,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 669200.1751048455
     },
     {
       "run": 8,
       "arm": "meko",
       "scenarioId": "VAP-010",
-      "contextTokens": 1730,
-      "latencyMs": 902.8277509999898,
+      "contextTokens": 1350,
+      "latencyMs": 909.9447419999924,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -3446,14 +3639,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1483.606572672532
     },
     {
       "run": 8,
       "arm": "baseline",
       "scenarioId": "VAP-011",
-      "contextTokens": 4666,
-      "latencyMs": 5.705133999988902,
+      "contextTokens": 4664,
+      "latencyMs": 6.994726999997511,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -3464,14 +3658,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 666787.9961579143
     },
     {
       "run": 8,
       "arm": "meko",
       "scenarioId": "VAP-011",
-      "contextTokens": 1181,
-      "latencyMs": 592.1222249999992,
+      "contextTokens": 734,
+      "latencyMs": 593.7888519999979,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -3482,14 +3677,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1236.1296402378443
     },
     {
       "run": 8,
       "arm": "baseline",
       "scenarioId": "VAP-012",
-      "contextTokens": 4753,
-      "latencyMs": 8.195537999999942,
+      "contextTokens": 4751,
+      "latencyMs": 7.1400529999955324,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -3500,14 +3696,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 665401.223212625
     },
     {
       "run": 8,
       "arm": "meko",
       "scenarioId": "VAP-012",
-      "contextTokens": 1961,
-      "latencyMs": 851.693809999997,
+      "contextTokens": 1582,
+      "latencyMs": 879.3969079999952,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -3518,14 +3715,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1798.9601573627647
     },
     {
       "run": 9,
       "arm": "baseline",
       "scenarioId": "VAP-001",
       "contextTokens": 3645,
-      "latencyMs": 5.705436999996891,
+      "latencyMs": 6.5922669999999925,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -3536,14 +3734,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 552920.5658690712
     },
     {
       "run": 9,
       "arm": "meko",
       "scenarioId": "VAP-001",
-      "contextTokens": 1513,
-      "latencyMs": 583.4180530000012,
+      "contextTokens": 1134,
+      "latencyMs": 623.2999249999993,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -3554,14 +3753,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1819.3488471862102
     },
     {
       "run": 9,
       "arm": "baseline",
       "scenarioId": "VAP-002",
       "contextTokens": 3643,
-      "latencyMs": 5.665527999997721,
+      "latencyMs": 9.376350000005914,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -3572,14 +3772,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 388530.71824299457
     },
     {
       "run": 9,
       "arm": "meko",
       "scenarioId": "VAP-002",
-      "contextTokens": 1695,
-      "latencyMs": 903.7176979999931,
+      "contextTokens": 1338,
+      "latencyMs": 899.5756429999892,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -3590,14 +3791,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1487.3679722340103
     },
     {
       "run": 9,
       "arm": "baseline",
       "scenarioId": "VAP-003",
       "contextTokens": 3709,
-      "latencyMs": 5.686040000000503,
+      "latencyMs": 6.564082999990205,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -3609,14 +3811,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-6.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 565044.6528487734
     },
     {
       "run": 9,
       "arm": "meko",
       "scenarioId": "VAP-003",
-      "contextTokens": 2250,
-      "latencyMs": 600.0591580000037,
+      "contextTokens": 1241,
+      "latencyMs": 636.9830569999904,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -3628,14 +3831,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-6.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1948.2464821666658
     },
     {
       "run": 9,
       "arm": "baseline",
       "scenarioId": "VAP-004",
       "contextTokens": 3781,
-      "latencyMs": 5.916870000000927,
+      "latencyMs": 6.90087900000799,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -3646,14 +3850,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 547901.2166414775
     },
     {
       "run": 9,
       "arm": "meko",
       "scenarioId": "VAP-004",
-      "contextTokens": 1504,
-      "latencyMs": 574.2407119999989,
+      "contextTokens": 1125,
+      "latencyMs": 617.1696380000067,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -3664,14 +3869,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1822.837564799304
     },
     {
       "run": 9,
       "arm": "baseline",
       "scenarioId": "VAP-005",
       "contextTokens": 3993,
-      "latencyMs": 5.861061000003247,
+      "latencyMs": 6.805751000007149,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -3682,14 +3888,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 586709.681267476
     },
     {
       "run": 9,
       "arm": "meko",
       "scenarioId": "VAP-005",
-      "contextTokens": 1463,
-      "latencyMs": 624.0136560000101,
+      "contextTokens": 1108,
+      "latencyMs": 651.1298079999979,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -3700,14 +3907,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1701.6576209332497
     },
     {
       "run": 9,
       "arm": "baseline",
       "scenarioId": "VAP-006",
       "contextTokens": 4126,
-      "latencyMs": 6.14582099999825,
+      "latencyMs": 6.910019000002649,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -3718,14 +3926,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 597104.0021740054
     },
     {
       "run": 9,
       "arm": "meko",
       "scenarioId": "VAP-006",
-      "contextTokens": 1902,
-      "latencyMs": 873.5848799999949,
+      "contextTokens": 1368,
+      "latencyMs": 926.8689359999989,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -3736,14 +3945,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1475.9368308358125
     },
     {
       "run": 9,
       "arm": "baseline",
       "scenarioId": "VAP-007",
       "contextTokens": 4157,
-      "latencyMs": 5.708152999999584,
+      "latencyMs": 9.026975000000675,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -3754,14 +3964,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 460508.6421530678
     },
     {
       "run": 9,
       "arm": "meko",
       "scenarioId": "VAP-007",
-      "contextTokens": 1443,
-      "latencyMs": 604.1225660000055,
+      "contextTokens": 1101,
+      "latencyMs": 627.8733230000071,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -3772,14 +3983,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1753.5384283240005
     },
     {
       "run": 9,
       "arm": "baseline",
       "scenarioId": "VAP-008",
-      "contextTokens": 4449,
-      "latencyMs": 6.052957000007154,
+      "contextTokens": 4380,
+      "latencyMs": 6.977463999995962,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -3791,14 +4003,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-4.2"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 627735.234463773
     },
     {
       "run": 9,
       "arm": "meko",
       "scenarioId": "VAP-008",
-      "contextTokens": 1845,
-      "latencyMs": 659.186704000007,
+      "contextTokens": 1292,
+      "latencyMs": 677.7094159999979,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -3810,14 +4023,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-4.2"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1906.4217930240532
     },
     {
       "run": 9,
       "arm": "baseline",
       "scenarioId": "VAP-009",
-      "contextTokens": 4486,
-      "latencyMs": 5.662041000003228,
+      "contextTokens": 4368,
+      "latencyMs": 9.880577000003541,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -3828,14 +4042,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 442079.44536016823
     },
     {
       "run": 9,
       "arm": "meko",
       "scenarioId": "VAP-009",
-      "contextTokens": 1446,
-      "latencyMs": 617.4040589999931,
+      "contextTokens": 1057,
+      "latencyMs": 604.392022,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -3846,14 +4061,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1748.8649113902432
     },
     {
       "run": 9,
       "arm": "baseline",
       "scenarioId": "VAP-010",
-      "contextTokens": 4585,
-      "latencyMs": 5.93828499999654,
+      "contextTokens": 4583,
+      "latencyMs": 6.898228999998537,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -3864,14 +4080,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 664373.4210622716
     },
     {
       "run": 9,
       "arm": "meko",
       "scenarioId": "VAP-010",
-      "contextTokens": 1730,
-      "latencyMs": 876.2263860000094,
+      "contextTokens": 1350,
+      "latencyMs": 885.6061329999939,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -3882,14 +4099,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1524.3796871944305
     },
     {
       "run": 9,
       "arm": "baseline",
       "scenarioId": "VAP-011",
-      "contextTokens": 4666,
-      "latencyMs": 7.924947000006796,
+      "contextTokens": 4664,
+      "latencyMs": 12.600030000001425,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -3900,14 +4118,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 370157.84883047675
     },
     {
       "run": 9,
       "arm": "meko",
       "scenarioId": "VAP-011",
-      "contextTokens": 1181,
-      "latencyMs": 606.258885999996,
+      "contextTokens": 734,
+      "latencyMs": 625.983110000001,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -3918,14 +4137,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1172.5555981853868
     },
     {
       "run": 9,
       "arm": "baseline",
       "scenarioId": "VAP-012",
-      "contextTokens": 4753,
-      "latencyMs": 5.917346000001999,
+      "contextTokens": 4751,
+      "latencyMs": 6.689790000003995,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -3936,14 +4156,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 710186.7173703753
     },
     {
       "run": 9,
       "arm": "meko",
       "scenarioId": "VAP-012",
-      "contextTokens": 1961,
-      "latencyMs": 961.3307440000062,
+      "contextTokens": 1582,
+      "latencyMs": 869.0777730000118,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -3954,14 +4175,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1820.3204007151367
     },
     {
       "run": 10,
       "arm": "baseline",
       "scenarioId": "VAP-001",
       "contextTokens": 3645,
-      "latencyMs": 6.427152000003844,
+      "latencyMs": 6.466346000001067,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -3972,14 +4194,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 563687.7457530727
     },
     {
       "run": 10,
       "arm": "meko",
       "scenarioId": "VAP-001",
-      "contextTokens": 1513,
-      "latencyMs": 591.7961969999888,
+      "contextTokens": 1134,
+      "latencyMs": 605.0674779999972,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -3990,14 +4213,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1874.1711317031077
     },
     {
       "run": 10,
       "arm": "baseline",
       "scenarioId": "VAP-002",
       "contextTokens": 3643,
-      "latencyMs": 5.76523500001349,
+      "latencyMs": 6.516650000005029,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -4008,14 +4232,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 559029.5627350231
     },
     {
       "run": 10,
       "arm": "meko",
       "scenarioId": "VAP-002",
-      "contextTokens": 1695,
-      "latencyMs": 867.4988950000115,
+      "contextTokens": 1338,
+      "latencyMs": 874.9587850000098,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -4026,14 +4251,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1529.2148875332282
     },
     {
       "run": 10,
       "arm": "baseline",
       "scenarioId": "VAP-003",
       "contextTokens": 3709,
-      "latencyMs": 5.851364999994985,
+      "latencyMs": 6.584136000004946,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -4045,14 +4271,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-6.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 563323.722352821
     },
     {
       "run": 10,
       "arm": "meko",
       "scenarioId": "VAP-003",
-      "contextTokens": 2250,
-      "latencyMs": 596.1193300000014,
+      "contextTokens": 1241,
+      "latencyMs": 630.9270590000087,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -4064,14 +4291,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-6.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1966.9468638211993
     },
     {
       "run": 10,
       "arm": "baseline",
       "scenarioId": "VAP-004",
       "contextTokens": 3781,
-      "latencyMs": 5.783395000005839,
+      "latencyMs": 6.671459999997751,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -4082,14 +4310,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 566742.5121339669
     },
     {
       "run": 10,
       "arm": "meko",
       "scenarioId": "VAP-004",
-      "contextTokens": 1504,
-      "latencyMs": 601.4610769999999,
+      "contextTokens": 1125,
+      "latencyMs": 602.4518010000029,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -4100,14 +4329,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1867.3693034573475
     },
     {
       "run": 10,
       "arm": "baseline",
       "scenarioId": "VAP-005",
       "contextTokens": 3993,
-      "latencyMs": 6.301154000000679,
+      "latencyMs": 8.235027000002447,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -4118,14 +4348,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 484880.01314371085
     },
     {
       "run": 10,
       "arm": "meko",
       "scenarioId": "VAP-005",
-      "contextTokens": 1463,
-      "latencyMs": 1144.6749049999926,
+      "contextTokens": 1108,
+      "latencyMs": 644.108441999997,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -4136,14 +4367,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1720.207231812691
     },
     {
       "run": 10,
       "arm": "baseline",
       "scenarioId": "VAP-006",
       "contextTokens": 4126,
-      "latencyMs": 5.791100999995251,
+      "latencyMs": 7.607210000001942,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -4154,14 +4386,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 542380.1893202562
     },
     {
       "run": 10,
       "arm": "meko",
       "scenarioId": "VAP-006",
-      "contextTokens": 1902,
-      "latencyMs": 1824.058938999995,
+      "contextTokens": 1368,
+      "latencyMs": 886.6522669999977,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -4172,14 +4405,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1542.882199612087
     },
     {
       "run": 10,
       "arm": "baseline",
       "scenarioId": "VAP-007",
       "contextTokens": 4157,
-      "latencyMs": 5.826364000007743,
+      "latencyMs": 10.946028999998816,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -4190,14 +4424,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 379772.42706011917
     },
     {
       "run": 10,
       "arm": "meko",
       "scenarioId": "VAP-007",
-      "contextTokens": 1443,
-      "latencyMs": 1032.1952020000026,
+      "contextTokens": 1101,
+      "latencyMs": 639.3781470000104,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -4208,14 +4443,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1721.9856592940175
     },
     {
       "run": 10,
       "arm": "baseline",
       "scenarioId": "VAP-008",
-      "contextTokens": 4449,
-      "latencyMs": 5.858175000001211,
+      "contextTokens": 4380,
+      "latencyMs": 6.7287149999901885,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -4227,14 +4463,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-4.2"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 650941.5244970826
     },
     {
       "run": 10,
       "arm": "meko",
       "scenarioId": "VAP-008",
-      "contextTokens": 1845,
-      "latencyMs": 1175.652528999999,
+      "contextTokens": 1292,
+      "latencyMs": 644.3245349999925,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -4246,14 +4483,15 @@
         "POL-4.1",
         "POL-5.1",
         "POL-4.2"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 2005.2006866384736
     },
     {
       "run": 10,
       "arm": "baseline",
       "scenarioId": "VAP-009",
-      "contextTokens": 4486,
-      "latencyMs": 5.901905999999144,
+      "contextTokens": 4368,
+      "latencyMs": 6.981902999992599,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -4264,14 +4502,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 625617.3997267836
     },
     {
       "run": 10,
       "arm": "meko",
       "scenarioId": "VAP-009",
-      "contextTokens": 1446,
-      "latencyMs": 1095.2168759999913,
+      "contextTokens": 1057,
+      "latencyMs": 592.6479160000017,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -4282,14 +4521,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1783.520993601194
     },
     {
       "run": 10,
       "arm": "baseline",
       "scenarioId": "VAP-010",
-      "contextTokens": 4585,
-      "latencyMs": 8.284537999992608,
+      "contextTokens": 4583,
+      "latencyMs": 6.950132999991183,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -4300,14 +4540,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 659411.8414720717
     },
     {
       "run": 10,
       "arm": "meko",
       "scenarioId": "VAP-010",
-      "contextTokens": 1730,
-      "latencyMs": 1697.7335319999984,
+      "contextTokens": 1350,
+      "latencyMs": 898.5097990000068,
       "verdict": "ESCALATE",
       "correct": true,
       "citedRules": [
@@ -4318,14 +4559,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1502.4877875594432
     },
     {
       "run": 10,
       "arm": "baseline",
       "scenarioId": "VAP-011",
-      "contextTokens": 4666,
-      "latencyMs": 4.291960000002291,
+      "contextTokens": 4664,
+      "latencyMs": 6.710393000001204,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -4336,14 +4578,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 695041.2591332822
     },
     {
       "run": 10,
       "arm": "meko",
       "scenarioId": "VAP-011",
-      "contextTokens": 1181,
-      "latencyMs": 1110.6819530000066,
+      "contextTokens": 734,
+      "latencyMs": 624.8814220000058,
       "verdict": "REJECT",
       "correct": true,
       "citedRules": [
@@ -4354,14 +4597,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1174.6228550862456
     },
     {
       "run": 10,
       "arm": "baseline",
       "scenarioId": "VAP-012",
-      "contextTokens": 4753,
-      "latencyMs": 5.575075000000652,
+      "contextTokens": 4751,
+      "latencyMs": 6.7432950000074925,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -4372,14 +4616,15 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 704551.7065462391
     },
     {
       "run": 10,
       "arm": "meko",
       "scenarioId": "VAP-012",
-      "contextTokens": 1961,
-      "latencyMs": 1655.3723070000124,
+      "contextTokens": 1582,
+      "latencyMs": 865.5157519999921,
       "verdict": "APPROVE",
       "correct": true,
       "citedRules": [
@@ -4390,8 +4635,9 @@
         "POL-3.2",
         "POL-4.1",
         "POL-5.1"
-      ]
+      ],
+      "contextVelocityTokensPerSec": 1827.8119102331652
     }
   ],
-  "markdown": "Measured 2026-12-06T03:50:00.224Z · 10 runs × 12 scenarios · tokenizer: cl100k_base · price: $0.25/1M input tokens (gpt-5-mini).\n\n| Arm | Context tokens per task | Context assembly latency per task | Estimated input cost per 12-task run | Decision quality |\n|---|---:|---:|---:|---:|\n| Baseline — full policy + full ledger + history | 4,166 ± 0 | 8 ms ± 1 ms | $0.0125 | 100.0% |\n| **Meko-retrieved context** | **1,661 ± 0** | **1023 ms ± 294 ms** | **$0.0050** | **100.0%** |\n\n**60.1% fewer context tokens** at the same measured decision quality.\n\nToken counts are measured, not estimated. Latency is wall-clock context assembly (PostgreSQL reads plus Meko searches) on the benchmark machine. The pipeline's narrative layer is deterministic, so this is not an LLM billing claim."
+  "markdown": "Measured 2026-12-06T04:45:01.558Z · 10 runs × 12 scenarios · tokenizer: cl100k_base · price: $0.25/1M input tokens (gpt-5-mini).\n\n| Arm | Context tokens per task | Context assembly latency per task | Context velocity | Estimated input cost per 12-task run | Decision quality |\n|---|---:|---:|---:|---:|---:|\n| Baseline — full policy + full ledger + history | 4,150 ± 0 | 7 ms ± 0 ms | 566,705 tok/s | $0.0124 | 100.0% |\n| **Meko-retrieved context** | **1,203 ± 0** | **718 ms ± 5 ms** | **1,675 tok/s** | **$0.0036** | **100.0%** |\n\n**71.0% fewer context tokens** at the same measured decision quality.\n\nToken counts are measured, not estimated. Latency is wall-clock context assembly (PostgreSQL reads plus Meko searches) on the benchmark machine. The pipeline's narrative layer is deterministic, so this is not an LLM billing claim.\n\nNavier–Stokes flow pruning removed 310 redundant token(s) per task in the Meko arm before the gate. Context velocity is tokens processed per second of context assembly; the retrieval-bound Meko arm is slower, which is why the win is measured in tokens and auditability, not speed."
 }

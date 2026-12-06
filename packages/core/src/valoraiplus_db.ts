@@ -401,13 +401,14 @@ export class ValorDb {
     const result = await this.pool.query(
       `SELECT d.id, d.scenario_id, d.title, d.vendor_name, d.amount_usd, d.category, d.verdict,
               d.status, d.tokens_total, d.latency_ms, d.merkle_root, d.created_at, d.failure_json,
-              d.resumed_from, r.manifest_json, r.signature, r.public_key
+              d.resumed_from, d.trace_json, r.manifest_json, r.signature, r.public_key
        FROM decisions d LEFT JOIN merkle_roots r ON r.decision_id = d.id
        ORDER BY d.created_at`,
     );
     const summaries: DecisionSummary[] = [];
     for (const row of result.rows) {
       const manifest = row.manifest_json as MerkleManifest | null;
+      const trace = row.trace_json as DecisionRecord | null;
       const leaves = await this.getLeaves(row.id);
       let verified = false;
       if (manifest && leaves.length > 0) {
@@ -430,6 +431,8 @@ export class ValorDb {
         tags: [],
         hasFailure: Boolean(row.failure_json),
         resumedFrom: row.resumed_from ?? undefined,
+        flow: trace?.flow,
+        riskIndex: trace?.gate?.riskIndex,
       });
     }
     return summaries;

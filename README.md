@@ -4,6 +4,8 @@
 
 ValorAiAgent++ uses **Meko** as the shared context layer and **PostgreSQL 16 / YugabyteDB YSQL** as the structured audit store. Every decision ships with a replayable agent trace, the exact policy and memory IDs the agents retrieved, the PostgreSQL rows they read, a deterministic policy gate, and an **Ed25519-signed Merkle manifest** that can be verified against both stores.
 
+The upgraded build adds three inspectable components on top of the three-agent pipeline: **ValorAiCoder++** compiles the policy playbook into executable checks and can diagnose and patch a failing run; the **Navier-Stokes Context Flow Engine** measures how context moves through each agent (velocity, pressure, viscosity, pruning); and the **Millennium solver** independently re-derives the verdict from nine constraints while a spectral anomaly scorer produces a 0.00–1.00 Risk Index. All three are deterministic heuristics, not physical simulations or trained models, and they are labelled as such in the UI.
+
 > **Synthetic data only.** All vendors, requests, and amounts are fictional. No real credentials or PII are included. Mock mode is labelled everywhere and is never presented as real Meko.
 
 **Authored by Donny Gillson SGAU · That's Edutainment**  
@@ -21,7 +23,7 @@ The interface is built around five inspectable steps. Each step takes about 20 s
 | **2. Inspect the trace** | Scroll to **What each agent actually did**. | Three color-coded agent turns. Every PostgreSQL query, Meko `context_search`, memory write, gate check, and conversation turn is timestamped and attributed. |
 | **3. Verify the seal** | Press **Verify trace** in the Merkle panel. | Green **Verified** badge. The root is recomputed from the seven PostgreSQL leaves, the three agent-owned Meko conversations are re-fetched, and the combined digest plus Ed25519 signature are checked. |
 | **4. Simulate tamper** | Press **Simulate tamper**. | Red **Tamper detected** badge. The gate leaf is mutated in memory, the recomputed root no longer matches, and its inclusion proof fails against the stored root. The database and Meko are untouched. Press **Verify trace** to restore the green state. |
-| **5. Resume a failure** | Run `pnpm setup -- --force`, then open **VAP-012** and press **Resume from Agent 1 checkpoint**. | Agent 2 times out after retrieval. Resume skips Agent 1 (marked **Skipped on resume**), continues at Agent 2, and seals a new manifest whose `previousRoot` points at the failed trace. |
+| **5. Resume a failure** | Run `pnpm setup -- --force`, then open **VAP-012** and press **Resume from Agent 1 checkpoint**. | Agent 2 times out after retrieval. Resume skips Agent 1 (marked **Skipped on resume**), continues at Agent 2, and seals a new manifest whose `previousRoot` points at the failed trace. ValorAiCoder++ diagnoses the failure, logs a patch to the coder datapack, and the flow panel shows the patched-and-resumed status. |
 
 ![Decision page](docs/screenshots/valoraiplus_decision.webp)
 
@@ -29,11 +31,11 @@ A longer, screenshot-led walkthrough is in [`docs/valoraiplus_judge_script.md`](
 
 ---
 
-## Demo video (4 min 16 s)
+## Demo video (4 min 0 s)
 
 [`video/ValorAiAgent_ContextCon_Demo.mp4`](video/ValorAiAgent_ContextCon_Demo.mp4) follows the same five-step path against the live Meko + PostgreSQL instance, then shows the measured benchmark and the failure/resume trace. It is 1920x1080 H.264/AAC with synthetic narration. The scene-by-scene script and timing table are in [`video/valoraiplus_demo_script.md`](video/valoraiplus_demo_script.md).
 
-**Public copy:** [watch the demo](https://files.manuscdn.com/user_upload_by_module/session_file/310419663031533189/uiqMxbBlAvSIazYc.mp4) *(direct MP4; replace with the YouTube/Vimeo link when published).*
+**Public copy:** [watch the demo](https://files.manuscdn.com/user_upload_by_module/session_file/310419663031533189/STFaCzdYXXinYArX.mp4) *(direct MP4; replace with the YouTube/Vimeo link when published).*
 
 ---
 
@@ -105,19 +107,27 @@ flowchart LR
   A1 -->|checkpoint + intake memory| PG
   A1 --> A2[Agent 2 · Compliance & Risk]
   A2 -->|policy KB + collective memory| MC[(Meko compliance datapack)]
+  A2 -->|compiled policies + query plan| C[(Meko coder datapack)]
   A2 --> G{Deterministic policy gate}
+  A2 --> S[Millennium solver · 9 constraints + spectral risk]
+  G --> S
   G --> A3[Agent 3 · Decision & Audit]
+  S --> A3
   A3 -->|durable learnings + precedent| MC
   A3 -->|7 trace leaves + signed manifest| PG
   A3 -->|sealed audit artifact| MC
+  A1 --> F[Navier-Stokes Context Flow Engine]
+  A2 --> F
+  A3 --> F
   PG --> V[Verify: recompute root + re-fetch Meko + Ed25519]
   MC --> V
+  C --> V
   V --> W
 ```
 
 ### Why two stores?
 
-**Meko is the context layer.** It holds the vendor onboarding corpus, the policy knowledge base, collective compliance memory, per-request agent conversations, and sealed audit artifacts. Retrieval is scoped by datapack and agent, so the trace shows *what context the agent actually saw*, not a reconstructed prompt.
+**Meko is the context layer.** It holds the vendor onboarding corpus (`valoraiplus_intake_dp`), the policy knowledge base and collective compliance memory (`valoraiplus_compliance_dp`), the compiled policy catalog and self-heal patches (`valoraiplus_coder_dp`), per-request agent conversations, and sealed audit artifacts. Retrieval is scoped by datapack and agent, so the trace shows *what context the agent actually saw*, not a reconstructed prompt.
 
 **PostgreSQL/YugabyteDB is the structured audit store.** It holds vendors, requests, decisions, checkpoints, the seven canonical trace leaves, and the signed manifests. The schema avoids extensions and vendor-only types so the same migration runs on PostgreSQL 16 and YugabyteDB YSQL.
 
@@ -147,7 +157,25 @@ The leaf order is fixed and documented in [`docs/valoraiplus_saint_paul_format.m
 
 Leaf hash = `SHA-256(0x00 || canonical JSON)`; node hash = `SHA-256(0x01 || left || right)`; odd nodes are promoted, never duplicated. The manifest embeds the Ed25519 public key and signature, the combined Meko digest, the conversation IDs, and optional `previousRoot` / `resumedFrom` fields for resumed workflows.
 
+The gate leaf also carries the Millennium solver's result (nine constraint evaluations, agreement flag, spectral Risk Index) and the hash of the ValorAiCoder++ compiled policy set, so a change to the solver logic or the compiled rules breaks verification.
+
 `STPAUL_NODE_SEALED` is this project's own manifest layout. It is **not** an external standard.
+
+---
+
+## The upgrade layer
+
+The three additions are deterministic and fully inspectable; none of them calls an LLM. The judge page shows each one next to the trace it explains.
+
+| Component | What it does | Where to see it |
+|---|---|---|
+| **ValorAiCoder++** | Compiles the policy playbook into a typed check catalog, verifies the compiled gate against the gate, hashes the policy set into the Merkle leaf, builds and optimizes the Agent 2 retrieval query plan, and on failure produces a diagnosis, a patch record in `valoraiplus_coder_dp`, and a self-heal event before resume. | **Coder** block on each decision page; `pnpm scenarios` output; `healAndResumeTrace` in the integration test. |
+| **Navier-Stokes Context Flow Engine** | Per agent turn, computes a flow vector (velocity in tokens/s, token pressure against the 8,192-token window, retrieval viscosity, pruned tokens), prunes redundant retrieved context, and drives the live **ValorIntellitreeFlow** canvas. | Home page `#flow` section and the **Flow** panel on each decision page. |
+| **Millennium solver** | Re-derives the verdict from nine named constraints (C1–C9) over the scenario facts; reports agreement or discrepancy against the gate; scores anomalies with a cosine-similarity graph and power iteration to produce a 0.00–1.00 Risk Index. | **Solver** block on each decision page; `solver` in `output/benchmark.json`. |
+
+The flow metrics are **heuristic measurements** of context assembly, not a fluid simulation. The solver is a deterministic constraint evaluator, not a trained model. The Risk Index is a spectral score over the decision's own evidence graph, not a probability of fraud.
+
+![Context flow, Millennium solver, and ValorAiCoder++ evidence on the VAP-001 decision page](docs/screenshots/valoraiplus_flow_panel.webp)
 
 ---
 
@@ -155,20 +183,22 @@ Leaf hash = `SHA-256(0x00 || canonical JSON)`; node hash = `SHA-256(0x01 || left
 
 <!-- BENCHMARK:START -->
 
-Measured 2026-12-06T03:50:00.224Z · 10 runs × 12 scenarios · tokenizer: cl100k_base · price: $0.25/1M input tokens (gpt-5-mini).
+Measured 2026-12-06T04:45:01.558Z · 10 runs × 12 scenarios · tokenizer: cl100k_base · price: $0.25/1M input tokens (gpt-5-mini).
 
-| Arm | Context tokens per task | Context assembly latency per task | Estimated input cost per 12-task run | Decision quality |
-|---|---:|---:|---:|---:|
-| Baseline — full policy + full ledger + history | 4,166 ± 0 | 8 ms ± 1 ms | $0.0125 | 100.0% |
-| **Meko-retrieved context** | **1,661 ± 0** | **1023 ms ± 294 ms** | **$0.0050** | **100.0%** |
+| Arm | Context tokens per task | Context assembly latency per task | Context velocity | Estimated input cost per 12-task run | Decision quality |
+|---|---:|---:|---:|---:|---:|
+| Baseline — full policy + full ledger + history | 4,150 ± 0 | 7 ms ± 0 ms | 566,705 tok/s | $0.0124 | 100.0% |
+| **Meko-retrieved context** | **1,203 ± 0** | **718 ms ± 5 ms** | **1,675 tok/s** | **$0.0036** | **100.0%** |
 
-**60.1% fewer context tokens** at the same measured decision quality.
+**71.0% fewer context tokens** at the same measured decision quality.
 
 Token counts are measured, not estimated. Latency is wall-clock context assembly (PostgreSQL reads plus Meko searches) on the benchmark machine. The pipeline's narrative layer is deterministic, so this is not an LLM billing claim.
 
+Navier–Stokes flow pruning removed 310 redundant token(s) per task in the Meko arm before the gate. Context velocity is tokens processed per second of context assembly; the retrieval-bound Meko arm is slower, which is why the win is measured in tokens and auditability, not speed.
+
 <!-- BENCHMARK:END -->
 
-![Measured benchmark: 60.1% fewer context tokens at 100% decision quality](docs/screenshots/valoraiplus_benchmark.webp)
+![Measured benchmark: 71.0% fewer context tokens at 100% decision quality](docs/screenshots/valoraiplus_benchmark.webp)
 
 ### Method
 
@@ -179,6 +209,7 @@ Token counts are measured, not estimated. Latency is wall-clock context assembly
 - **Latency** is wall-clock context assembly (PostgreSQL reads plus Meko searches) per task.
 - **Cost** multiplies measured input tokens by the configured list price. It is an input-context estimate, not a bill.
 - **Quality** is the percentage of decisions matching the expected verdict.
+- **Context velocity** is measured tokens per second of context assembly, and **pruned tokens** counts redundant retrieved chunks removed by the flow engine before the prompt is assembled. Both are reported per arm in `output/benchmark.json`.
 
 The narrative layer is deterministic; no LLM call is made during the benchmark. The Meko arm's retrieval latency is higher than the baseline's local SQL reads — the token win is real but not free. Full method and raw JSON are in [`docs/valoraiplus_benchmark_method.md`](docs/valoraiplus_benchmark_method.md) and `output/benchmark.json`.
 
@@ -228,7 +259,8 @@ pnpm secrets:scan
 
 - **Merkle unit tests**: empty tree, one leaf, even tree, odd promotion, proof for every leaf, tamper rejection, canonical JSON, Ed25519 signature.
 - **Gate unit tests**: manager approval, restricted-vendor rejection, CFO escalation, and the POL-3.2 precedent requirement.
-- **Integration test**: all 12 scenarios against a disposable PostgreSQL database and the mock Meko client; asserts every expected verdict, VAP-008 precedent resolution, VAP-012 failure/resume with Agent 1 reuse, all 12 live verifications, and tamper detection.
+- **Flow, solver, and coder unit tests**: flow vectors and pruning, solver agreement and contradiction, coder policy compilation and query planning.
+- **Integration test**: all 12 scenarios against a disposable PostgreSQL database and the mock Meko client; asserts every expected verdict, VAP-008 precedent resolution, VAP-012 failure/resume with Agent 1 reuse, all 12 live verifications, tamper detection, three flow vectors per decision, solver agreement, a bounded Risk Index, a compiled policy set, and the coder's patched-and-resumed self-heal.
 
 The GitHub Actions workflow starts PostgreSQL 16, creates `valoraiplus_test`, then runs typecheck, tests, build, and the secrets scan. Meko is not required in CI because the integration test uses the labelled mock.
 
@@ -242,6 +274,7 @@ apps/web/                       Next.js 15 judge interface (App Router, Tailwind
   app/api/                      Decisions, verify, resume, benchmark, health
   components/                   Timeline, context inspector, proof panel, badges
 packages/core/src/              Merkle engine, Meko client, gate, DB, agents
+                                + valoraiplus_navier_flow, valoraiplus_millennium_solver, valoraiplus_coder_pp
 packages/data/                  Policy playbook, 12 synthetic scenarios, vendors
 packages/scripts/src/           Setup, seed, scenarios, benchmark, reset, secrets scan
 tests/                          Unit and integration tests

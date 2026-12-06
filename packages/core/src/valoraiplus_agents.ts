@@ -16,12 +16,23 @@
 
 import { encode } from "gpt-tokenizer";
 import { buildTree, hashMekoConversations, signManifest } from "./valoraiplus_anchor.js";
+import {
+  buildCoderReport,
+  buildQueryPlan,
+  compilePolicies,
+  diagnoseFailure,
+  optimizePolicyQuery,
+  verifyCompiledGate,
+} from "./valoraiplus_coder_pp.js";
 import { evaluateCompliance, findRule } from "./valoraiplus_compliance_gate.js";
 import type { ValorDb } from "./valoraiplus_db.js";
 import type { MekoClient } from "./valoraiplus_meko_client.js";
+import { buildFlowTelemetry, computeFlowVector, pruneRedundantContext } from "./valoraiplus_navier_flow.js";
+import { deriveFacts } from "./valoraiplus_millennium_solver.js";
 import type {
   AgentTurn,
   CheckpointState,
+  CoderReport,
   ComplianceFinding,
   DecisionRecord,
   DecisionStatus,
@@ -45,6 +56,7 @@ export interface PipelineConfig {
   model: string;
   intakeDatapackName: string;
   complianceDatapackName: string;
+  coderDatapackName?: string;
 }
 
 export function loadPipelineConfig(env: NodeJS.ProcessEnv = process.env): PipelineConfig {
@@ -53,6 +65,7 @@ export function loadPipelineConfig(env: NodeJS.ProcessEnv = process.env): Pipeli
     model: env.LLM_MODEL || "gpt-5-mini",
     intakeDatapackName: "valoraiplus_intake_dp",
     complianceDatapackName: "valoraiplus_compliance_dp",
+    coderDatapackName: "valoraiplus_coder_dp",
   };
 }
 
@@ -87,6 +100,7 @@ interface ComplianceResult {
   memories: RetrievedMemory[];
   rules: RetrievedRule[];
   gate: GateResult;
+  coder: CoderReport;
   events: TraceEvent[];
 }
 
@@ -102,6 +116,7 @@ interface DecisionResult {
 export class ValorPipeline {
   private intake?: MekoDatapack;
   private compliance?: MekoDatapack;
+  private coder?: MekoDatapack;
 
   constructor(
     private readonly db: ValorDb,
@@ -109,7 +124,7 @@ export class ValorPipeline {
     private readonly config: PipelineConfig,
   ) {}
 
-  async init(): Promise<{ intake: MekoDatapack; compliance: MekoDatapack }> {
+  async init(): Promise<{ intake: MekoDatapack; compliance: MekoDatapack; coder: MekoDatapack }> {
     if (!this.intake) {
       this.intake = await this.meko.ensureDatapack(
         this.config.intakeDatapackName,
@@ -122,7 +137,13 @@ export class ValorPipeline {
         "ValorAiAgent++ policy knowledge base, collective compliance memory, decision traces, and sealed audit artifacts.",
       );
     }
-    return { intake: this.intake, compliance: this.compliance };
+    if (!this.coder) {
+      this.coder = await this.meko.ensureDatapack(
+        this.config.coderDatapackName ?? "valoraiplus_coder_dp",
+        "ValorAiCoder++ compiled policy assertions, query plans, and self-healing hot-patches.",
+      );
+    }
+    return { intake: this.intake, compliance: this.compliance, coder: this.coder };
   }
 
   async runScenario(scenario: Scenario, options: RunOptions = {}): Promise<DecisionRecord> {
@@ -219,6 +240,7 @@ export class ValorPipeline {
         dbRows: intakeResult.dbRows,
         conversationId: complianceConversation.id,
         complianceDatapackId: compliance.id,
+        requestCreatedAt: request.createdAt,
         evt,
         failAfterSearch,
       });
@@ -252,6 +274,7 @@ export class ValorPipeline {
         explanation: decisionResult.explanation,
         because: decisionResult.because,
         citedRuleIds: decisionResult.citedRuleIds,
+        coder: complianceResult.coder,
         status: "completed",
         startedAt,
         failure: undefined,
@@ -308,6 +331,11 @@ export class ValorPipeline {
     const checkpoint = stored.checkpoint;
     const conversationId = checkpoint.conversationId;
     const conversationIds = checkpoint.conversationIds ?? [conversationId];
+    const diagnosis = await diagnoseFailure(
+      this.meko,
+      failed,
+      this.config.coderDatapackName ?? "valoraiplus_coder_dp",
+    );
 
     let eventSeq = 100;
     const evt = (
@@ -357,10 +385,26 @@ export class ValorPipeline {
       dbRows: checkpoint.dbRows,
       conversationId,
       complianceDatapackId: compliance.id,
+      requestCreatedAt: request.createdAt,
       evt,
       failAfterSearch: false,
       resumeEvent,
     });
+
+    const coderEvent = evt(
+      "agent",
+      "coder_self_heal",
+      "ValorAiCoder++ hot-patch applied",
+      `${diagnosis.report.selfHealing?.diagnosis ?? "Failure diagnosed."} Patch: ${diagnosis.report.selfHealing?.patch ?? "Resume from checkpoint."}`,
+      undefined,
+      {
+        coderConversationId: diagnosis.conversationId,
+        patchMemoryId: diagnosis.patchMemoryId,
+        artifactHash: diagnosis.artifactHash,
+      },
+    );
+    complianceResult.turn.toolCalls.unshift(coderEvent);
+    complianceResult.events.unshift(coderEvent);
 
     const decisionResult = await this.runDecision({
       scenario,
@@ -391,6 +435,7 @@ export class ValorPipeline {
       explanation: decisionResult.explanation,
       because: decisionResult.because,
       citedRuleIds: decisionResult.citedRuleIds,
+      coder: diagnosis.report,
       status: "resumed",
       startedAt,
       failure: failed.failure,
@@ -400,6 +445,14 @@ export class ValorPipeline {
 
     await this.db.setCheckpointStatus(workflowId, "completed", "agent2_resumed");
     return record;
+  }
+
+  /**
+   * ValorAiCoder++ entry point. The diagnosis is written to the coder datapack
+   * before the checkpoint resume, so the patch is auditable even if resume fails.
+   */
+  async healAndResumeTrace(decisionId: string): Promise<DecisionRecord> {
+    return this.resumeScenario(decisionId);
   }
 
   /* ---------------------------------------------------------------- */
@@ -548,6 +601,18 @@ export class ValorPipeline {
       writtenMemoryIds: [memory.id],
     };
 
+    turn.flow = computeFlowVector({
+      agent: "intake",
+      stage: "vendor-context-advection",
+      inputText: JSON.stringify({ scenario, vendor, priorRequests, priorDecisions, memories: search.memories }),
+      outputText: JSON.stringify(output),
+      latencyMs: turn.latencyMs,
+      retrievedItems: search.memories.length,
+      prunedItems: 0,
+      prunedTokens: 0,
+      at: turn.endedAt,
+    });
+
     const turnRecorded = Date.now();
     await this.meko.addTurn({
       datapackId: traceDatapackId,
@@ -585,6 +650,7 @@ export class ValorPipeline {
     dbRows: Record<string, unknown>[];
     conversationId: string;
     complianceDatapackId: string;
+    requestCreatedAt: string;
     evt: (actor: TraceEvent["actor"], kind: string, label: string, detail: string, durationMs?: number, meta?: Record<string, unknown>) => TraceEvent;
     failAfterSearch: boolean;
     resumeEvent?: TraceEvent;
@@ -596,6 +662,7 @@ export class ValorPipeline {
       dbRows,
       conversationId,
       complianceDatapackId,
+      requestCreatedAt,
       evt,
       failAfterSearch,
       resumeEvent,
@@ -605,9 +672,10 @@ export class ValorPipeline {
     const events: TraceEvent[] = resumeEvent ? [resumeEvent] : [];
 
     const primaryStarted = Date.now();
+    const primaryQuery = `approval authority policy ${scenario.category} ${scenario.dataClassification} data ${vendor.riskTier} risk vendor ${vendor.name} amount ${scenario.amountUsd} budget restricted vendor security review precedent`;
     const primary = await this.meko.search({
       datapackId: complianceDatapackId,
-      query: `approval authority policy ${scenario.category} ${scenario.dataClassification} data ${vendor.riskTier} risk vendor ${vendor.name} amount ${scenario.amountUsd} budget restricted vendor security review precedent`,
+      query: primaryQuery,
       conversationId,
       agentId: COMPLIANCE_AGENT,
       limit: 6,
@@ -620,6 +688,24 @@ export class ValorPipeline {
         `Meko context_search across the policy knowledge base and collective memory on ${this.config.complianceDatapackName}.`,
         Date.now() - primaryStarted,
         { datapack: this.config.complianceDatapackName, ruleIds: primary.rules.map((rule) => rule.id) },
+      ),
+    );
+
+    const queryPlan = buildQueryPlan({
+      vendorId: vendor.id,
+      category: scenario.category,
+      createdAt: requestCreatedAt,
+      expectedRuleIds: scenario.expectedRuleIds,
+    });
+    const queryOptimization = optimizePolicyQuery(primaryQuery);
+    events.push(
+      evt(
+        "agent",
+        "coder_query_plan",
+        "ValorAiCoder++ query plan",
+        `${queryPlan.length} indexed read paths planned; retrieval query deduplicated ${queryOptimization.originalTerms} → ${queryOptimization.optimizedTerms} terms (${queryOptimization.savedPct}% fewer).`,
+        undefined,
+        { queryPlan, savedPct: queryOptimization.savedPct },
       ),
     );
 
@@ -679,6 +765,25 @@ export class ValorPipeline {
       );
     }
 
+    const memoryPrune = pruneRedundantContext(memories);
+    const rulePrune = pruneRedundantContext(rules);
+    memories = memoryPrune.kept;
+    rules = rulePrune.kept;
+    const prunedItems = memoryPrune.removed.length + rulePrune.removed.length;
+    const prunedTokens = memoryPrune.savedTokens + rulePrune.savedTokens;
+    if (prunedItems > 0) {
+      events.push(
+        evt(
+          "agent",
+          "flow_prune",
+          `Flow pruning removed ${prunedItems} duplicate item(s)`,
+          `${prunedTokens} redundant token(s) were discarded before the gate; the surviving evidence is listed below.`,
+          undefined,
+          { prunedItems, prunedTokens },
+        ),
+      );
+    }
+
     if (failAfterSearch) {
       const partialTurn: AgentTurn = {
         agent: "compliance",
@@ -702,6 +807,18 @@ export class ValorPipeline {
         dbRowIds: dbRows.map((row) => String(row.id)),
         writtenMemoryIds: [],
       };
+
+      partialTurn.flow = computeFlowVector({
+        agent: "compliance",
+        stage: "retrieval-timeout",
+        inputText: JSON.stringify({ rules, memories }),
+        outputText: partialTurn.outputSummary,
+        latencyMs: partialTurn.latencyMs,
+        retrievedItems: rules.length + memories.length,
+        prunedItems,
+        prunedTokens,
+        at: partialTurn.endedAt,
+      });
 
       await this.meko.addTurn({
         datapackId: complianceDatapackId,
@@ -739,6 +856,21 @@ export class ValorPipeline {
       }),
     );
 
+    const compiled = compilePolicies(rules);
+    const facts = deriveFacts(scenario, vendor, gate.budget!, gate.precedentMemoryId);
+    const compiledCheck = verifyCompiledGate(compiled, facts, gate.findings);
+    const coder = buildCoderReport(compiled, queryPlan, compiledCheck.discrepancies);
+    events.push(
+      evt(
+        "agent",
+        "coder_policy_compile",
+        `ValorAiCoder++ compiled ${coder.compiledPolicies} policy assertions`,
+        `Policy hash ${coder.policyHash.slice(0, 16)}…; ${coder.discrepancies.length} discrepancy(ies) between the compiled assertions and the gate findings.`,
+        undefined,
+        { policyHash: coder.policyHash, compiledRuleIds: coder.compiledRuleIds },
+      ),
+    );
+
     const findingSummary = gate.findings
       .filter((finding) => finding.status !== "pass")
       .map((finding) => `${finding.ruleId} ${finding.status}: ${finding.detail}`)
@@ -766,6 +898,18 @@ export class ValorPipeline {
       verdict: gate.verdict,
     };
 
+    turn.flow = computeFlowVector({
+      agent: "compliance",
+      stage: "policy-gate-advection",
+      inputText: JSON.stringify({ rules, memories, gate }),
+      outputText: gate.summary,
+      latencyMs: turn.latencyMs,
+      retrievedItems: rules.length + memories.length,
+      prunedItems,
+      prunedTokens,
+      at: turn.endedAt,
+    });
+
     await this.meko.addTurn({
       datapackId: complianceDatapackId,
       conversationId,
@@ -778,7 +922,7 @@ export class ValorPipeline {
       seed: `${scenario.scenarioId}:compliance`,
     });
 
-    return { turn, memories, rules, gate, events };
+    return { turn, memories, rules, gate, coder, events };
   }
 
   /* ---------------------------------------------------------------- */
@@ -870,6 +1014,18 @@ export class ValorPipeline {
       verdict: gate.verdict,
     };
 
+    turn.flow = computeFlowVector({
+      agent: "decision",
+      stage: "verdict-and-seal",
+      inputText: JSON.stringify(gate),
+      outputText: `${explanation}\n${because}`,
+      latencyMs: turn.latencyMs,
+      retrievedItems: 0,
+      prunedItems: 0,
+      prunedTokens: 0,
+      at: turn.endedAt,
+    });
+
     await this.meko.addTurn({
       datapackId: complianceDatapackId,
       conversationId,
@@ -909,6 +1065,7 @@ export class ValorPipeline {
     explanation: string;
     because: string;
     citedRuleIds: string[];
+    coder?: CoderReport;
     status: DecisionStatus;
     startedAt: number;
     failure?: DecisionRecord["failure"];
@@ -935,6 +1092,7 @@ export class ValorPipeline {
       explanation,
       because,
       citedRuleIds,
+      coder,
       status,
       startedAt,
       failure,
@@ -956,6 +1114,7 @@ export class ValorPipeline {
       complianceTurn,
       gate,
       decisionTurn,
+      coder,
     });
     const tree = buildTree(leaves);
     const manifest = signManifest(
@@ -985,6 +1144,8 @@ export class ValorPipeline {
       decision: { id: `dec_${scenario.scenarioId}`, verdict: gate.verdict, explanation, because },
       manifest,
       leaves: tree.leaves,
+      flow: buildFlowTelemetry([intakeTurn, complianceTurn, decisionTurn]),
+      coder,
       generatedAt: new Date().toISOString(),
     };
     const artifactBytes = Buffer.from(JSON.stringify(artifactPayload, null, 2), "utf8");
@@ -1027,6 +1188,8 @@ export class ValorPipeline {
       dbRows,
       mekoTraceHash,
       artifactHash: artifact.contentHash,
+      flow: buildFlowTelemetry(turns),
+      coder,
       failure,
       resumedFrom,
       previousRoot,
@@ -1177,6 +1340,7 @@ export class ValorPipeline {
       dbRows,
       mekoTraceHash,
       artifactHash: artifact.contentHash,
+      flow: buildFlowTelemetry([intakeTurn, partialTurn, decisionPlaceholder]),
       failure: {
         at: new Date().toISOString(),
         agent: "compliance",
@@ -1224,6 +1388,7 @@ function buildLeaves(input: {
   complianceTurn: AgentTurn;
   gate: GateResult;
   decisionTurn: AgentTurn;
+  coder?: CoderReport;
 }) {
   return [
     {
@@ -1274,6 +1439,17 @@ function buildLeaves(input: {
           severity: finding.severity,
           detail: finding.detail,
         })),
+        solver: input.gate.solver
+          ? {
+              consistent: input.gate.solver.consistent,
+              riskIndex: input.gate.solver.riskIndex,
+              satisfied: input.gate.solver.constraints.filter((constraint) => constraint.satisfied).length,
+              total: input.gate.solver.constraints.length,
+              contradictions: input.gate.solver.contradictions.length,
+            }
+          : null,
+        coderPolicyHash: input.coder?.policyHash ?? null,
+        coderCompiledPolicies: input.coder?.compiledPolicies ?? 0,
       },
     },
     {

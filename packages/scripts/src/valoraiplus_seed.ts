@@ -50,11 +50,12 @@ export async function seedMeko(
   db: ValorDb,
   file: ScenarioFile,
   options: SeedMekoOptions = {},
-): Promise<{ intakeDatapackId: string; complianceDatapackId: string; chunks: number }> {
-  const { intake, compliance } = await pipeline.init();
+): Promise<{ intakeDatapackId: string; complianceDatapackId: string; coderDatapackId: string; chunks: number }> {
+  const { intake, compliance, coder } = await pipeline.init();
 
   if (options.force) {
     await cleanupMeko(meko, intake.id, compliance.id);
+    await cleanupMeko(meko, coder.id, coder.id);
   }
 
   const bootstrapIntake = await meko.createConversation({
@@ -120,7 +121,7 @@ export async function seedMeko(
   await db.setMeta("meko_datapacks", { intake: intake.id, compliance: compliance.id });
   await db.setMeta("seeded_at", new Date().toISOString());
 
-  return { intakeDatapackId: intake.id, complianceDatapackId: compliance.id, chunks: indexed.chunks };
+  return { intakeDatapackId: intake.id, complianceDatapackId: compliance.id, coderDatapackId: coder.id, chunks: indexed.chunks };
 }
 
 async function ensureMemory(

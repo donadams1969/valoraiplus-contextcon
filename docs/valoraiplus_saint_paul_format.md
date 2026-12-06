@@ -18,7 +18,7 @@ Every decision has exactly seven canonical leaves, in this order:
 | 2 | Agent 2 | `retrieved_rule_ids` | The exact policy rule IDs retrieved for the compliance turn |
 | 3 | Agent 1 | `postgres_row_ids` | Vendor, request, and prior-decision row IDs read from PostgreSQL |
 | 4 | Agent 2 | `agent2_turn` | Compliance turn: retrieved evidence, reasoning, gate findings |
-| 5 | Gate | `gate_verdict` | Verdict, required approval tier/signatory, policy rule IDs, precedent memory ID |
+| 5 | Gate | `gate_verdict` | Verdict, required approval tier/signatory, policy rule IDs, precedent memory ID, the Millennium solver summary (risk index, satisfied/total constraints, contradictions), and the ValorAiCoder++ policy hash |
 | 6 | Agent 3 | `agent3_turn` | Decision turn: explanation, because clause, cited rules, memory writes |
 
 The order is fixed in code. A different order produces a different root and fails

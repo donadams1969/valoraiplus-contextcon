@@ -81,6 +81,17 @@ export interface GateResult {
   precedentMemoryId: string | null;
   precedentScenarioId: string | null;
   summary: string;
+  solver?: SolverResult;
+  riskIndex?: number;
+  budget?: {
+    category: string;
+    annualUsd: number;
+    committedUsd: number;
+    remainingUsd: number;
+    requestedUsd: number;
+    overageUsd: number;
+    overagePct: number;
+  };
 }
 
 export interface RetrievedMemory {
@@ -125,6 +136,7 @@ export interface AgentTurn {
   dbRowIds: string[];
   writtenMemoryIds: string[];
   verdict?: Verdict;
+  flow?: FlowVector;
 }
 
 export interface FailureRecord {
@@ -167,6 +179,8 @@ export interface DecisionRecord {
   failure?: FailureRecord;
   resumedFrom?: string;
   previousRoot?: string;
+  flow?: FlowTelemetry;
+  coder?: CoderReport;
 }
 
 export interface MerkleLeafInput {
@@ -306,6 +320,8 @@ export interface DecisionSummary {
   tags: string[];
   hasFailure: boolean;
   resumedFrom?: string;
+  flow?: FlowTelemetry;
+  riskIndex?: number;
 }
 
 export interface ContextSearchHit {
@@ -358,6 +374,7 @@ export interface BenchmarkRun {
   verdict: Verdict;
   correct: boolean;
   citedRules: string[];
+  contextVelocityTokensPerSec: number;
 }
 
 export interface BenchmarkSummary {
@@ -375,4 +392,87 @@ export interface BenchmarkSummary {
   estimatedCostUsd: number;
   qualityScore: number;
   decisions: number;
+  contextVelocityTokensPerSec: number;
+  contextVelocityStdDev: number;
+  prunedTokensPerTask: number;
+}
+
+/* ------------------------------------------------------------------ */
+/* Navier–Stokes context flow telemetry                                */
+/* ------------------------------------------------------------------ */
+
+export interface FlowVector {
+  agent: AgentName;
+  stage: string;
+  inputTokens: number;
+  outputTokens: number;
+  latencyMs: number;
+  /** Context tokens processed per second of agent wall-clock time. */
+  contextVelocity: number;
+  /** Context-window saturation, 0..1 (tokens / 8,192). */
+  tokenPressure: number;
+  /** Share of retrieved evidence that was unique and reused, 0..1. */
+  retrievalViscosity: number;
+  /** Redundant tokens removed before the agent used the context. */
+  prunedTokens: number;
+  prunedItems: number;
+  /** Tokens actually carried into the next handoff. */
+  advectedTokens: number;
+  at: string;
+}
+
+export interface FlowTelemetry {
+  vectors: FlowVector[];
+  averageVelocity: number;
+  averagePressure: number;
+  averageViscosity: number;
+  prunedTokens: number;
+  prunedItems: number;
+  contextWindowTokens: number;
+}
+
+/* ------------------------------------------------------------------ */
+/* Millennium-grade verification core                                  */
+/* ------------------------------------------------------------------ */
+
+export interface SolverConstraint {
+  id: string;
+  ruleId: string;
+  expression: string;
+  satisfied: boolean;
+  detail: string;
+}
+
+export interface SolverResult {
+  consistent: boolean;
+  constraints: SolverConstraint[];
+  contradictions: string[];
+  riskIndex: number;
+  spectralRadius: number;
+  graphNodes: number;
+  graphEdges: number;
+  solvedInMs: number;
+  method: "constraint-satisfaction+spectral-graph";
+}
+
+/* ------------------------------------------------------------------ */
+/* ValorAiCoder++                                                      */
+/* ------------------------------------------------------------------ */
+
+export interface CoderReport {
+  compiledPolicies: number;
+  compiledRuleIds: string[];
+  policyHash: string;
+  queryPlan: string[];
+  queryOptimization: string;
+  discrepancies: string[];
+  selfHealing?: {
+    status: "patched-and-resumed" | "no-action";
+    diagnosis: string;
+    patch: string;
+    appliedAt: string;
+    coderConversationId: string;
+    patchMemoryId: string;
+    artifactHash?: string;
+  };
 }

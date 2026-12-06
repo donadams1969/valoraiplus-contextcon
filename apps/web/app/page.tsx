@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getBenchmark, listDecisions } from "@/lib/valoraiplus_store";
 import { DecisionCard } from "@/components/valor_decision_card";
+import { ValorIntellitreeFlow } from "@/components/valor_intellitree_flow";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +19,7 @@ export default async function HomePage() {
     : null;
   const verified = decisions.filter((decision) => decision.merkleVerified).length;
   const totalTokens = decisions.reduce((sum, decision) => sum + decision.tokensTotal, 0);
+  const latest = decisions[decisions.length - 1];
 
   return (
     <div className="shell pb-10">
@@ -96,6 +98,39 @@ export default async function HomePage() {
             A seal is not a claim of correctness. It is evidence that the recorded trace was not altered after the decision.
           </p>
         </aside>
+      </section>
+
+      <section id="flow" className="mt-14 scroll-mt-24">
+        <div className="surface-strong p-5 md:p-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <div className="kicker">Navier–Stokes context flow</div>
+              <h2 className="text-2xl md:text-3xl font-bold tracking-tight mt-1">Watch context advect between the agents.</h2>
+              <p className="text-sm muted mt-2 max-w-2xl">
+                Each particle is measured context. Velocity is tokens per second, pressure is context-window saturation, and viscosity is the share of retrieved evidence that was unique and reusable. Duplicate evidence is pruned before the gate.
+              </p>
+            </div>
+            <span className="badge badge-blue">ValorIntellitreeFlow · live telemetry</span>
+          </div>
+          <div className="grid lg:grid-cols-[1.35fr_0.65fr] gap-4 mt-4 items-stretch">
+            <div className="rounded-xl border hairline overflow-hidden" style={{ background: "radial-gradient(700px 220px at 50% 50%, rgba(114,183,255,0.08), transparent 70%)" }}>
+              <ValorIntellitreeFlow flow={latest?.flow ?? null} />
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-1 gap-2">
+              {[
+                ["Average velocity", latest?.flow ? `${Math.round(latest.flow.averageVelocity).toLocaleString()} tok/s` : "—"],
+                ["Average pressure", latest?.flow ? pct(latest.flow.averagePressure) : "—"],
+                ["Retrieval viscosity", latest?.flow ? pct(latest.flow.averageViscosity) : "—"],
+                ["Flow-pruned tokens", latest?.flow ? latest.flow.prunedTokens.toLocaleString() : "—"],
+              ].map(([label, value]) => (
+                <div key={label} className="rounded-lg border hairline p-3">
+                  <div className="text-[9.5px] uppercase tracking-[0.14em] faint">{label}</div>
+                  <div className="mono text-base mt-1">{value}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </section>
 
       <section id="judge-test" className="mt-16 scroll-mt-24">

@@ -7,6 +7,7 @@ import { TraceTimeline } from "@/components/valor_trace_timeline";
 import { ContextInspector } from "@/components/valor_context_inspector";
 import { ProofPanel } from "@/components/valor_proof_panel";
 import { ResumeButton } from "@/components/valor_resume_button";
+import { FlowPanel } from "@/components/valor_flow_panel";
 
 export const dynamic = "force-dynamic";
 
@@ -65,12 +66,13 @@ export default async function DecisionPage({ params }: { params: Promise<{ id: s
             </div>
           </div>
 
-          <div className="grid sm:grid-cols-4 gap-2 mt-5">
+          <div className="grid sm:grid-cols-5 gap-2 mt-5">
             {[
               ["Context tokens", decision.tokensTotal.toLocaleString()],
               ["Latency", `${decision.latencyMs.toLocaleString()} ms`],
               ["Agent turns", String(decision.turns.length)],
               ["Meko conversations", String(decision.conversationIds?.length ?? 1)],
+              ["Risk index", (decision.gate.riskIndex ?? 0).toFixed(2)],
             ].map(([label, value]) => (
               <div key={label} className="rounded-lg border hairline p-2.5">
                 <div className="text-[9.5px] uppercase tracking-[0.14em] faint">{label}</div>
@@ -171,6 +173,10 @@ export default async function DecisionPage({ params }: { params: Promise<{ id: s
       <div id="trace" className="grid lg:grid-cols-[1.15fr_0.85fr] gap-6 mt-8 scroll-mt-24">
         <TraceTimeline decision={decision} />
         <ContextInspector decision={decision} />
+      </div>
+
+      <div className="mt-6">
+        <FlowPanel decision={decision} />
       </div>
 
       <section className="mt-10 surface p-5">

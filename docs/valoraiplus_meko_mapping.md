@@ -10,7 +10,7 @@ recorded below rather than hidden.
 
 | Spec primitive | Assumed name | Verified Meko 1.20261126.1 | Evidence | Adaptation in code |
 |---|---|---|---|---|
-| Datapacks | `datapack_create` | REST `GET/POST /api/v1/datapacks`; MCP `datapack_create`, `datapack_list` | `POST /datapacks` returned `{datapack_id, name}` for `valoraiplus_intake_dp` and `valoraiplus_compliance_dp` | `ensureDatapack()` lists by name, then creates |
+| Datapacks | `datapack_create` | REST `GET/POST /api/v1/datapacks`; MCP `datapack_create`, `datapack_list` | `POST /datapacks` returned `{datapack_id, name}` for `valoraiplus_intake_dp`, `valoraiplus_compliance_dp`, and `valoraiplus_coder_dp` | `ensureDatapack()` lists by name, then creates |
 | Knowledge Base | `kb_upload` | MCP `knowledgebase_upload_file` (local path) | Uploaded `valoraiplus_policies.md`; document-status reached `completed` with 14 chunks | `uploadKnowledgeFile()` + `waitForKnowledge()` |
 | KB search | `knowledgebase_search` | MCP `knowledgebase_search`; `context_search` | Returned `{results:[{id, chunk_text, document_id, rerank_score}]}` | `search()` extracts `POL-x.y` IDs from `chunk_text` |
 | Memory add | `memory_add` | MCP `memory_add` | **Requires `conversation_id`**; without it returns `conversation_id_required` | Always create a conversation first; pass `conversation_id` |
@@ -36,6 +36,26 @@ These are local-only and must not be hardcoded in the app; `ensureDatapack()` di
 
 - `valoraiplus_intake_dp`: `84400e0a-c55a-4a76-acf7-05f20faaa5dd`
 - `valoraiplus_compliance_dp`: `7a71ab90-5809-4fd9-8809-163e010694d7`
+- `valoraiplus_coder_dp`: created by `pnpm setup`; holds the compiled policy catalog, the query
+  plans, and one patch memory per diagnosed failure.
+
+## ValorAiCoder++ on Meko
+
+The coder is not a fourth agent and does not own a conversation per request. It is a deterministic
+policy compiler and self-healer that uses the same Meko primitives as the agents:
+
+| Coder operation | Meko primitive | Stored object |
+|---|---|---|
+| Compile the playbook | `knowledgebase_upload_file` (once, at setup) | `valoraiplus_coder_dp` knowledge base, hashed into leaf 5 |
+| Record the optimized query plan | `memory_add` in a coder-owned conversation | Plan memory; plan is also copied to the Agent 2 trace |
+| Diagnose a failed run | `conversation_create` + `conversation_add_message` (agent `valoraiplus_coder_agent`) | Coder turn with the failure evidence |
+| Log the patch | `memory_add` | Patch memory (`patchMemoryId`), surfaced in the resume trace as `coder_self_heal` |
+| Seal the compiled artifact | `artifact_put` | `valoraiplus_coder_compiled` artifact |
+
+Because the patch is a real memory in a real datapack, it can be searched on the next failure; the
+resumed decision records its ID, and the Merkle leaf carries the hash of the compiled policy set.
+If the policy text changes, `verifyCompiledGate()` reports a mismatch and the seal no longer
+matches — which is the intended audit behavior.
 
 ## Differences that matter to judges
 

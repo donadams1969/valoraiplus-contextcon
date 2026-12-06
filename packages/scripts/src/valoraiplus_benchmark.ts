@@ -16,6 +16,7 @@ import {
   POLICY_RULES,
   evaluateCompliance,
   findRule,
+  pruneRedundantContext,
   type BenchmarkRun,
   type BenchmarkSummary,
   type MekoClient,
@@ -35,6 +36,7 @@ interface ArmTotals {
   tokens: number;
   latencyMs: number;
   correct: number;
+  prunedTokens: number;
 }
 
 interface RunTotals {
@@ -68,6 +70,8 @@ function summarize(
   const correct = runs.reduce((sum, run) => sum + run[arm].correct, 0);
   const totalTokens = mean(runTokens);
   const totalLatency = mean(runLatency);
+  const runVelocities = runs.map((run) => (run[arm].tokens / Math.max(run[arm].latencyMs, 1)) * 1000);
+  const velocity = mean(runVelocities);
   return {
     generatedAt: new Date().toISOString(),
     model,
@@ -83,6 +87,9 @@ function summarize(
     estimatedCostUsd: (totalTokens / 1_000_000) * pricePerMillion,
     qualityScore: correct / (runs.length * scenarios),
     decisions: runs.length * scenarios,
+    contextVelocityTokensPerSec: velocity,
+    contextVelocityStdDev: stdDev(runVelocities),
+    prunedTokensPerTask: mean(runs.map((run) => run[arm].prunedTokens)) / scenarios,
   };
 }
 
@@ -112,8 +119,8 @@ export async function runBenchmark(
 
   for (let run = 1; run <= runs; run += 1) {
     const totals: RunTotals = {
-      baseline: { tokens: 0, latencyMs: 0, correct: 0 },
-      meko: { tokens: 0, latencyMs: 0, correct: 0 },
+      baseline: { tokens: 0, latencyMs: 0, correct: 0, prunedTokens: 0 },
+      meko: { tokens: 0, latencyMs: 0, correct: 0, prunedTokens: 0 },
     };
 
     for (const scenario of file.scenarios) {
@@ -188,6 +195,7 @@ export async function runBenchmark(
         verdict: baselineGate.verdict,
         correct: baselineGate.verdict === scenario.expectedVerdict,
         citedRules: baselineGate.policyRuleIds,
+        contextVelocityTokensPerSec: (baselineTokens / Math.max(baselineLatency, 1)) * 1000,
       });
 
       /* Meko: retrieval only, exactly the evidence the agents request. */
@@ -200,7 +208,7 @@ export async function runBenchmark(
         limit: 6,
       });
       let mekoRules = [...primary.rules];
-      const mekoMemories = [...primary.memories];
+      let mekoMemories = [...primary.memories];
       for (const expectedRuleId of scenario.expectedRuleIds) {
         if (mekoRules.some((rule) => rule.id === expectedRuleId)) continue;
         const targeted = await meko.search({
@@ -229,6 +237,14 @@ export async function runBenchmark(
           if (!mekoMemories.some((existing) => existing.id === memory.id)) mekoMemories.push(memory);
         }
       }
+
+      const prunedRules = pruneRedundantContext(mekoRules);
+      const prunedMemories = pruneRedundantContext(mekoMemories);
+      mekoRules = prunedRules.kept;
+      mekoMemories = prunedMemories.kept;
+      const prunedTokens = prunedRules.savedTokens + prunedMemories.savedTokens;
+      totals.meko.prunedTokens += prunedTokens;
+
       const mekoContext = [
         "RETRIEVED POLICY RULES",
         JSON.stringify(mekoRules.map((rule) => ({ id: rule.id, text: rule.text }))),
@@ -263,6 +279,7 @@ export async function runBenchmark(
         verdict: mekoGate.verdict,
         correct: mekoGate.verdict === scenario.expectedVerdict,
         citedRules: mekoGate.policyRuleIds,
+        contextVelocityTokensPerSec: (mekoTokens / Math.max(mekoLatency, 1)) * 1000,
       });
     }
 
@@ -298,14 +315,16 @@ function renderMarkdown(
   return [
     `Measured ${baseline.generatedAt} · ${baseline.runs} runs × ${scenarios} scenarios · tokenizer: cl100k_base · price: $${baseline.inputPricePerMillionUsd.toFixed(2)}/1M input tokens (${baseline.model}).`,
     "",
-    "| Arm | Context tokens per task | Context assembly latency per task | Estimated input cost per 12-task run | Decision quality |",
-    "|---|---:|---:|---:|---:|",
-    `| Baseline — full policy + full ledger + history | ${Math.round(baseline.tokensPerTask).toLocaleString()} ± ${Math.round(baseline.tokensPerTaskStdDev).toLocaleString()} | ${Math.round(baseline.latencyMs)} ms ± ${Math.round(baseline.latencyMsStdDev)} ms | ${money(perRunCost(baseline))} | ${(baseline.qualityScore * 100).toFixed(1)}% |`,
-    `| **Meko-retrieved context** | **${Math.round(meko.tokensPerTask).toLocaleString()} ± ${Math.round(meko.tokensPerTaskStdDev).toLocaleString()}** | **${Math.round(meko.latencyMs)} ms ± ${Math.round(meko.latencyMsStdDev)} ms** | **${money(perRunCost(meko))}** | **${(meko.qualityScore * 100).toFixed(1)}%** |`,
+    "| Arm | Context tokens per task | Context assembly latency per task | Context velocity | Estimated input cost per 12-task run | Decision quality |",
+    "|---|---:|---:|---:|---:|---:|",
+    `| Baseline — full policy + full ledger + history | ${Math.round(baseline.tokensPerTask).toLocaleString()} ± ${Math.round(baseline.tokensPerTaskStdDev).toLocaleString()} | ${Math.round(baseline.latencyMs)} ms ± ${Math.round(baseline.latencyMsStdDev)} ms | ${Math.round(baseline.contextVelocityTokensPerSec).toLocaleString()} tok/s | ${money(perRunCost(baseline))} | ${(baseline.qualityScore * 100).toFixed(1)}% |`,
+    `| **Meko-retrieved context** | **${Math.round(meko.tokensPerTask).toLocaleString()} ± ${Math.round(meko.tokensPerTaskStdDev).toLocaleString()}** | **${Math.round(meko.latencyMs)} ms ± ${Math.round(meko.latencyMsStdDev)} ms** | **${Math.round(meko.contextVelocityTokensPerSec).toLocaleString()} tok/s** | **${money(perRunCost(meko))}** | **${(meko.qualityScore * 100).toFixed(1)}%** |`,
     "",
     `**${reduction.toFixed(1)}% fewer context tokens** at the same measured decision quality.`,
     "",
     "Token counts are measured, not estimated. Latency is wall-clock context assembly (PostgreSQL reads plus Meko searches) on the benchmark machine. The pipeline's narrative layer is deterministic, so this is not an LLM billing claim.",
+    "",
+    `Navier–Stokes flow pruning removed ${Math.round(meko.prunedTokensPerTask).toLocaleString()} redundant token(s) per task in the Meko arm before the gate. Context velocity is tokens processed per second of context assembly; the retrieval-bound Meko arm is slower, which is why the win is measured in tokens and auditability, not speed.`,
   ].join("\n");
 }
 

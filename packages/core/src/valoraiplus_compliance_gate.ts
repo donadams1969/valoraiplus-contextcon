@@ -17,6 +17,7 @@ import type {
   VendorRow,
   Verdict,
 } from "./valoraiplus_types.js";
+import { solvePolicyConstraints } from "./valoraiplus_millennium_solver.js";
 
 export const POLICY_RULES: PolicyRule[] = [
   {
@@ -432,6 +433,16 @@ export function evaluateCompliance(input: GateInput): GateResult {
         ? `REJECT — ${critical.map((finding) => `${finding.ruleId} ${finding.ruleTitle}`).join("; ")}.`
         : `ESCALATE — ${[...high.map((finding) => `${finding.ruleId} ${finding.ruleTitle}`), ...(tier.tier === "director" || tier.tier === "cfo" ? [`POL-1.1 ${tier.signatory} signature`] : [])].join("; ")}.`;
 
+  const solver = solvePolicyConstraints({
+    scenario,
+    vendor,
+    budget,
+    findings,
+    gateVerdict: verdict,
+    precedentMemoryId: precedentMemoryId ?? null,
+    memories: retrievedMemories,
+  });
+
   return {
     verdict,
     findings,
@@ -441,6 +452,9 @@ export function evaluateCompliance(input: GateInput): GateResult {
     precedentMemoryId: precedentMemoryId ?? null,
     precedentScenarioId: scenario.precedentFrom ?? null,
     summary,
+    solver,
+    riskIndex: solver.riskIndex,
+    budget,
   };
 }
 

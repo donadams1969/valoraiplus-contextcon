@@ -20,3 +20,9 @@ video/raw/
 video/build/
 video/narration/
 *.tsbuildinfo
+video/raw_v2/
+video/build_v2/
+video/narration_v2/
+video/review*/
+video/starts*/
+video/shots/

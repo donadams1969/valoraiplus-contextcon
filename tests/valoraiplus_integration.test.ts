@@ -58,6 +58,12 @@ describe("ValorAiAgent++ integration", () => {
       decisions.push(decision);
       expect(decision.verdict, scenario.scenarioId).toBe(scenario.expectedVerdict);
       expect(decision.status, scenario.scenarioId).toBe("completed");
+      expect(decision.flow?.vectors.length, scenario.scenarioId).toBe(3);
+      expect(decision.gate.solver?.consistent, scenario.scenarioId).toBe(true);
+      expect(decision.gate.riskIndex, scenario.scenarioId).toBeGreaterThanOrEqual(0);
+      expect(decision.gate.riskIndex, scenario.scenarioId).toBeLessThanOrEqual(1);
+      expect(decision.coder?.compiledPolicies, scenario.scenarioId).toBeGreaterThanOrEqual(9);
+      expect(decision.coder?.discrepancies, scenario.scenarioId).toEqual([]);
     }
     expect(decisions).toHaveLength(11);
   });
@@ -87,6 +93,9 @@ describe("ValorAiAgent++ integration", () => {
     expect(resumed.resumedFrom).toBe("wf_VAP-012");
     expect(resumed.previousRoot).toBe(failed.merkleRoot);
     expect(resumed.turns[0]?.startedAt).toBe(failed.turns[0]?.startedAt);
+    expect(resumed.coder?.selfHealing?.status).toBe("patched-and-resumed");
+    expect(resumed.coder?.selfHealing?.patchMemoryId).toBeTruthy();
+    expect(resumed.turns[1]?.toolCalls.some((event) => event.kind === "coder_self_heal")).toBe(true);
     decisions.push(resumed);
   });
 

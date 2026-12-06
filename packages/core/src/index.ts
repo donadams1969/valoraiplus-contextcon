@@ -4,3 +4,6 @@ export * from "./valoraiplus_meko_client.js";
 export * from "./valoraiplus_compliance_gate.js";
 export * from "./valoraiplus_db.js";
 export * from "./valoraiplus_agents.js";
+export * from "./valoraiplus_navier_flow.js";
+export * from "./valoraiplus_millennium_solver.js";
+export * from "./valoraiplus_coder_pp.js";

@@ -35,6 +35,18 @@ Read the verdict card:
 The right rail already shows a green **Verified** badge because the page re-verifies
 on load.
 
+Below the gate, the **Context flow, solver, and compiler evidence** panel shows the
+three upgrade components on the same decision:
+
+- **ValorIntellitreeFlow** metrics: context velocity, token pressure, retrieval
+  viscosity, flow-pruned tokens, and one vector per agent.
+- **Millennium solver**: 9/9 constraints satisfied, zero contradictions, and the
+  spectral Risk Index (0.30 for VAP-001).
+- **ValorAiCoder++**: 11 compiled policy assertions, the indexed read-path count,
+  zero gate discrepancies, and the policy hash that is also sealed in leaf 5.
+
+![Context flow, solver, and compiler evidence](screenshots/valoraiplus_flow_panel.webp)
+
 ## 0:40 — Step 2: Inspect the trace
 
 Scroll to **What each agent actually did**.
@@ -104,15 +116,18 @@ Expected result:
 - Press **Resume from Agent 1 checkpoint**.
 - The page refreshes to a **Resumed from checkpoint** record with verdict **APPROVE**.
 - The trace shows Agent 1 with a **Skipped on resume** badge; Agents 2 and 3 ran.
+- Agent 2's tool calls include `coder_self_heal`; the flow panel reports
+  **patched-and-resumed**, and the patch memory ID is recorded in the trace.
 - The manifest shows `previousRoot` (the failed root) and the resume marker.
 - Verification is green again.
 
 ## 2:00 — The close
 
 Return to the home page and scroll to the benchmark. The measured table shows the
-baseline and Meko arms at equal decision quality. The point is not that Meko is
-"faster" — retrieval costs latency. The point is that the agent can show exactly
-which context it used, and the auditor can recompute the seal from both stores.
+baseline and Meko arms at equal decision quality, plus the context velocity and
+flow-pruned tokens for each arm. The point is not that Meko is "faster" — retrieval
+costs latency. The point is that the agent can show exactly which context it used,
+and the auditor can recompute the seal from both stores.
 
 ![Measured benchmark](screenshots/valoraiplus_benchmark.webp)
 

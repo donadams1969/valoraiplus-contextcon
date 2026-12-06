@@ -2,7 +2,7 @@
  * `pnpm setup` — one command from a clean checkout to a runnable judge demo.
  *
  * Steps: create .env, verify Meko, migrate PostgreSQL, seed vendors/requests,
- * create the two Meko datapacks, upload and index the policy KB, seed collective
+ * create the three Meko datapacks, upload and index the policy KB, seed collective
  * memory, run scenarios VAP-001..VAP-011, run VAP-012 until Agent 2 times out
  * and leave its checkpoint paused, benchmark, then export the web snapshot.
  */
@@ -104,7 +104,7 @@ async function main(): Promise<void> {
 
     const seeded = await seedMeko(pipeline, meko, db, file, { force });
     console.log(
-      `Meko datapacks ready: intake=${seeded.intakeDatapackId} compliance=${seeded.complianceDatapackId}; policy KB indexed ${seeded.chunks} chunks.`,
+      `Meko datapacks ready: intake=${seeded.intakeDatapackId} compliance=${seeded.complianceDatapackId} coder=${seeded.coderDatapackId}; policy KB indexed ${seeded.chunks} chunks.`,
     );
 
     console.log("\nRunning the 12-scenario pipeline (VAP-012 is left paused for the resume demo):\n");

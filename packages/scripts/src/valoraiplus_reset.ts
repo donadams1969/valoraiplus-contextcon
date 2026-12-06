@@ -16,9 +16,10 @@ async function main(): Promise<void> {
       const health = await meko.health();
       if (!health.ok) throw new Error("Meko is not reachable; cannot clear Meko state.");
       const pipeline = new ValorPipeline(db, meko, loadPipelineConfig());
-      const { intake, compliance } = await pipeline.init();
+      const { intake, compliance, coder } = await pipeline.init();
       await cleanupMeko(meko, intake.id, compliance.id);
-      console.log("Deleted Meko conversations and agent memories in both datapacks.");
+      await cleanupMeko(meko, coder.id, coder.id);
+      console.log("Deleted Meko conversations and agent memories in the intake, compliance, and coder datapacks.");
     }
   } finally {
     await db.close();
