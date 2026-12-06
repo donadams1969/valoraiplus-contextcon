@@ -217,6 +217,10 @@ Navier–Stokes flow pruning removed 310 redundant token(s) per task in the Meko
 
 The narrative layer is deterministic; no LLM call is made during the benchmark. The Meko arm's retrieval latency is higher than the baseline's local SQL reads — the token win is real but not free. Full method and raw JSON are in [`docs/valoraiplus_benchmark_method.md`](docs/valoraiplus_benchmark_method.md) and `output/benchmark.json`.
 
+### Research extension: VALORCHAIN-G v4
+
+The [VALORCHAIN-G research page](https://donadams1969.github.io/valoraiplus-contextcon/valorchain/) reports a separate local prototype's cryptographic commitment benchmark: 41.1806% weighted byte reduction over 120 paired synthetic executions, SHA3-256 commitments, and Ed25519-signed Merkle manifests. Its numbers were reported by that prototype, not re-run against this repository's live Meko + PostgreSQL pipeline, and are labelled accordingly. Details and blocked measurements are in [`docs/valorchain_benchmark.md`](docs/valorchain_benchmark.md).
+
 ---
 
 ## Failure, checkpoint, and resume
