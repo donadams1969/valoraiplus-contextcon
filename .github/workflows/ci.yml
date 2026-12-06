@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: valor
+          POSTGRES_PASSWORD: valor
+          POSTGRES_DB: valoraiplus
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U valor -d valoraiplus"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://valor:valor@localhost:5432/valoraiplus
+      TEST_DATABASE_URL: postgresql://valor:valor@localhost:5432/valoraiplus_test
+      VALOR_SIGNING_SEED: ci-signing-seed-0000000000000000000000000000
+      MOCK_MEKO: "true"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Create test database
+        run: PGPASSWORD=valor createdb -h localhost -U valor -p 5432 valoraiplus_test
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Tests
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+
+      - name: Secrets scan
+        run: pnpm secrets:scan

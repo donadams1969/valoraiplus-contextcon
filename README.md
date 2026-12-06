@@ -2,6 +2,10 @@
 
 **An auditable three-agent compliance and procurement approval pipeline for YugabyteDB ContextCon, Challenge 7: Show Your Work.**
 
+**Permanent judge mirror:** [donadams1969.github.io/valoraiplus-contextcon](https://donadams1969.github.io/valoraiplus-contextcon/) — all 12 sealed decisions, the flow panel, and build-time Merkle verification, with no install required. The mirror is read-only; resume runs in the live stack described below.
+
+[![CI](https://github.com/donadams1969/valoraiplus-contextcon/actions/workflows/ci.yml/badge.svg)](https://github.com/donadams1969/valoraiplus-contextcon/actions/workflows/ci.yml)
+
 ValorAiAgent++ uses **Meko** as the shared context layer and **PostgreSQL 16 / YugabyteDB YSQL** as the structured audit store. Every decision ships with a replayable agent trace, the exact policy and memory IDs the agents retrieved, the PostgreSQL rows they read, a deterministic policy gate, and an **Ed25519-signed Merkle manifest** that can be verified against both stores.
 
 The upgraded build adds three inspectable components on top of the three-agent pipeline: **ValorAiCoder++** compiles the policy playbook into executable checks and can diagnose and patch a failing run; the **Navier-Stokes Context Flow Engine** measures how context moves through each agent (velocity, pressure, viscosity, pruning); and the **Millennium solver** independently re-derives the verdict from nine constraints while a spectral anomaly scorer produces a 0.00–1.00 Risk Index. All three are deterministic heuristics, not physical simulations or trained models, and they are labelled as such in the UI.
@@ -262,7 +266,7 @@ pnpm secrets:scan
 - **Flow, solver, and coder unit tests**: flow vectors and pruning, solver agreement and contradiction, coder policy compilation and query planning.
 - **Integration test**: all 12 scenarios against a disposable PostgreSQL database and the mock Meko client; asserts every expected verdict, VAP-008 precedent resolution, VAP-012 failure/resume with Agent 1 reuse, all 12 live verifications, tamper detection, three flow vectors per decision, solver agreement, a bounded Risk Index, a compiled policy set, and the coder's patched-and-resumed self-heal.
 
-The GitHub Actions workflow template is at [`docs/valoraiplus_ci.yml`](docs/valoraiplus_ci.yml). Copy it to `.github/workflows/ci.yml` to enable it; it starts PostgreSQL 16, creates `valoraiplus_test`, then runs typecheck, tests, build, and the secrets scan. Meko is not required in CI because the integration test uses the labelled mock.
+The GitHub Actions workflow is at [`.github/workflows/ci.yml`](.github/workflows/ci.yml) and runs on every push to `main`. It starts PostgreSQL 16, creates `valoraiplus_test`, then runs typecheck, lint, tests, build, and the secrets scan. Meko is not required in CI because the integration test uses the labelled mock. A copy of the workflow is kept at [`docs/valoraiplus_ci.yml`](docs/valoraiplus_ci.yml) for reference.
 
 ---
 
