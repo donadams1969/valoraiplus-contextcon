@@ -1,0 +1,261 @@
+# ValorAiPlus//e®©™ — ValorAiAgent++
+
+**An auditable three-agent compliance and procurement approval pipeline for YugabyteDB ContextCon, Challenge 7: Show Your Work.**
+
+ValorAiAgent++ uses **Meko** as the shared context layer and **PostgreSQL 16 / YugabyteDB YSQL** as the structured audit store. Every decision ships with a replayable agent trace, the exact policy and memory IDs the agents retrieved, the PostgreSQL rows they read, a deterministic policy gate, and an **Ed25519-signed Merkle manifest** that can be verified against both stores.
+
+> **Synthetic data only.** All vendors, requests, and amounts are fictional. No real credentials or PII are included. Mock mode is labelled everywhere and is never presented as real Meko.
+
+**Authored by Donny Gillson SGAU · That's Edutainment**  
+Landing pages: [www.18fu.ai](https://www.18fu.ai) · [www.18fu.cash](https://www.18fu.cash)
+
+---
+
+## The 2-minute judge test
+
+The interface is built around five inspectable steps. Each step takes about 20 seconds.
+
+| Step | What to do | What you should see |
+|---|---|---|
+| **1. Open a decision** | Open [`/decision/dec_VAP-001`](http://localhost:3000/decision/dec_VAP-001) after `pnpm dev`. | A $42,000 analytics approval with a one-sentence verdict, the "because" clause, and **POL-1.1** as the cited rule. |
+| **2. Inspect the trace** | Scroll to **What each agent actually did**. | Three color-coded agent turns. Every PostgreSQL query, Meko `context_search`, memory write, gate check, and conversation turn is timestamped and attributed. |
+| **3. Verify the seal** | Press **Verify trace** in the Merkle panel. | Green **Verified** badge. The root is recomputed from the seven PostgreSQL leaves, the three agent-owned Meko conversations are re-fetched, and the combined digest plus Ed25519 signature are checked. |
+| **4. Simulate tamper** | Press **Simulate tamper**. | Red **Tamper detected** badge. The gate leaf is mutated in memory, the recomputed root no longer matches, and its inclusion proof fails against the stored root. The database and Meko are untouched. Press **Verify trace** to restore the green state. |
+| **5. Resume a failure** | Run `pnpm setup -- --force`, then open **VAP-012** and press **Resume from Agent 1 checkpoint**. | Agent 2 times out after retrieval. Resume skips Agent 1 (marked **Skipped on resume**), continues at Agent 2, and seals a new manifest whose `previousRoot` points at the failed trace. |
+
+![Decision page](docs/screenshots/valoraiplus_decision.webp)
+
+A longer, screenshot-led walkthrough is in [`docs/valoraiplus_judge_script.md`](docs/valoraiplus_judge_script.md).
+
+---
+
+## Demo video (4 min 16 s)
+
+[`video/ValorAiAgent_ContextCon_Demo.mp4`](video/ValorAiAgent_ContextCon_Demo.mp4) follows the same five-step path against the live Meko + PostgreSQL instance, then shows the measured benchmark and the failure/resume trace. It is 1920x1080 H.264/AAC with synthetic narration. The scene-by-scene script and timing table are in [`video/valoraiplus_demo_script.md`](video/valoraiplus_demo_script.md).
+
+**Public copy:** [watch the demo](https://files.manuscdn.com/user_upload_by_module/session_file/310419663031533189/uiqMxbBlAvSIazYc.mp4) *(direct MP4; replace with the YouTube/Vimeo link when published).*
+
+---
+
+## Quick start
+
+### Prerequisites
+
+- **Node.js 22+** and **pnpm 11+**
+- **PostgreSQL 16** (or YugabyteDB YSQL), reachable at `DATABASE_URL`
+- **Meko** installed locally. The verified version for this build is **1.20261126.1**. Start the server with `meko serve`; `meko token` prints the client token.
+
+### One command
+
+```bash
+git clone <this-repo> valoraiplus-contextcon
+cd valoraiplus-contextcon
+docker compose up -d postgres          # or point DATABASE_URL at your own Postgres/YugabyteDB
+pnpm install
+pnpm setup                             # creates .env, migrates, seeds, runs 12 scenarios, benchmarks
+pnpm dev                               # http://localhost:3000
+```
+
+`pnpm setup` is idempotent for completed scenarios. It leaves **VAP-012 paused** on a fresh run so the resume button is available. Use `pnpm setup -- --force` to reset PostgreSQL rows and Meko conversations/memories and rebuild the demo from scratch.
+
+To complete all twelve scenarios from the command line:
+
+```bash
+pnpm scenarios      # runs 001–011, then resumes VAP-012; verifies every trace
+pnpm benchmark      # 10 measured runs × 12 scenarios
+pnpm test           # Merkle, gate, and integration tests (uses valoraiplus_test)
+```
+
+### Offline mock mode
+
+```bash
+MOCK_MEKO=true pnpm setup
+MOCK_MEKO=true pnpm dev
+```
+
+The header changes to **Mock Meko — labelled**, the verification panel reports `mode: mock`, and the README benchmark is not regenerated from mock numbers. Mock mode is useful for a laptop without Meko, not for claiming Meko results.
+
+### Environment contract
+
+| Variable | Required | Meaning |
+|---|---|---|
+| `MEKO_API_KEY` | live mode | Meko client token from `meko token` (64 hex characters). Not a cloud API key. |
+| `MEKO_BASE_URL` | live mode | Defaults to `http://127.0.0.1:7777`. |
+| `DATABASE_URL` | yes | PostgreSQL or YugabyteDB YSQL connection string. |
+| `VALOR_SIGNING_SEED` | yes | Seed for the Ed25519 manifest key. Generated by `pnpm setup`; never commit `.env`. |
+| `MOCK_MEKO` | no | `true` selects the in-memory mock. Always labelled. |
+| `VALOR_DATA_MODE` | no | `postgres` (default) or `snapshot` (read-only export). |
+| `LLM_API_KEY` | no | Optional narrative polish. The pipeline is deterministic without it. |
+| `LLM_MODEL` | no | Model label used in traces and benchmark cost. |
+| `LLM_INPUT_PRICE_PER_M` | no | List price used only for the benchmark cost column. |
+| `PORT` | no | Web port, default `3000`. |
+
+The web app loads the repository-root `.env` at startup. `.env` is gitignored; `.env.example` contains no populated secrets.
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+  U[Judge / operator] --> W[Next.js judge UI]
+  W --> A1[Agent 1 · Intake]
+  A1 -->|SQL: vendor, prior requests, prior decisions| PG[(PostgreSQL / YugabyteDB)]
+  A1 -->|context_search| MI[(Meko intake datapack)]
+  A1 -->|checkpoint + intake memory| PG
+  A1 --> A2[Agent 2 · Compliance & Risk]
+  A2 -->|policy KB + collective memory| MC[(Meko compliance datapack)]
+  A2 --> G{Deterministic policy gate}
+  G --> A3[Agent 3 · Decision & Audit]
+  A3 -->|durable learnings + precedent| MC
+  A3 -->|7 trace leaves + signed manifest| PG
+  A3 -->|sealed audit artifact| MC
+  PG --> V[Verify: recompute root + re-fetch Meko + Ed25519]
+  MC --> V
+  V --> W
+```
+
+### Why two stores?
+
+**Meko is the context layer.** It holds the vendor onboarding corpus, the policy knowledge base, collective compliance memory, per-request agent conversations, and sealed audit artifacts. Retrieval is scoped by datapack and agent, so the trace shows *what context the agent actually saw*, not a reconstructed prompt.
+
+**PostgreSQL/YugabyteDB is the structured audit store.** It holds vendors, requests, decisions, checkpoints, the seven canonical trace leaves, and the signed manifests. The schema avoids extensions and vendor-only types so the same migration runs on PostgreSQL 16 and YugabyteDB YSQL.
+
+Meko conversations are **agent-owned**: a conversation created by the Intake Agent cannot receive a turn from the Decision Agent. The pipeline therefore creates **three linked conversations per request** (one per agent) and seals a combined digest across all three. This is a verified platform behavior, documented in [`docs/valoraiplus_meko_mapping.md`](docs/valoraiplus_meko_mapping.md).
+
+### The three agents
+
+| Agent | Responsibility | Writes |
+|---|---|---|
+| **Agent 1 · Intake** | Load the vendor ledger and prior commitments from PostgreSQL; retrieve vendor onboarding memory from Meko; persist a resumable checkpoint. | Intake memory, Agent 1 conversation turn, checkpoint |
+| **Agent 2 · Compliance & Risk** | Retrieve policy rules and collective memory; resolve precedent by exact memory ID; run the deterministic gate. | Agent 2 conversation turn, gate findings |
+| **Agent 3 · Decision & Audit** | Compose the plain-English verdict; write durable learnings and a precedent memory; seal the Merkle manifest and artifact. | Decision learning, precedent, Agent 3 turn, manifest, artifact |
+
+### The seven Merkle leaves
+
+The leaf order is fixed and documented in [`docs/valoraiplus_saint_paul_format.md`](docs/valoraiplus_saint_paul_format.md):
+
+```
+0  Agent 1 turn
+1  retrieved intake memory IDs
+2  retrieved policy rule IDs
+3  PostgreSQL row IDs
+4  Agent 2 turn
+5  compliance gate verdict
+6  Agent 3 turn
+```
+
+Leaf hash = `SHA-256(0x00 || canonical JSON)`; node hash = `SHA-256(0x01 || left || right)`; odd nodes are promoted, never duplicated. The manifest embeds the Ed25519 public key and signature, the combined Meko digest, the conversation IDs, and optional `previousRoot` / `resumedFrom` fields for resumed workflows.
+
+`STPAUL_NODE_SEALED` is this project's own manifest layout. It is **not** an external standard.
+
+---
+
+## Benchmark
+
+<!-- BENCHMARK:START -->
+
+Measured 2026-12-06T03:50:00.224Z · 10 runs × 12 scenarios · tokenizer: cl100k_base · price: $0.25/1M input tokens (gpt-5-mini).
+
+| Arm | Context tokens per task | Context assembly latency per task | Estimated input cost per 12-task run | Decision quality |
+|---|---:|---:|---:|---:|
+| Baseline — full policy + full ledger + history | 4,166 ± 0 | 8 ms ± 1 ms | $0.0125 | 100.0% |
+| **Meko-retrieved context** | **1,661 ± 0** | **1023 ms ± 294 ms** | **$0.0050** | **100.0%** |
+
+**60.1% fewer context tokens** at the same measured decision quality.
+
+Token counts are measured, not estimated. Latency is wall-clock context assembly (PostgreSQL reads plus Meko searches) on the benchmark machine. The pipeline's narrative layer is deterministic, so this is not an LLM billing claim.
+
+<!-- BENCHMARK:END -->
+
+![Measured benchmark: 60.1% fewer context tokens at 100% decision quality](docs/screenshots/valoraiplus_benchmark.webp)
+
+### Method
+
+- **Same 12 scenarios, same deterministic gate, same expected verdicts** in both arms.
+- **Baseline**: full policy playbook + full vendor ledger + full request ledger + all prior decision summaries. This is what a naive "load everything" agent would carry.
+- **Meko**: the same agent queries used in production, returning a bounded set of policy rules and memories.
+- **Tokens** are counted with `gpt-tokenizer` (`cl100k_base`), not estimated from characters.
+- **Latency** is wall-clock context assembly (PostgreSQL reads plus Meko searches) per task.
+- **Cost** multiplies measured input tokens by the configured list price. It is an input-context estimate, not a bill.
+- **Quality** is the percentage of decisions matching the expected verdict.
+
+The narrative layer is deterministic; no LLM call is made during the benchmark. The Meko arm's retrieval latency is higher than the baseline's local SQL reads — the token win is real but not free. Full method and raw JSON are in [`docs/valoraiplus_benchmark_method.md`](docs/valoraiplus_benchmark_method.md) and `output/benchmark.json`.
+
+---
+
+## Failure, checkpoint, and resume
+
+VAP-012 is deliberately configured to fail at Agent 2 **after** retrieval. The failure path:
+
+1. Agent 1 completes and persists `wf_VAP-012` with the vendor row, prior requests/decisions, retrieved intake memories, the intake turn, and all three conversation IDs.
+2. Agent 2 retrieves policy and memory evidence, then throws `AgentTimeoutError` before the gate returns.
+3. A **failed** decision record is sealed with an `ESCALATE` placeholder, a checkpoint artifact, and a Merkle root.
+4. **Resume** loads the checkpoint, writes a `checkpoint_resume` event, **skips Agent 1**, continues at Agent 2, and seals a **resumed** record.
+5. The resumed manifest carries `previousRoot` (the failed root) and `resumedFrom: "wf_VAP-012"`. The original failure remains in `failure` for audit.
+
+The UI marks Agent 1 as **Skipped on resume**, and the test suite asserts that the intake turn's `startedAt` is identical before and after resume.
+
+![VAP-012 paused with a resumable Agent 1 checkpoint](docs/screenshots/valoraiplus_resume_paused.webp)
+
+![The resumed trace: Agent 1 is skipped and Agents 2–3 continue from the checkpoint](docs/screenshots/valoraiplus_resume_trace.webp)
+
+---
+
+## API contract
+
+| Method | Route | Purpose |
+|---|---|---|
+| `GET` | `/api/health` | Data mode, PostgreSQL, and Meko health. |
+| `GET` | `/api/decisions` | Decision summaries for the feed. |
+| `GET` | `/api/decisions/:id` | Full decision record, manifest, leaves, and mode. |
+| `POST` | `/api/decisions/:id/verify?tamper=0\|1` | Recompute the root, re-fetch Meko, verify the signature; optionally simulate tamper in memory. |
+| `POST` | `/api/decisions/:id/resume` | Load the Agent 1 checkpoint and resume Agents 2–3. |
+| `GET` | `/api/benchmark` | Measured benchmark payload. |
+
+All routes are dynamic (`force-dynamic`) and never cache a verification result.
+
+---
+
+## Tests and CI
+
+```bash
+pnpm typecheck
+pnpm lint
+pnpm test
+pnpm secrets:scan
+```
+
+- **Merkle unit tests**: empty tree, one leaf, even tree, odd promotion, proof for every leaf, tamper rejection, canonical JSON, Ed25519 signature.
+- **Gate unit tests**: manager approval, restricted-vendor rejection, CFO escalation, and the POL-3.2 precedent requirement.
+- **Integration test**: all 12 scenarios against a disposable PostgreSQL database and the mock Meko client; asserts every expected verdict, VAP-008 precedent resolution, VAP-012 failure/resume with Agent 1 reuse, all 12 live verifications, and tamper detection.
+
+The GitHub Actions workflow starts PostgreSQL 16, creates `valoraiplus_test`, then runs typecheck, tests, build, and the secrets scan. Meko is not required in CI because the integration test uses the labelled mock.
+
+---
+
+## Repository layout
+
+```
+apps/web/                       Next.js 15 judge interface (App Router, Tailwind v4)
+  app/decision/[id]/            Verdict, trace, context, proof, resume
+  app/api/                      Decisions, verify, resume, benchmark, health
+  components/                   Timeline, context inspector, proof panel, badges
+packages/core/src/              Merkle engine, Meko client, gate, DB, agents
+packages/data/                  Policy playbook, 12 synthetic scenarios, vendors
+packages/scripts/src/           Setup, seed, scenarios, benchmark, reset, secrets scan
+tests/                          Unit and integration tests
+docs/                           Meko mapping, manifest format, benchmark, judge script
+```
+
+## Design decisions and limitations
+
+- **No hidden LLM calls.** The compliance gate and narrative templates are deterministic. The optional LLM polish is not required for any demo path. This keeps the benchmark measured and the verdicts reproducible.
+- **Meko `track_token_usage` is Cloud-only** in the verified local build. The pipeline records token counts in turn metadata and PostgreSQL, and labels them "context tokens (cl100k)" rather than claiming Meko recorded them.
+- **Retrieval is approximate by design.** Meko returns reranked chunks; the agent normalizes rule IDs and runs targeted searches when an expected rule is missing. The trace records both the primary and targeted searches.
+- **Synthetic data only.** There is no real vendor, requester, contract, or payment data.
+- **A seal is not a correctness claim.** It proves that the recorded trace was not altered after the decision; it does not prove that the policy itself is fair or complete.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

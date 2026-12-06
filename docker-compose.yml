@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: valoraiplus-postgres
+    environment:
+      POSTGRES_USER: valor
+      POSTGRES_PASSWORD: valor
+      POSTGRES_DB: valoraiplus
+    ports:
+      - "5432:5432"
+    volumes:
+      - valoraiplus_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U valor -d valoraiplus"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Optional: YugabyteDB YSQL. Swap DATABASE_URL to port 5433 to prove the
+  # schema is unchanged on YugabyteDB. This image is heavier than Postgres.
+  yugabytedb:
+    image: yugabytedb/yugabyte:2024.2.2.0-b145
+    container_name: valoraiplus-yugabytedb
+    command: ["bin/yugabyted", "start", "--daemon=false"]
+    ports:
+      - "5433:5433"
+      - "7000:7000"
+      - "9000:9000"
+    volumes:
+      - valoraiplus_yb:/home/yugabyte/yb_data
+    profiles: ["yugabyte"]
+
+volumes:
+  valoraiplus_pg:
+  valoraiplus_yb:

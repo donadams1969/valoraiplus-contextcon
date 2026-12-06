@@ -1,0 +1,11 @@
+{
+  "name": "@valoraiplus/scripts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@valoraiplus/core": "workspace:*",
+    "@valoraiplus/data": "workspace:*",
+    "gpt-tokenizer": "^2.8.1"
+  }
+}

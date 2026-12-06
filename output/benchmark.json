@@ -1,0 +1,4397 @@
+{
+  "baseline": {
+    "generatedAt": "2026-12-06T03:50:00.224Z",
+    "model": "gpt-5-mini",
+    "runs": 10,
+    "scenarios": 12,
+    "inputPricePerMillionUsd": 0.25,
+    "arm": "baseline",
+    "totalTokens": 49993,
+    "tokensPerTask": 4166.083333333333,
+    "tokensPerTaskStdDev": 0,
+    "latencyMs": 7.759261900000155,
+    "latencyMsStdDev": 1.329318001487615,
+    "estimatedCostUsd": 0.01249825,
+    "qualityScore": 1,
+    "decisions": 120
+  },
+  "meko": {
+    "generatedAt": "2026-12-06T03:50:00.225Z",
+    "model": "gpt-5-mini",
+    "runs": 10,
+    "scenarios": 12,
+    "inputPricePerMillionUsd": 0.25,
+    "arm": "meko",
+    "totalTokens": 19933,
+    "tokensPerTask": 1661.0833333333333,
+    "tokensPerTaskStdDev": 0,
+    "latencyMs": 1023.0637453999997,
+    "latencyMsStdDev": 293.5175753685733,
+    "estimatedCostUsd": 0.00498325,
+    "qualityScore": 1,
+    "decisions": 120
+  },
+  "runs": [
+    {
+      "run": 1,
+      "arm": "baseline",
+      "scenarioId": "VAP-001",
+      "contextTokens": 3645,
+      "latencyMs": 30.00964900000008,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 1,
+      "arm": "meko",
+      "scenarioId": "VAP-001",
+      "contextTokens": 1513,
+      "latencyMs": 671.3449119999999,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 1,
+      "arm": "baseline",
+      "scenarioId": "VAP-002",
+      "contextTokens": 3643,
+      "latencyMs": 6.76304499999992,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 1,
+      "arm": "meko",
+      "scenarioId": "VAP-002",
+      "contextTokens": 1695,
+      "latencyMs": 874.3132010000002,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 1,
+      "arm": "baseline",
+      "scenarioId": "VAP-003",
+      "contextTokens": 3709,
+      "latencyMs": 7.154673999999886,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-6.1"
+      ]
+    },
+    {
+      "run": 1,
+      "arm": "meko",
+      "scenarioId": "VAP-003",
+      "contextTokens": 2250,
+      "latencyMs": 651.0246240000001,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-6.1"
+      ]
+    },
+    {
+      "run": 1,
+      "arm": "baseline",
+      "scenarioId": "VAP-004",
+      "contextTokens": 3781,
+      "latencyMs": 6.4781520000001365,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 1,
+      "arm": "meko",
+      "scenarioId": "VAP-004",
+      "contextTokens": 1504,
+      "latencyMs": 636.7210180000002,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 1,
+      "arm": "baseline",
+      "scenarioId": "VAP-005",
+      "contextTokens": 3993,
+      "latencyMs": 6.4131609999999455,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 1,
+      "arm": "meko",
+      "scenarioId": "VAP-005",
+      "contextTokens": 1463,
+      "latencyMs": 586.7066529999997,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 1,
+      "arm": "baseline",
+      "scenarioId": "VAP-006",
+      "contextTokens": 4126,
+      "latencyMs": 7.689284000000043,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 1,
+      "arm": "meko",
+      "scenarioId": "VAP-006",
+      "contextTokens": 1902,
+      "latencyMs": 885.0972739999997,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 1,
+      "arm": "baseline",
+      "scenarioId": "VAP-007",
+      "contextTokens": 4157,
+      "latencyMs": 6.795659000000342,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 1,
+      "arm": "meko",
+      "scenarioId": "VAP-007",
+      "contextTokens": 1443,
+      "latencyMs": 600.9236460000002,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 1,
+      "arm": "baseline",
+      "scenarioId": "VAP-008",
+      "contextTokens": 4449,
+      "latencyMs": 7.099964,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-4.2"
+      ]
+    },
+    {
+      "run": 1,
+      "arm": "meko",
+      "scenarioId": "VAP-008",
+      "contextTokens": 1845,
+      "latencyMs": 646.0376860000006,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-4.2"
+      ]
+    },
+    {
+      "run": 1,
+      "arm": "baseline",
+      "scenarioId": "VAP-009",
+      "contextTokens": 4486,
+      "latencyMs": 8.207408999999643,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 1,
+      "arm": "meko",
+      "scenarioId": "VAP-009",
+      "contextTokens": 1446,
+      "latencyMs": 600.4277970000003,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 1,
+      "arm": "baseline",
+      "scenarioId": "VAP-010",
+      "contextTokens": 4585,
+      "latencyMs": 12.641564000000471,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 1,
+      "arm": "meko",
+      "scenarioId": "VAP-010",
+      "contextTokens": 1730,
+      "latencyMs": 901.189367,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 1,
+      "arm": "baseline",
+      "scenarioId": "VAP-011",
+      "contextTokens": 4666,
+      "latencyMs": 7.92044900000019,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 1,
+      "arm": "meko",
+      "scenarioId": "VAP-011",
+      "contextTokens": 1181,
+      "latencyMs": 612.1685410000009,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 1,
+      "arm": "baseline",
+      "scenarioId": "VAP-012",
+      "contextTokens": 4753,
+      "latencyMs": 6.617480999999316,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 1,
+      "arm": "meko",
+      "scenarioId": "VAP-012",
+      "contextTokens": 1961,
+      "latencyMs": 940.0527119999988,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 2,
+      "arm": "baseline",
+      "scenarioId": "VAP-001",
+      "contextTokens": 3645,
+      "latencyMs": 8.217886999998882,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 2,
+      "arm": "meko",
+      "scenarioId": "VAP-001",
+      "contextTokens": 1513,
+      "latencyMs": 592.2725300000002,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 2,
+      "arm": "baseline",
+      "scenarioId": "VAP-002",
+      "contextTokens": 3643,
+      "latencyMs": 6.779642999999851,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 2,
+      "arm": "meko",
+      "scenarioId": "VAP-002",
+      "contextTokens": 1695,
+      "latencyMs": 892.6233209999991,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 2,
+      "arm": "baseline",
+      "scenarioId": "VAP-003",
+      "contextTokens": 3709,
+      "latencyMs": 6.059733000000051,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-6.1"
+      ]
+    },
+    {
+      "run": 2,
+      "arm": "meko",
+      "scenarioId": "VAP-003",
+      "contextTokens": 2250,
+      "latencyMs": 616.0270199999995,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-6.1"
+      ]
+    },
+    {
+      "run": 2,
+      "arm": "baseline",
+      "scenarioId": "VAP-004",
+      "contextTokens": 3781,
+      "latencyMs": 6.009469999999055,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 2,
+      "arm": "meko",
+      "scenarioId": "VAP-004",
+      "contextTokens": 1504,
+      "latencyMs": 578.2002140000004,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 2,
+      "arm": "baseline",
+      "scenarioId": "VAP-005",
+      "contextTokens": 3993,
+      "latencyMs": 6.064041999999972,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 2,
+      "arm": "meko",
+      "scenarioId": "VAP-005",
+      "contextTokens": 1463,
+      "latencyMs": 612.4511519999996,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 2,
+      "arm": "baseline",
+      "scenarioId": "VAP-006",
+      "contextTokens": 4126,
+      "latencyMs": 9.990243999998711,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 2,
+      "arm": "meko",
+      "scenarioId": "VAP-006",
+      "contextTokens": 1902,
+      "latencyMs": 849.9712060000002,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 2,
+      "arm": "baseline",
+      "scenarioId": "VAP-007",
+      "contextTokens": 4157,
+      "latencyMs": 6.101586999999199,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 2,
+      "arm": "meko",
+      "scenarioId": "VAP-007",
+      "contextTokens": 1443,
+      "latencyMs": 565.2190799999989,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 2,
+      "arm": "baseline",
+      "scenarioId": "VAP-008",
+      "contextTokens": 4449,
+      "latencyMs": 9.701495999999679,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-4.2"
+      ]
+    },
+    {
+      "run": 2,
+      "arm": "meko",
+      "scenarioId": "VAP-008",
+      "contextTokens": 1845,
+      "latencyMs": 624.0701659999995,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-4.2"
+      ]
+    },
+    {
+      "run": 2,
+      "arm": "baseline",
+      "scenarioId": "VAP-009",
+      "contextTokens": 4486,
+      "latencyMs": 6.757505999999921,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 2,
+      "arm": "meko",
+      "scenarioId": "VAP-009",
+      "contextTokens": 1446,
+      "latencyMs": 593.7633519999999,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 2,
+      "arm": "baseline",
+      "scenarioId": "VAP-010",
+      "contextTokens": 4585,
+      "latencyMs": 6.142948000000615,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 2,
+      "arm": "meko",
+      "scenarioId": "VAP-010",
+      "contextTokens": 1730,
+      "latencyMs": 906.963029999999,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 2,
+      "arm": "baseline",
+      "scenarioId": "VAP-011",
+      "contextTokens": 4666,
+      "latencyMs": 6.9303840000029595,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 2,
+      "arm": "meko",
+      "scenarioId": "VAP-011",
+      "contextTokens": 1181,
+      "latencyMs": 628.5153109999992,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 2,
+      "arm": "baseline",
+      "scenarioId": "VAP-012",
+      "contextTokens": 4753,
+      "latencyMs": 6.144097000000329,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 2,
+      "arm": "meko",
+      "scenarioId": "VAP-012",
+      "contextTokens": 1961,
+      "latencyMs": 1699.8228229999986,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 3,
+      "arm": "baseline",
+      "scenarioId": "VAP-001",
+      "contextTokens": 3645,
+      "latencyMs": 16.754953999999998,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 3,
+      "arm": "meko",
+      "scenarioId": "VAP-001",
+      "contextTokens": 1513,
+      "latencyMs": 1083.203921999997,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 3,
+      "arm": "baseline",
+      "scenarioId": "VAP-002",
+      "contextTokens": 3643,
+      "latencyMs": 5.884426000000531,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 3,
+      "arm": "meko",
+      "scenarioId": "VAP-002",
+      "contextTokens": 1695,
+      "latencyMs": 1536.2078049999982,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 3,
+      "arm": "baseline",
+      "scenarioId": "VAP-003",
+      "contextTokens": 3709,
+      "latencyMs": 9.12554199999795,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-6.1"
+      ]
+    },
+    {
+      "run": 3,
+      "arm": "meko",
+      "scenarioId": "VAP-003",
+      "contextTokens": 2250,
+      "latencyMs": 1091.3526579999998,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-6.1"
+      ]
+    },
+    {
+      "run": 3,
+      "arm": "baseline",
+      "scenarioId": "VAP-004",
+      "contextTokens": 3781,
+      "latencyMs": 7.455147000000579,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 3,
+      "arm": "meko",
+      "scenarioId": "VAP-004",
+      "contextTokens": 1504,
+      "latencyMs": 1102.1039759999985,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 3,
+      "arm": "baseline",
+      "scenarioId": "VAP-005",
+      "contextTokens": 3993,
+      "latencyMs": 9.298173999999563,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 3,
+      "arm": "meko",
+      "scenarioId": "VAP-005",
+      "contextTokens": 1463,
+      "latencyMs": 1344.7704400000002,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 3,
+      "arm": "baseline",
+      "scenarioId": "VAP-006",
+      "contextTokens": 4126,
+      "latencyMs": 6.092486999998073,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 3,
+      "arm": "meko",
+      "scenarioId": "VAP-006",
+      "contextTokens": 1902,
+      "latencyMs": 1602.7404869999991,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 3,
+      "arm": "baseline",
+      "scenarioId": "VAP-007",
+      "contextTokens": 4157,
+      "latencyMs": 5.963112000001274,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 3,
+      "arm": "meko",
+      "scenarioId": "VAP-007",
+      "contextTokens": 1443,
+      "latencyMs": 1066.8533720000014,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 3,
+      "arm": "baseline",
+      "scenarioId": "VAP-008",
+      "contextTokens": 4449,
+      "latencyMs": 4.376162000000477,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-4.2"
+      ]
+    },
+    {
+      "run": 3,
+      "arm": "meko",
+      "scenarioId": "VAP-008",
+      "contextTokens": 1845,
+      "latencyMs": 1162.950463000001,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-4.2"
+      ]
+    },
+    {
+      "run": 3,
+      "arm": "baseline",
+      "scenarioId": "VAP-009",
+      "contextTokens": 4486,
+      "latencyMs": 5.985486999998102,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 3,
+      "arm": "meko",
+      "scenarioId": "VAP-009",
+      "contextTokens": 1446,
+      "latencyMs": 1329.8351769999972,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 3,
+      "arm": "baseline",
+      "scenarioId": "VAP-010",
+      "contextTokens": 4585,
+      "latencyMs": 7.674605000000156,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 3,
+      "arm": "meko",
+      "scenarioId": "VAP-010",
+      "contextTokens": 1730,
+      "latencyMs": 1703.6410450000003,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 3,
+      "arm": "baseline",
+      "scenarioId": "VAP-011",
+      "contextTokens": 4666,
+      "latencyMs": 5.950173000001087,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 3,
+      "arm": "meko",
+      "scenarioId": "VAP-011",
+      "contextTokens": 1181,
+      "latencyMs": 1110.533787999997,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 3,
+      "arm": "baseline",
+      "scenarioId": "VAP-012",
+      "contextTokens": 4753,
+      "latencyMs": 10.220557000000554,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 3,
+      "arm": "meko",
+      "scenarioId": "VAP-012",
+      "contextTokens": 1961,
+      "latencyMs": 1609.7649470000033,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 4,
+      "arm": "baseline",
+      "scenarioId": "VAP-001",
+      "contextTokens": 3645,
+      "latencyMs": 12.44517800000176,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 4,
+      "arm": "meko",
+      "scenarioId": "VAP-001",
+      "contextTokens": 1513,
+      "latencyMs": 1058.8457239999989,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 4,
+      "arm": "baseline",
+      "scenarioId": "VAP-002",
+      "contextTokens": 3643,
+      "latencyMs": 8.193207000003895,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 4,
+      "arm": "meko",
+      "scenarioId": "VAP-002",
+      "contextTokens": 1695,
+      "latencyMs": 1605.4371050000045,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 4,
+      "arm": "baseline",
+      "scenarioId": "VAP-003",
+      "contextTokens": 3709,
+      "latencyMs": 6.750531999998202,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-6.1"
+      ]
+    },
+    {
+      "run": 4,
+      "arm": "meko",
+      "scenarioId": "VAP-003",
+      "contextTokens": 2250,
+      "latencyMs": 1315.2121100000004,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-6.1"
+      ]
+    },
+    {
+      "run": 4,
+      "arm": "baseline",
+      "scenarioId": "VAP-004",
+      "contextTokens": 3781,
+      "latencyMs": 6.993233999994118,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 4,
+      "arm": "meko",
+      "scenarioId": "VAP-004",
+      "contextTokens": 1504,
+      "latencyMs": 1059.3711259999982,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 4,
+      "arm": "baseline",
+      "scenarioId": "VAP-005",
+      "contextTokens": 3993,
+      "latencyMs": 6.225341999997909,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 4,
+      "arm": "meko",
+      "scenarioId": "VAP-005",
+      "contextTokens": 1463,
+      "latencyMs": 1529.356660999998,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 4,
+      "arm": "baseline",
+      "scenarioId": "VAP-006",
+      "contextTokens": 4126,
+      "latencyMs": 16.01090600000316,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 4,
+      "arm": "meko",
+      "scenarioId": "VAP-006",
+      "contextTokens": 1902,
+      "latencyMs": 2599.8221129999947,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 4,
+      "arm": "baseline",
+      "scenarioId": "VAP-007",
+      "contextTokens": 4157,
+      "latencyMs": 7.029524999998102,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 4,
+      "arm": "meko",
+      "scenarioId": "VAP-007",
+      "contextTokens": 1443,
+      "latencyMs": 1307.9910640000016,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 4,
+      "arm": "baseline",
+      "scenarioId": "VAP-008",
+      "contextTokens": 4449,
+      "latencyMs": 13.268363999995927,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-4.2"
+      ]
+    },
+    {
+      "run": 4,
+      "arm": "meko",
+      "scenarioId": "VAP-008",
+      "contextTokens": 1845,
+      "latencyMs": 1227.6802029999963,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-4.2"
+      ]
+    },
+    {
+      "run": 4,
+      "arm": "baseline",
+      "scenarioId": "VAP-009",
+      "contextTokens": 4486,
+      "latencyMs": 4.383783999997831,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 4,
+      "arm": "meko",
+      "scenarioId": "VAP-009",
+      "contextTokens": 1446,
+      "latencyMs": 1099.5626049999992,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 4,
+      "arm": "baseline",
+      "scenarioId": "VAP-010",
+      "contextTokens": 4585,
+      "latencyMs": 7.381607000002987,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 4,
+      "arm": "meko",
+      "scenarioId": "VAP-010",
+      "contextTokens": 1730,
+      "latencyMs": 1831.0639600000068,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 4,
+      "arm": "baseline",
+      "scenarioId": "VAP-011",
+      "contextTokens": 4666,
+      "latencyMs": 11.449452000000747,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 4,
+      "arm": "meko",
+      "scenarioId": "VAP-011",
+      "contextTokens": 1181,
+      "latencyMs": 1346.2769889999981,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 4,
+      "arm": "baseline",
+      "scenarioId": "VAP-012",
+      "contextTokens": 4753,
+      "latencyMs": 17.490733000006003,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 4,
+      "arm": "meko",
+      "scenarioId": "VAP-012",
+      "contextTokens": 1961,
+      "latencyMs": 2169.6650080000036,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 5,
+      "arm": "baseline",
+      "scenarioId": "VAP-001",
+      "contextTokens": 3645,
+      "latencyMs": 14.423899000001256,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 5,
+      "arm": "meko",
+      "scenarioId": "VAP-001",
+      "contextTokens": 1513,
+      "latencyMs": 1116.6259470000005,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 5,
+      "arm": "baseline",
+      "scenarioId": "VAP-002",
+      "contextTokens": 3643,
+      "latencyMs": 9.372501999998349,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 5,
+      "arm": "meko",
+      "scenarioId": "VAP-002",
+      "contextTokens": 1695,
+      "latencyMs": 2138.875659000005,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 5,
+      "arm": "baseline",
+      "scenarioId": "VAP-003",
+      "contextTokens": 3709,
+      "latencyMs": 14.044174000002386,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-6.1"
+      ]
+    },
+    {
+      "run": 5,
+      "arm": "meko",
+      "scenarioId": "VAP-003",
+      "contextTokens": 2250,
+      "latencyMs": 1379.9776180000044,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-6.1"
+      ]
+    },
+    {
+      "run": 5,
+      "arm": "baseline",
+      "scenarioId": "VAP-004",
+      "contextTokens": 3781,
+      "latencyMs": 12.69785000000411,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 5,
+      "arm": "meko",
+      "scenarioId": "VAP-004",
+      "contextTokens": 1504,
+      "latencyMs": 1066.8738759999978,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 5,
+      "arm": "baseline",
+      "scenarioId": "VAP-005",
+      "contextTokens": 3993,
+      "latencyMs": 5.964359000005061,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 5,
+      "arm": "meko",
+      "scenarioId": "VAP-005",
+      "contextTokens": 1463,
+      "latencyMs": 1066.511249999996,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 5,
+      "arm": "baseline",
+      "scenarioId": "VAP-006",
+      "contextTokens": 4126,
+      "latencyMs": 5.875541000001249,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 5,
+      "arm": "meko",
+      "scenarioId": "VAP-006",
+      "contextTokens": 1902,
+      "latencyMs": 1683.8584580000024,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 5,
+      "arm": "baseline",
+      "scenarioId": "VAP-007",
+      "contextTokens": 4157,
+      "latencyMs": 5.9203239999988,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 5,
+      "arm": "meko",
+      "scenarioId": "VAP-007",
+      "contextTokens": 1443,
+      "latencyMs": 1051.1432180000047,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 5,
+      "arm": "baseline",
+      "scenarioId": "VAP-008",
+      "contextTokens": 4449,
+      "latencyMs": 5.8212730000013835,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-4.2"
+      ]
+    },
+    {
+      "run": 5,
+      "arm": "meko",
+      "scenarioId": "VAP-008",
+      "contextTokens": 1845,
+      "latencyMs": 1132.2457680000007,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-4.2"
+      ]
+    },
+    {
+      "run": 5,
+      "arm": "baseline",
+      "scenarioId": "VAP-009",
+      "contextTokens": 4486,
+      "latencyMs": 7.308345999997982,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 5,
+      "arm": "meko",
+      "scenarioId": "VAP-009",
+      "contextTokens": 1446,
+      "latencyMs": 1040.044157000004,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 5,
+      "arm": "baseline",
+      "scenarioId": "VAP-010",
+      "contextTokens": 4585,
+      "latencyMs": 8.94213700000546,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 5,
+      "arm": "meko",
+      "scenarioId": "VAP-010",
+      "contextTokens": 1730,
+      "latencyMs": 2051.840885999998,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 5,
+      "arm": "baseline",
+      "scenarioId": "VAP-011",
+      "contextTokens": 4666,
+      "latencyMs": 5.84974499999953,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 5,
+      "arm": "meko",
+      "scenarioId": "VAP-011",
+      "contextTokens": 1181,
+      "latencyMs": 1396.95631899999,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 5,
+      "arm": "baseline",
+      "scenarioId": "VAP-012",
+      "contextTokens": 4753,
+      "latencyMs": 6.040764000004856,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 5,
+      "arm": "meko",
+      "scenarioId": "VAP-012",
+      "contextTokens": 1961,
+      "latencyMs": 1523.5014630000078,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 6,
+      "arm": "baseline",
+      "scenarioId": "VAP-001",
+      "contextTokens": 3645,
+      "latencyMs": 4.145111000005272,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 6,
+      "arm": "meko",
+      "scenarioId": "VAP-001",
+      "contextTokens": 1513,
+      "latencyMs": 1005.7629860000015,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 6,
+      "arm": "baseline",
+      "scenarioId": "VAP-002",
+      "contextTokens": 3643,
+      "latencyMs": 15.694376999992528,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 6,
+      "arm": "meko",
+      "scenarioId": "VAP-002",
+      "contextTokens": 1695,
+      "latencyMs": 1780.2283959999913,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 6,
+      "arm": "baseline",
+      "scenarioId": "VAP-003",
+      "contextTokens": 3709,
+      "latencyMs": 10.13251000001037,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-6.1"
+      ]
+    },
+    {
+      "run": 6,
+      "arm": "meko",
+      "scenarioId": "VAP-003",
+      "contextTokens": 2250,
+      "latencyMs": 1091.9891710000084,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-6.1"
+      ]
+    },
+    {
+      "run": 6,
+      "arm": "baseline",
+      "scenarioId": "VAP-004",
+      "contextTokens": 3781,
+      "latencyMs": 9.927287999991677,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 6,
+      "arm": "meko",
+      "scenarioId": "VAP-004",
+      "contextTokens": 1504,
+      "latencyMs": 1071.55180500001,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 6,
+      "arm": "baseline",
+      "scenarioId": "VAP-005",
+      "contextTokens": 3993,
+      "latencyMs": 12.093975999989198,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 6,
+      "arm": "meko",
+      "scenarioId": "VAP-005",
+      "contextTokens": 1463,
+      "latencyMs": 980.4405049999914,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 6,
+      "arm": "baseline",
+      "scenarioId": "VAP-006",
+      "contextTokens": 4126,
+      "latencyMs": 6.1088569999992615,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 6,
+      "arm": "meko",
+      "scenarioId": "VAP-006",
+      "contextTokens": 1902,
+      "latencyMs": 1739.2784729999985,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 6,
+      "arm": "baseline",
+      "scenarioId": "VAP-007",
+      "contextTokens": 4157,
+      "latencyMs": 16.269461000003503,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 6,
+      "arm": "meko",
+      "scenarioId": "VAP-007",
+      "contextTokens": 1443,
+      "latencyMs": 1069.1967409999925,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 6,
+      "arm": "baseline",
+      "scenarioId": "VAP-008",
+      "contextTokens": 4449,
+      "latencyMs": 8.801931000009063,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-4.2"
+      ]
+    },
+    {
+      "run": 6,
+      "arm": "meko",
+      "scenarioId": "VAP-008",
+      "contextTokens": 1845,
+      "latencyMs": 1066.517989999993,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-4.2"
+      ]
+    },
+    {
+      "run": 6,
+      "arm": "baseline",
+      "scenarioId": "VAP-009",
+      "contextTokens": 4486,
+      "latencyMs": 5.702269000001252,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 6,
+      "arm": "meko",
+      "scenarioId": "VAP-009",
+      "contextTokens": 1446,
+      "latencyMs": 1001.5410790000024,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 6,
+      "arm": "baseline",
+      "scenarioId": "VAP-010",
+      "contextTokens": 4585,
+      "latencyMs": 7.2874379999993835,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 6,
+      "arm": "meko",
+      "scenarioId": "VAP-010",
+      "contextTokens": 1730,
+      "latencyMs": 1072.2514240000019,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 6,
+      "arm": "baseline",
+      "scenarioId": "VAP-011",
+      "contextTokens": 4666,
+      "latencyMs": 5.885090999989188,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 6,
+      "arm": "meko",
+      "scenarioId": "VAP-011",
+      "contextTokens": 1181,
+      "latencyMs": 611.8581009999907,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 6,
+      "arm": "baseline",
+      "scenarioId": "VAP-012",
+      "contextTokens": 4753,
+      "latencyMs": 5.862724999999045,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 6,
+      "arm": "meko",
+      "scenarioId": "VAP-012",
+      "contextTokens": 1961,
+      "latencyMs": 1149.8909110000095,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 7,
+      "arm": "baseline",
+      "scenarioId": "VAP-001",
+      "contextTokens": 3645,
+      "latencyMs": 6.174652000001515,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 7,
+      "arm": "meko",
+      "scenarioId": "VAP-001",
+      "contextTokens": 1513,
+      "latencyMs": 1022.6640040000057,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 7,
+      "arm": "baseline",
+      "scenarioId": "VAP-002",
+      "contextTokens": 3643,
+      "latencyMs": 8.693264999994426,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 7,
+      "arm": "meko",
+      "scenarioId": "VAP-002",
+      "contextTokens": 1695,
+      "latencyMs": 1556.6577459999971,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 7,
+      "arm": "baseline",
+      "scenarioId": "VAP-003",
+      "contextTokens": 3709,
+      "latencyMs": 12.028154999992694,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-6.1"
+      ]
+    },
+    {
+      "run": 7,
+      "arm": "meko",
+      "scenarioId": "VAP-003",
+      "contextTokens": 2250,
+      "latencyMs": 1093.2365989999962,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-6.1"
+      ]
+    },
+    {
+      "run": 7,
+      "arm": "baseline",
+      "scenarioId": "VAP-004",
+      "contextTokens": 3781,
+      "latencyMs": 7.144360999998753,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 7,
+      "arm": "meko",
+      "scenarioId": "VAP-004",
+      "contextTokens": 1504,
+      "latencyMs": 972.3232229999994,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 7,
+      "arm": "baseline",
+      "scenarioId": "VAP-005",
+      "contextTokens": 3993,
+      "latencyMs": 5.711655000006431,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 7,
+      "arm": "meko",
+      "scenarioId": "VAP-005",
+      "contextTokens": 1463,
+      "latencyMs": 594.2026879999903,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 7,
+      "arm": "baseline",
+      "scenarioId": "VAP-006",
+      "contextTokens": 4126,
+      "latencyMs": 14.553028000009363,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 7,
+      "arm": "meko",
+      "scenarioId": "VAP-006",
+      "contextTokens": 1902,
+      "latencyMs": 859.5863399999944,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 7,
+      "arm": "baseline",
+      "scenarioId": "VAP-007",
+      "contextTokens": 4157,
+      "latencyMs": 5.77276599999459,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 7,
+      "arm": "meko",
+      "scenarioId": "VAP-007",
+      "contextTokens": 1443,
+      "latencyMs": 614.757998999994,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 7,
+      "arm": "baseline",
+      "scenarioId": "VAP-008",
+      "contextTokens": 4449,
+      "latencyMs": 4.071931999991648,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-4.2"
+      ]
+    },
+    {
+      "run": 7,
+      "arm": "meko",
+      "scenarioId": "VAP-008",
+      "contextTokens": 1845,
+      "latencyMs": 666.3225180000009,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-4.2"
+      ]
+    },
+    {
+      "run": 7,
+      "arm": "baseline",
+      "scenarioId": "VAP-009",
+      "contextTokens": 4486,
+      "latencyMs": 6.237206000005244,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 7,
+      "arm": "meko",
+      "scenarioId": "VAP-009",
+      "contextTokens": 1446,
+      "latencyMs": 591.3958849999908,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 7,
+      "arm": "baseline",
+      "scenarioId": "VAP-010",
+      "contextTokens": 4585,
+      "latencyMs": 5.660710999989533,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 7,
+      "arm": "meko",
+      "scenarioId": "VAP-010",
+      "contextTokens": 1730,
+      "latencyMs": 1094.0760299999965,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 7,
+      "arm": "baseline",
+      "scenarioId": "VAP-011",
+      "contextTokens": 4666,
+      "latencyMs": 5.823678000000655,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 7,
+      "arm": "meko",
+      "scenarioId": "VAP-011",
+      "contextTokens": 1181,
+      "latencyMs": 567.2946950000041,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 7,
+      "arm": "baseline",
+      "scenarioId": "VAP-012",
+      "contextTokens": 4753,
+      "latencyMs": 5.640289000002667,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 7,
+      "arm": "meko",
+      "scenarioId": "VAP-012",
+      "contextTokens": 1961,
+      "latencyMs": 839.8237660000013,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 8,
+      "arm": "baseline",
+      "scenarioId": "VAP-001",
+      "contextTokens": 3645,
+      "latencyMs": 7.188496000002488,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 8,
+      "arm": "meko",
+      "scenarioId": "VAP-001",
+      "contextTokens": 1513,
+      "latencyMs": 591.3164939999988,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 8,
+      "arm": "baseline",
+      "scenarioId": "VAP-002",
+      "contextTokens": 3643,
+      "latencyMs": 6.550578000009409,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 8,
+      "arm": "meko",
+      "scenarioId": "VAP-002",
+      "contextTokens": 1695,
+      "latencyMs": 1001.0418550000031,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 8,
+      "arm": "baseline",
+      "scenarioId": "VAP-003",
+      "contextTokens": 3709,
+      "latencyMs": 5.960011000002851,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-6.1"
+      ]
+    },
+    {
+      "run": 8,
+      "arm": "meko",
+      "scenarioId": "VAP-003",
+      "contextTokens": 2250,
+      "latencyMs": 598.2030550000054,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-6.1"
+      ]
+    },
+    {
+      "run": 8,
+      "arm": "baseline",
+      "scenarioId": "VAP-004",
+      "contextTokens": 3781,
+      "latencyMs": 5.948852999994415,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 8,
+      "arm": "meko",
+      "scenarioId": "VAP-004",
+      "contextTokens": 1504,
+      "latencyMs": 587.8389049999969,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 8,
+      "arm": "baseline",
+      "scenarioId": "VAP-005",
+      "contextTokens": 3993,
+      "latencyMs": 5.83496799999557,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 8,
+      "arm": "meko",
+      "scenarioId": "VAP-005",
+      "contextTokens": 1463,
+      "latencyMs": 605.3603549999971,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 8,
+      "arm": "baseline",
+      "scenarioId": "VAP-006",
+      "contextTokens": 4126,
+      "latencyMs": 5.769780000002356,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 8,
+      "arm": "meko",
+      "scenarioId": "VAP-006",
+      "contextTokens": 1902,
+      "latencyMs": 886.6407529999997,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 8,
+      "arm": "baseline",
+      "scenarioId": "VAP-007",
+      "contextTokens": 4157,
+      "latencyMs": 5.74081699999806,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 8,
+      "arm": "meko",
+      "scenarioId": "VAP-007",
+      "contextTokens": 1443,
+      "latencyMs": 626.9304059999995,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 8,
+      "arm": "baseline",
+      "scenarioId": "VAP-008",
+      "contextTokens": 4449,
+      "latencyMs": 5.641355999992811,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-4.2"
+      ]
+    },
+    {
+      "run": 8,
+      "arm": "meko",
+      "scenarioId": "VAP-008",
+      "contextTokens": 1845,
+      "latencyMs": 628.3386909999972,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-4.2"
+      ]
+    },
+    {
+      "run": 8,
+      "arm": "baseline",
+      "scenarioId": "VAP-009",
+      "contextTokens": 4486,
+      "latencyMs": 10.304323000003933,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 8,
+      "arm": "meko",
+      "scenarioId": "VAP-009",
+      "contextTokens": 1446,
+      "latencyMs": 597.8568259999884,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 8,
+      "arm": "baseline",
+      "scenarioId": "VAP-010",
+      "contextTokens": 4585,
+      "latencyMs": 5.653804000001401,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 8,
+      "arm": "meko",
+      "scenarioId": "VAP-010",
+      "contextTokens": 1730,
+      "latencyMs": 902.8277509999898,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 8,
+      "arm": "baseline",
+      "scenarioId": "VAP-011",
+      "contextTokens": 4666,
+      "latencyMs": 5.705133999988902,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 8,
+      "arm": "meko",
+      "scenarioId": "VAP-011",
+      "contextTokens": 1181,
+      "latencyMs": 592.1222249999992,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 8,
+      "arm": "baseline",
+      "scenarioId": "VAP-012",
+      "contextTokens": 4753,
+      "latencyMs": 8.195537999999942,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 8,
+      "arm": "meko",
+      "scenarioId": "VAP-012",
+      "contextTokens": 1961,
+      "latencyMs": 851.693809999997,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 9,
+      "arm": "baseline",
+      "scenarioId": "VAP-001",
+      "contextTokens": 3645,
+      "latencyMs": 5.705436999996891,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 9,
+      "arm": "meko",
+      "scenarioId": "VAP-001",
+      "contextTokens": 1513,
+      "latencyMs": 583.4180530000012,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 9,
+      "arm": "baseline",
+      "scenarioId": "VAP-002",
+      "contextTokens": 3643,
+      "latencyMs": 5.665527999997721,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 9,
+      "arm": "meko",
+      "scenarioId": "VAP-002",
+      "contextTokens": 1695,
+      "latencyMs": 903.7176979999931,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 9,
+      "arm": "baseline",
+      "scenarioId": "VAP-003",
+      "contextTokens": 3709,
+      "latencyMs": 5.686040000000503,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-6.1"
+      ]
+    },
+    {
+      "run": 9,
+      "arm": "meko",
+      "scenarioId": "VAP-003",
+      "contextTokens": 2250,
+      "latencyMs": 600.0591580000037,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-6.1"
+      ]
+    },
+    {
+      "run": 9,
+      "arm": "baseline",
+      "scenarioId": "VAP-004",
+      "contextTokens": 3781,
+      "latencyMs": 5.916870000000927,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 9,
+      "arm": "meko",
+      "scenarioId": "VAP-004",
+      "contextTokens": 1504,
+      "latencyMs": 574.2407119999989,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 9,
+      "arm": "baseline",
+      "scenarioId": "VAP-005",
+      "contextTokens": 3993,
+      "latencyMs": 5.861061000003247,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 9,
+      "arm": "meko",
+      "scenarioId": "VAP-005",
+      "contextTokens": 1463,
+      "latencyMs": 624.0136560000101,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 9,
+      "arm": "baseline",
+      "scenarioId": "VAP-006",
+      "contextTokens": 4126,
+      "latencyMs": 6.14582099999825,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 9,
+      "arm": "meko",
+      "scenarioId": "VAP-006",
+      "contextTokens": 1902,
+      "latencyMs": 873.5848799999949,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 9,
+      "arm": "baseline",
+      "scenarioId": "VAP-007",
+      "contextTokens": 4157,
+      "latencyMs": 5.708152999999584,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 9,
+      "arm": "meko",
+      "scenarioId": "VAP-007",
+      "contextTokens": 1443,
+      "latencyMs": 604.1225660000055,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 9,
+      "arm": "baseline",
+      "scenarioId": "VAP-008",
+      "contextTokens": 4449,
+      "latencyMs": 6.052957000007154,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-4.2"
+      ]
+    },
+    {
+      "run": 9,
+      "arm": "meko",
+      "scenarioId": "VAP-008",
+      "contextTokens": 1845,
+      "latencyMs": 659.186704000007,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-4.2"
+      ]
+    },
+    {
+      "run": 9,
+      "arm": "baseline",
+      "scenarioId": "VAP-009",
+      "contextTokens": 4486,
+      "latencyMs": 5.662041000003228,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 9,
+      "arm": "meko",
+      "scenarioId": "VAP-009",
+      "contextTokens": 1446,
+      "latencyMs": 617.4040589999931,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 9,
+      "arm": "baseline",
+      "scenarioId": "VAP-010",
+      "contextTokens": 4585,
+      "latencyMs": 5.93828499999654,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 9,
+      "arm": "meko",
+      "scenarioId": "VAP-010",
+      "contextTokens": 1730,
+      "latencyMs": 876.2263860000094,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 9,
+      "arm": "baseline",
+      "scenarioId": "VAP-011",
+      "contextTokens": 4666,
+      "latencyMs": 7.924947000006796,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 9,
+      "arm": "meko",
+      "scenarioId": "VAP-011",
+      "contextTokens": 1181,
+      "latencyMs": 606.258885999996,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 9,
+      "arm": "baseline",
+      "scenarioId": "VAP-012",
+      "contextTokens": 4753,
+      "latencyMs": 5.917346000001999,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 9,
+      "arm": "meko",
+      "scenarioId": "VAP-012",
+      "contextTokens": 1961,
+      "latencyMs": 961.3307440000062,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 10,
+      "arm": "baseline",
+      "scenarioId": "VAP-001",
+      "contextTokens": 3645,
+      "latencyMs": 6.427152000003844,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 10,
+      "arm": "meko",
+      "scenarioId": "VAP-001",
+      "contextTokens": 1513,
+      "latencyMs": 591.7961969999888,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 10,
+      "arm": "baseline",
+      "scenarioId": "VAP-002",
+      "contextTokens": 3643,
+      "latencyMs": 5.76523500001349,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 10,
+      "arm": "meko",
+      "scenarioId": "VAP-002",
+      "contextTokens": 1695,
+      "latencyMs": 867.4988950000115,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 10,
+      "arm": "baseline",
+      "scenarioId": "VAP-003",
+      "contextTokens": 3709,
+      "latencyMs": 5.851364999994985,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-6.1"
+      ]
+    },
+    {
+      "run": 10,
+      "arm": "meko",
+      "scenarioId": "VAP-003",
+      "contextTokens": 2250,
+      "latencyMs": 596.1193300000014,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-6.1"
+      ]
+    },
+    {
+      "run": 10,
+      "arm": "baseline",
+      "scenarioId": "VAP-004",
+      "contextTokens": 3781,
+      "latencyMs": 5.783395000005839,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 10,
+      "arm": "meko",
+      "scenarioId": "VAP-004",
+      "contextTokens": 1504,
+      "latencyMs": 601.4610769999999,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 10,
+      "arm": "baseline",
+      "scenarioId": "VAP-005",
+      "contextTokens": 3993,
+      "latencyMs": 6.301154000000679,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 10,
+      "arm": "meko",
+      "scenarioId": "VAP-005",
+      "contextTokens": 1463,
+      "latencyMs": 1144.6749049999926,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 10,
+      "arm": "baseline",
+      "scenarioId": "VAP-006",
+      "contextTokens": 4126,
+      "latencyMs": 5.791100999995251,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 10,
+      "arm": "meko",
+      "scenarioId": "VAP-006",
+      "contextTokens": 1902,
+      "latencyMs": 1824.058938999995,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 10,
+      "arm": "baseline",
+      "scenarioId": "VAP-007",
+      "contextTokens": 4157,
+      "latencyMs": 5.826364000007743,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 10,
+      "arm": "meko",
+      "scenarioId": "VAP-007",
+      "contextTokens": 1443,
+      "latencyMs": 1032.1952020000026,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 10,
+      "arm": "baseline",
+      "scenarioId": "VAP-008",
+      "contextTokens": 4449,
+      "latencyMs": 5.858175000001211,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-4.2"
+      ]
+    },
+    {
+      "run": 10,
+      "arm": "meko",
+      "scenarioId": "VAP-008",
+      "contextTokens": 1845,
+      "latencyMs": 1175.652528999999,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1",
+        "POL-4.2"
+      ]
+    },
+    {
+      "run": 10,
+      "arm": "baseline",
+      "scenarioId": "VAP-009",
+      "contextTokens": 4486,
+      "latencyMs": 5.901905999999144,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 10,
+      "arm": "meko",
+      "scenarioId": "VAP-009",
+      "contextTokens": 1446,
+      "latencyMs": 1095.2168759999913,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 10,
+      "arm": "baseline",
+      "scenarioId": "VAP-010",
+      "contextTokens": 4585,
+      "latencyMs": 8.284537999992608,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 10,
+      "arm": "meko",
+      "scenarioId": "VAP-010",
+      "contextTokens": 1730,
+      "latencyMs": 1697.7335319999984,
+      "verdict": "ESCALATE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 10,
+      "arm": "baseline",
+      "scenarioId": "VAP-011",
+      "contextTokens": 4666,
+      "latencyMs": 4.291960000002291,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 10,
+      "arm": "meko",
+      "scenarioId": "VAP-011",
+      "contextTokens": 1181,
+      "latencyMs": 1110.6819530000066,
+      "verdict": "REJECT",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 10,
+      "arm": "baseline",
+      "scenarioId": "VAP-012",
+      "contextTokens": 4753,
+      "latencyMs": 5.575075000000652,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    },
+    {
+      "run": 10,
+      "arm": "meko",
+      "scenarioId": "VAP-012",
+      "contextTokens": 1961,
+      "latencyMs": 1655.3723070000124,
+      "verdict": "APPROVE",
+      "correct": true,
+      "citedRules": [
+        "POL-2.1",
+        "POL-2.2",
+        "POL-1.1",
+        "POL-3.1",
+        "POL-3.2",
+        "POL-4.1",
+        "POL-5.1"
+      ]
+    }
+  ],
+  "markdown": "Measured 2026-12-06T03:50:00.224Z · 10 runs × 12 scenarios · tokenizer: cl100k_base · price: $0.25/1M input tokens (gpt-5-mini).\n\n| Arm | Context tokens per task | Context assembly latency per task | Estimated input cost per 12-task run | Decision quality |\n|---|---:|---:|---:|---:|\n| Baseline — full policy + full ledger + history | 4,166 ± 0 | 8 ms ± 1 ms | $0.0125 | 100.0% |\n| **Meko-retrieved context** | **1,661 ± 0** | **1023 ms ± 294 ms** | **$0.0050** | **100.0%** |\n\n**60.1% fewer context tokens** at the same measured decision quality.\n\nToken counts are measured, not estimated. Latency is wall-clock context assembly (PostgreSQL reads plus Meko searches) on the benchmark machine. The pipeline's narrative layer is deterministic, so this is not an LLM billing claim."
+}
