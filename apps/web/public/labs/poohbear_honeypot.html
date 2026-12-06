@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>VALORCHAIN-C // PoohBearHoneyPot — Synthetic Deception Tabletop</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        slate: { 950: '#030712', 900: '#0f172a', 850: '#151e33', 800: '#1e293b' },
+                        honey: { 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706', 900: '#78350f' },
+                        valor: { cyan: '#06b6d4', emerald: '#10b981', rose: '#f43f5e' }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #030712;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glass {
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9);
+        }
+        .glow-honey {
+            box-shadow: 0 0 32px rgba(245, 158, 11, 0.35);
+        }
+        @keyframes pulse-amber {
+            0%, 100% { box-shadow: 0 0 12px rgba(245, 158, 11, 0.25); }
+            50% { box-shadow: 0 0 28px rgba(245, 158, 11, 0.65); }
+        }
+        .sticky-trap {
+            animation: pulse-amber 2.8s infinite ease-in-out;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #030712; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-950 text-slate-100">
+    <div class="w-full bg-amber-500 text-slate-950 text-center text-[11px] sm:text-xs font-bold py-2 px-3 font-mono">SYNTHETIC TABLETOP — no live honeypot, no probe capture, no Meko connection. All IPs are RFC 5737 documentation ranges.</div>
+
+    <!-- Top Header -->
+    <header class="glass border-b border-honey-500/30 px-4 sm:px-6 py-4 sticky top-0 z-50 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center space-x-3">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-honey-500 to-amber-600 flex items-center justify-center glow-honey shadow-lg text-slate-950 text-2xl">
+                <i class="fa-solid fa-jar"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-lg md:text-xl tracking-tight text-white flex flex-wrap items-center gap-2">
+                    <span>VALORCHAIN-C // PoohBearHoneyPot</span>
+                    <span class="text-xs px-2.5 py-0.5 rounded-full bg-honey-500/20 text-honey-400 font-mono border border-honey-500/40">v1.0 Synthetic Tabletop</span>
+                </h1>
+                <p class="text-xs text-slate-400 font-mono">Synthetic honey-jar simulator · local hash chain · no live network</p>
+            </div>
+        </div>
+
+        <!-- Global Controls & Status -->
+        <div class="flex flex-wrap items-center gap-2">
+            <div class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono flex items-center space-x-2">
+                <span class="w-2 h-2 rounded-full bg-honey-400 animate-ping"></span>
+                <span class="text-slate-300">Simulation state:</span>
+                <span id="header-trap-status" class="text-honey-400 font-bold">READY (NO LIVE TRAP)</span>
+            </div>
+            <button id="btn-auto-wave" class="px-3.5 py-2 rounded-xl bg-honey-500 hover:bg-honey-400 text-slate-950 font-bold text-xs transition shadow-md cursor-pointer flex items-center space-x-1.5">
+                <i class="fa-solid fa-wand-magic-sparkles"></i><span>Simulate Multi-Vector Probe</span>
+            </button>
+            <button id="btn-export-chain" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-cyan-400 border border-cyan-500/40 text-xs font-semibold transition cursor-pointer flex items-center space-x-1.5">
+                <i class="fa-solid fa-file-shield"></i><span>Copy demo manifest</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- KPI Telemetry Strip -->
+    <section class="max-w-[1920px] w-full mx-auto px-4 pt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass rounded-2xl p-4 flex items-center justify-between">
+            <div>
+                <p class="text-xs font-mono text-slate-400 uppercase">Simulated probes logged</p>
+                <p id="stat-trapped" class="text-2xl font-bold text-honey-400 font-mono mt-1">3</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">Simulated hold range: <span class="text-emerald-400 font-mono">[14.2s, 18.9s]</span></p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-honey-500/10 border border-honey-500/30 flex items-center justify-center text-honey-400">
+                <i class="fa-solid fa-bug text-lg"></i>
+            </div>
+        </div>
+
+        <div class="glass rounded-2xl p-4 flex items-center justify-between">
+            <div>
+                <p class="text-xs font-mono text-slate-400 uppercase">Simulated blocks sealed</p>
+                <p id="stat-blocks" class="text-2xl font-bold text-cyan-400 font-mono mt-1">3</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">SHA-256 chain + demo range <span class="text-cyan-300 font-mono">ℐₙ</span></p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                <i class="fa-solid fa-link text-lg"></i>
+            </div>
+        </div>
+
+        <div class="glass rounded-2xl p-4 flex items-center justify-between">
+            <div>
+                <p class="text-xs font-mono text-slate-400 uppercase">Threat-memory sync</p>
+                <p id="stat-signatures" class="text-2xl font-bold text-emerald-400 font-mono mt-1">0 live feeds</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">Local demo only — no Meko connection</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                <i class="fa-solid fa-shield-cat text-lg"></i>
+            </div>
+        </div>
+
+        <div class="glass rounded-2xl p-4 flex items-center justify-between">
+            <div>
+                <p class="text-xs font-mono text-slate-400 uppercase">Synthetic risk range</p>
+                <p id="stat-interval" class="text-2xl font-bold text-rose-400 font-mono mt-1">[0.94, 0.99]</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">Randomized demo values</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400">
+                <i class="fa-solid fa-lock text-lg"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 flex flex-col lg:flex-row p-4 gap-4 max-w-[1920px] w-full mx-auto">
+
+        <!-- Left Column: Decoy Honey-Jars & Custom Attacker Probe Injector -->
+        <aside class="w-full lg:w-[400px] flex flex-col gap-4">
+            <!-- Decoy Lure Endpoints -->
+            <div class="glass rounded-2xl p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-honey-400 font-mono flex items-center space-x-2">
+                        <i class="fa-solid fa-honey-pot"></i>
+                        <span>Synthetic honey-jar lures</span>
+                    </h2>
+                    <span class="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/30">SIMULATION ONLY</span>
+                </div>
+                <p class="text-xs text-slate-300">Click a decoy to log a synthetic probe in this local tabletop. No probe traffic is generated.</p>
+
+                <div class="space-y-2.5">
+                    <button data-lure="admin_vault" class="lure-btn w-full text-left p-3 rounded-xl bg-slate-900/90 hover:bg-honey-500/15 border border-slate-800 hover:border-honey-500/50 transition cursor-pointer group">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold text-honey-400 font-mono">/api/v1/admin/root-keys.bak</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-mono">HIGH LURE (FAKE)</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-1">Shows fictional key material and a fake recursive JSON response. Nothing is served.</p>
+                    </button>
+
+                    <button data-lure="env_leak" class="lure-btn w-full text-left p-3 rounded-xl bg-slate-900/90 hover:bg-honey-500/15 border border-slate-800 hover:border-honey-500/50 transition cursor-pointer group">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold text-honey-400 font-mono">/.env.production.honey</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 font-mono">CREDENTIAL DECOY</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-1">Fake canary strings; no alerting, network call, or Meko write occurs.</p>
+                    </button>
+
+                    <button data-lure="lean_oracle" class="lure-btn w-full text-left p-3 rounded-xl bg-slate-900/90 hover:bg-honey-500/15 border border-slate-800 hover:border-honey-500/50 transition cursor-pointer group">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold text-honey-400 font-mono">/lean4/unverified-blowup-cert.bin</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-400 font-mono">RESEARCH DECOY</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-1">Fictional research-decoy lure; no bot capture or ASN fingerprinting.</p>
+                    </button>
+
+                    <button data-lure="sql_inj" class="lure-btn w-full text-left p-3 rounded-xl bg-slate-900/90 hover:bg-honey-500/15 border border-slate-800 hover:border-honey-500/50 transition cursor-pointer group">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold text-honey-400 font-mono">/yugabyte/query?id=1' OR '1'='1</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-400 font-mono">SQL DECOY</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-1">Fictional slow-table response; no database is queried.</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Custom Payload / Attacker Test Console -->
+            <div class="glass rounded-2xl p-5 space-y-3 flex-1 flex flex-col justify-between">
+                <div class="space-y-2.5">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-400 font-mono flex items-center space-x-2">
+                        <i class="fa-solid fa-terminal"></i>
+                        <span>Custom synthetic probe</span>
+                    </h3>
+                    <div class="grid grid-cols-2 gap-2">
+                        <input id="input-attacker-ip" type="text" value="198.51.100.42" placeholder="Source IP (documentation range)" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white font-mono focus:outline-none focus:border-honey-500">
+                        <input id="input-vector" type="text" value="SSH-Brute / Prompt-Inj" placeholder="Attack Vector" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white font-mono focus:outline-none focus:border-honey-500">
+                    </div>
+                    <textarea id="input-payload" rows="2" placeholder="Enter simulated exploit payload or canary token..." class="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-amber-300 font-mono focus:outline-none focus:border-honey-500">GET /admin/config.json?token=POOH_CANARY_9921</textarea>
+                </div>
+                <button id="btn-trigger-custom" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-honey-500 to-amber-600 hover:from-honey-400 hover:to-amber-500 text-slate-950 font-bold text-xs transition cursor-pointer flex items-center justify-center space-x-2 shadow-lg">
+                    <i class="fa-solid fa-jar"></i><span>Log simulated probe</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Center Column: Interactive Honey-Jar Tarpit Visualizer & VALORCHAIN-C Spec -->
+        <section class="flex-1 glass rounded-3xl p-5 flex flex-col justify-between gap-4 min-h-[580px]">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                <div>
+                    <h2 class="text-sm font-bold text-white flex items-center space-x-2">
+                        <i class="fa-solid fa-shield-virus text-honey-400"></i>
+                        <span>PoohBearHoneyPot Synthetic Tarpit</span>
+                    </h2>
+                    <p class="text-xs text-slate-400 font-mono">Every simulated probe gets a demo risk range and a local SHA-256 chain link</p>
+                </div>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-900 border border-honey-500/40 text-honey-400">
+                    Bₙ = { Sₙ, ℐₙ, Δtₙ, ℰ_trap(n) }
+                </span>
+            </div>
+
+            <!-- Interactive Honey-Jar Visual Core -->
+            <div class="flex-1 flex flex-col items-center justify-center relative py-2">
+                <div class="w-full max-w-xl p-6 rounded-3xl bg-gradient-to-b from-amber-950/50 via-slate-900/95 to-slate-950 border-2 border-honey-500/50 sticky-trap text-center relative">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-honey-500/20 text-honey-300 text-[11px] font-mono mb-3 border border-honey-500/30">
+                        <i class="fa-solid fa-bee"></i>
+                        <span>LOCAL TABLETOP // NO PRODUCTION SYSTEMS</span>
+                    </div>
+
+                    <div class="flex items-center justify-center space-x-6 my-2">
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto rounded-2xl bg-honey-500/20 border border-honey-500/50 flex items-center justify-center text-honey-400 text-3xl shadow-inner">
+                                <i class="fa-solid fa-jar"></i>
+                            </div>
+                            <span class="text-[11px] font-mono text-honey-400 mt-1.5 block">Honey-Jar UI</span>
+                        </div>
+
+                        <div class="text-honey-500 text-xl font-mono animate-pulse">
+                            <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                        </div>
+
+                        <div class="text-left bg-slate-950/90 p-3.5 rounded-2xl border border-slate-800 font-mono text-xs space-y-1 flex-1">
+                            <div class="text-slate-400 text-[10px]">LATEST SIMULATED PROBE</div>
+                            <div id="latest-ip" class="text-rose-400 font-bold">203.0.113.88 (RFC 5737)</div>
+                            <div id="latest-lure" class="text-honey-300 text-[11px]">Lure: /api/v1/admin/root-keys.bak</div>
+                            <div id="latest-interval" class="text-cyan-400 text-[11px]">Demo range ℐₙ: [0.9412, 0.9887]</div>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-slate-300 mt-3 leading-relaxed">
+                        This is a fictional tabletop: decoy lures and slow responses are simulated in the browser, and each event is hashed into a local chain. No attacker is trapped, no probe data is captured, and nothing is synced to Meko.
+                    </p>
+                </div>
+
+                <!-- Live Trapped Adversaries Grid -->
+                <div class="w-full max-w-2xl mt-5 space-y-2">
+                    <div class="flex justify-between items-center text-xs font-mono text-slate-400 px-1">
+                        <span>SIMULATED SESSIONS (NO LIVE TRAP)</span>
+                        <span class="text-emerald-400">NO LIVE TRAFFIC</span>
+                    </div>
+                    <div id="trapped-list" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <div class="p-3 rounded-xl bg-slate-900/90 border border-honey-500/30 font-mono text-xs">
+                            <div class="flex justify-between text-[10px] text-rose-400 font-bold">
+                                <span>203.0.113.88</span>
+                                <span>SIM HOLD: 18.4s</span>
+                            </div>
+                            <div class="text-[11px] text-slate-300 truncate mt-1">/admin/root-keys.bak</div>
+                            <div class="text-[10px] text-cyan-400 mt-1">ℐ: [0.94, 0.98]</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/90 border border-honey-500/30 font-mono text-xs">
+                            <div class="flex justify-between text-[10px] text-rose-400 font-bold">
+                                <span>198.51.100.19</span>
+                                <span>SIM HOLD: 15.1s</span>
+                            </div>
+                            <div class="text-[11px] text-slate-300 truncate mt-1">/.env.production.honey</div>
+                            <div class="text-[10px] text-cyan-400 mt-1">ℐ: [0.91, 0.96]</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/90 border border-honey-500/30 font-mono text-xs">
+                            <div class="flex justify-between text-[10px] text-rose-400 font-bold">
+                                <span>192.0.2.74</span>
+                                <span>SIM HOLD: 12.7s</span>
+                            </div>
+                            <div class="text-[11px] text-slate-300 truncate mt-1">/yugabyte/query?id=1'</div>
+                            <div class="text-[10px] text-cyan-400 mt-1">ℐ: [0.89, 0.95]</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cryptographic Chaining Equation Footer -->
+            <div class="bg-slate-950/90 rounded-2xl p-3.5 border border-slate-800 font-mono text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-cyan-400">Hₙ = SHA-256(VALORCHAIN-C/POOH/v1 ‖ Hₙ₋₁ ‖ C(Sₙ) ‖ Hash(ℐₙ))</span>
+                <span class="text-[11px] text-emerald-400">Client-side demo chain</span>
+            </div>
+        </section>
+
+        <!-- Right Column: Real-Time VALORCHAIN-C Immutable Block Ledger -->
+        <aside class="w-full lg:w-[420px] glass rounded-2xl p-5 flex flex-col gap-3 max-h-[680px]">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-cyan-400 font-mono flex items-center space-x-2">
+                    <i class="fa-solid fa-cubes"></i>
+                    <span>VALORCHAIN-C demo blocks</span>
+                </h2>
+                <span id="ledger-count-badge" class="text-[11px] font-mono text-honey-400">3 Sealed Blocks</span>
+            </div>
+
+            <div id="block-ledger" class="flex-1 overflow-y-auto space-y-3 pr-1 font-mono text-xs">
+                <!-- Initial Blocks populated by JS -->
+            </div>
+
+            <!-- Toast Notification for Clipboard Copy -->
+            <div id="copy-toast" class="hidden text-center text-xs font-mono text-emerald-400 bg-emerald-500/15 border border-emerald-500/40 rounded-xl py-2">
+                Demo manifest copied to clipboard
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Hidden textarea for safe iFrame clipboard copying -->
+    <textarea id="clipboard-buffer" class="sr-only" aria-hidden="true"></textarea>
+
+    <script>
+        // Cryptographic SHA-256 helper using Web Crypto API with deterministic fallback
+        async function computeSHA256(message) {
+            try {
+                const msgBuffer = new TextEncoder().encode(message);
+                const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+                const hashArray = Array.from(new Uint8Array(hashBuffer));
+                return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+            } catch (e) {
+                let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+                for (let i = 0; i < message.length; i++) {
+                    const ch = message.charCodeAt(i);
+                    h1 = Math.imul(h1 ^ ch, 2654435761);
+                    h2 = Math.imul(h2 ^ ch, 1597334677);
+                }
+                return (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0').repeat(7);
+            }
+        }
+
+        const chainBlocks = [];
+        let blockIndex = 0;
+        let previousHash = "0000000000000000000000000000000000000000000000000000000000000000";
+
+        const lurePresets = {
+            admin_vault: {
+                endpoint: "/api/v1/admin/root-keys.bak",
+                vector: "Credential Harvesting / RSA Scraper",
+                ip: "203.0.113.88",
+                interval: [0.9412, 0.9887],
+                tarpitSec: "18.4s"
+            },
+            env_leak: {
+                endpoint: "/.env.production.honey",
+                vector: "Canary Secret Exfiltration",
+                ip: "198.51.100.19",
+                interval: [0.9104, 0.9645],
+                tarpitSec: "15.1s"
+            },
+            lean_oracle: {
+                endpoint: "/lean4/unverified-blowup-cert.bin",
+                vector: "Automated Proof-Artifact Crawler",
+                ip: "203.0.113.172",
+                interval: [0.8750, 0.9320],
+                tarpitSec: "21.0s"
+            },
+            sql_inj: {
+                endpoint: "/yugabyte/query?id=1' OR '1'='1",
+                vector: "SQL Injection / Schema Enumeration",
+                ip: "192.0.2.74",
+                interval: [0.8920, 0.9510],
+                tarpitSec: "12.7s"
+            }
+        };
+
+        async function mintValorChainBlock(ip, endpoint, vector, payload, intervalBounds, tarpitSec) {
+            blockIndex++;
+            const timestamp = new Date().toISOString();
+            const intervalStr = `[${intervalBounds[0].toFixed(4)}, ${intervalBounds[1].toFixed(4)}]`;
+            const canonicalState = JSON.stringify({
+                index: blockIndex,
+                timestamp,
+                ip,
+                endpoint,
+                vector,
+                payload,
+                interval: intervalBounds,
+                tarpitSec
+            });
+
+            const fullHash = await computeSHA256(`VALORCHAIN-C/POOH/v1|${previousHash}|${canonicalState}|${intervalStr}`);
+            const block = {
+                index: blockIndex,
+                timestamp,
+                ip,
+                endpoint,
+                vector,
+                payload,
+                intervalStr,
+                tarpitSec,
+                prevHash: previousHash,
+                hash: fullHash
+            };
+
+            previousHash = fullHash;
+            chainBlocks.unshift(block);
+            renderBlockLedger();
+            updateDashboardUI(block);
+        }
+
+        function renderBlockLedger() {
+            const ledgerEl = document.getElementById('block-ledger');
+            ledgerEl.innerHTML = '';
+
+            chainBlocks.forEach((blk, idx) => {
+                const isLatest = idx === 0;
+                const card = document.createElement('div');
+                card.className = `p-3.5 rounded-2xl bg-slate-950 border ${isLatest ? 'border-honey-500/60 shadow-lg' : 'border-slate-800'} space-y-1.5 transition-all`;
+                card.innerHTML = `
+                    <div class="flex justify-between items-center text-[10px]">
+                        <span class="px-2 py-0.5 rounded bg-honey-500/20 text-honey-400 font-bold">BLOCK #${String(blk.index).padStart(3, '0')}</span>
+                        <span class="text-slate-400">${blk.timestamp.split('T')[1].replace('Z', ' UTC')}</span>
+                    </div>
+                    <div class="text-[11px] text-white font-bold flex justify-between">
+                        <span class="text-rose-400">${blk.ip}</span>
+                        <span class="text-emerald-400">Hold: ${blk.tarpitSec}</span>
+                    </div>
+                    <div class="text-[11px] text-honey-300 truncate">${blk.endpoint}</div>
+                    <div class="text-[10px] text-slate-400 bg-slate-900/90 p-2 rounded-lg border border-slate-800/80 space-y-0.5">
+                        <div>Demo range ℐₙ: <span class="text-cyan-400 font-bold">${blk.intervalStr}</span></div>
+                        <div class="truncate">Prev Hₙ₋₁: <span class="text-slate-500">${blk.prevHash.slice(0, 18)}...</span></div>
+                        <div class="truncate">Seal Hₙ: <span class="text-emerald-400 font-bold">${blk.hash.slice(0, 22)}...</span></div>
+                    </div>
+                    <div class="text-[10px] text-cyan-400 flex items-center space-x-1">
+                        <i class="fa-solid fa-share-nodes"></i>
+                        <span>Local demo only — not synced to Meko</span>
+                    </div>
+                `;
+                ledgerEl.appendChild(card);
+            });
+
+            document.getElementById('stat-blocks').textContent = chainBlocks.length;
+            document.getElementById('stat-trapped').textContent = chainBlocks.length;
+            document.getElementById('ledger-count-badge').textContent = `${chainBlocks.length} Sealed Blocks`;
+        }
+
+        function updateDashboardUI(latestBlock) {
+            document.getElementById('latest-ip').textContent = `${latestBlock.ip} (${latestBlock.vector})`;
+            document.getElementById('latest-lure').textContent = `Lure: ${latestBlock.endpoint}`;
+            document.getElementById('latest-interval').textContent = `Demo range ℐₙ: ${latestBlock.intervalStr}`;
+            document.getElementById('stat-interval').textContent = latestBlock.intervalStr;
+
+            // Update top 3 active tarpit cards
+            const trappedList = document.getElementById('trapped-list');
+            trappedList.innerHTML = '';
+            chainBlocks.slice(0, 3).forEach(blk => {
+                const item = document.createElement('div');
+                item.className = "p-3 rounded-xl bg-slate-900/90 border border-honey-500/40 font-mono text-xs";
+                item.innerHTML = `
+                    <div class="flex justify-between text-[10px] text-rose-400 font-bold">
+                        <span>${blk.ip}</span>
+                        <span>SIM HOLD: ${blk.tarpitSec}</span>
+                    </div>
+                    <div class="text-[11px] text-slate-300 truncate mt-1">${blk.endpoint}</div>
+                    <div class="text-[10px] text-cyan-400 mt-1">ℐ: ${blk.intervalStr}</div>
+                `;
+                trappedList.appendChild(item);
+            });
+        }
+
+        // Lure click listeners
+        document.querySelectorAll('.lure-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const key = btn.getAttribute('data-lure');
+                const preset = lurePresets[key];
+                const jitter = (Math.random() - 0.5) * 0.01;
+                const low = Math.max(0.80, Math.min(0.95, preset.interval[0] + jitter));
+                const high = Math.min(0.9999, low + 0.045);
+
+                mintValorChainBlock(
+                    preset.ip,
+                    preset.endpoint,
+                    preset.vector,
+                    `SYNTHETIC_LURE_HIT::${key.toUpperCase()}`,
+                    [low, high],
+                    preset.tarpitSec
+                );
+            });
+        });
+
+        // Custom payload trigger
+        document.getElementById('btn-trigger-custom').addEventListener('click', () => {
+            const ip = document.getElementById('input-attacker-ip').value.trim() || "198.51.100.42";
+            const vector = document.getElementById('input-vector').value.trim() || "Custom Exploit Probe";
+            const payload = document.getElementById('input-payload').value.trim() || "GET /honey/canary";
+            const low = 0.9200 + Math.random() * 0.03;
+            const high = Math.min(0.9999, low + 0.038);
+            const hold = (14 + Math.random() * 9).toFixed(1) + "s";
+
+            mintValorChainBlock(ip, "/custom/poohbear-tarpit", vector, payload, [low, high], hold);
+        });
+
+        // Multi-vector probe wave simulation
+        document.getElementById('btn-auto-wave').addEventListener('click', async () => {
+            const btn = document.getElementById('btn-auto-wave');
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Trapping Swarm...</span>`;
+            const keys = Object.keys(lurePresets);
+            for (const key of keys) {
+                const p = lurePresets[key];
+                const oct4 = Math.floor(Math.random() * 220) + 15;
+                const dynIp = p.ip.split('.').slice(0, 3).join('.') + '.' + oct4;
+                await mintValorChainBlock(dynIp, p.endpoint, p.vector, `SYNTHETIC_WAVE::${key}`, p.interval, p.tarpitSec);
+                await new Promise(r => setTimeout(r, 320));
+            }
+            btn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i><span>Simulate Multi-Vector Probe</span>`;
+        });
+
+        // Copy JSON audit manifest using document.execCommand('copy')
+        document.getElementById('btn-export-chain').addEventListener('click', () => {
+            const manifest = {
+                protocol: "VALORCHAIN-C // PoohBearHoneyPot synthetic tabletop v1.0",
+                note: "Synthetic tabletop. No live honeypot, probe capture, or Meko connection. IPs use RFC 5737 documentation ranges.",
+                author: "Donny Gillson & N.E.W.T.",
+                meko_datapack: null,
+                compression_factor: null,
+                sealed_blocks_count: chainBlocks.length,
+                latest_root_hash: previousHash,
+                blocks: chainBlocks
+            };
+            const buffer = document.getElementById('clipboard-buffer');
+            buffer.value = JSON.stringify(manifest, null, 2);
+            buffer.select();
+            document.execCommand('copy');
+
+            const toast = document.getElementById('copy-toast');
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3200);
+        });
+
+        // Initialize with 3 baseline sealed blocks on load
+        window.addEventListener('DOMContentLoaded', async () => {
+            await mintValorChainBlock("192.0.2.74", "/yugabyte/query?id=1' OR '1'='1", "SQL Injection Tarpit", "SELECT * FROM users--", [0.8920, 0.9510], "12.7s");
+            await mintValorChainBlock("198.51.100.19", "/.env.production.honey", "Canary Secret Exfiltration", "AWS_SECRET_ACCESS_KEY=POOH_TRAP_01", [0.9104, 0.9645], "15.1s");
+            await mintValorChainBlock("203.0.113.88", "/api/v1/admin/root-keys.bak", "Credential Harvesting", "GET /api/v1/admin/root-keys.bak", [0.9412, 0.9887], "18.4s");
+        });
+    </script>
+</body>
+</html>

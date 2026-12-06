@@ -77,6 +77,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <div className="mt-1">
                 <Link className="hover:text-white" href="/graphics">ValorGraphix engine →</Link>
                 <span className="faint"> · </span>
+                <Link className="hover:text-white" href="/labs">Threat-deception lab →</Link>
+                <span className="faint"> · </span>
                 <Link className="hover:text-white" href="/valorchain">Research extension: VALORCHAIN-G v4 →</Link>
                 <span className="faint"> · </span>
                 <Link className="hover:text-white" href="/research">Research integrity review →</Link>
