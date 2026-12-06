@@ -460,3 +460,13 @@ details > summary::-webkit-details-marker {
     transition-duration: 0.01ms !important;
   }
 }
+
+.valormath-frame {
+  height: 1550px;
+}
+
+@media (max-width: 800px) {
+  .valormath-frame {
+    height: 2800px;
+  }
+}

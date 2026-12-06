@@ -85,6 +85,64 @@ export default function ResearchPage() {
         ))}
       </section>
 
+      <section className="mt-6 surface-strong p-5 md:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div className="kicker">Context-theory note · Theorem D</div>
+            <h2 className="text-xl md:text-2xl font-bold tracking-tight mt-1">
+              Quadratic-depth collapse and the 144,000× harmonic ratio
+            </h2>
+          </div>
+          <span className="badge badge-blue">Modelling note · not a benchmark</span>
+        </div>
+        <p className="text-sm muted mt-3 max-w-4xl leading-relaxed">
+          Under explicit assumptions, N clusters replaying every peer&apos;s state at every turn carry N²·K·T₀
+          tokens, while a shared datapack returning one bounded slice carries T₀. At N = 12 and K = 10³ the ratio is
+          144,000. The note is explicit that this is an accounting identity, not a measurement of a deployed system;
+          its companion model runs the arithmetic and hashes recorded blocks locally.
+        </p>
+        <div className="flex flex-wrap gap-2 mt-4">
+          <Link className="btn btn-primary" href="/research/theorem-d">Open Theorem D + interactive model</Link>
+          <a
+            className="btn"
+            href={`${basePath}/research/valoraiplus_meko_theorem_d_v1_0_dec2026.pdf`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Read the note (PDF) ↗
+          </a>
+        </div>
+      </section>
+
+      <section className="mt-6 surface-strong p-5 md:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div className="kicker">Interactive finite-experiment lab · VALORMATH++ v11</div>
+            <h2 className="text-xl md:text-2xl font-bold tracking-tight mt-1">
+              Seven numerical experiments, each with its proof boundary
+            </h2>
+          </div>
+          <span className="badge badge-amber">Not a Millennium proof</span>
+        </div>
+        <p className="text-sm muted mt-3 max-w-4xl leading-relaxed">
+          The engine runs a 2D fluid solver, a finite Euler-transformed zeta approximation, planted SAT enumeration,
+          a 2D U(1) lattice toy model, bounded BSD point search, the exact CP² Hodge diamond, and an exact round-S³
+          Ricci-flow model. It labels finite computations as finite, toy models as toy models, and established
+          examples as established examples. Exported SHA-256 digests authenticate the serialized record; they do not
+          prove the underlying conjecture.
+        </p>
+        <div className="flex flex-wrap gap-2 mt-4">
+          <Link className="btn btn-primary" href="/labs/valormath">Open the ValorMath lab</Link>
+          <a
+            className="btn"
+            href={`${basePath}/research/valormath_millennium_research_engine_v11_source.zip`}
+            download
+          >
+            Source + tests (.zip)
+          </a>
+        </div>
+      </section>
+
       <section className="mt-6 surface p-5">
         <div className="kicker">Why this page is part of the submission</div>
         <h2 className="text-lg font-bold tracking-tight mt-1">Auditability includes publishing the negative result.</h2>

@@ -63,6 +63,7 @@ export default function LabsPage() {
           <a className="btn btn-primary" href={`${basePath}/labs/poohbear_honeypot.html`} target="_blank" rel="noreferrer">
             Open full screen ↗
           </a>
+          <Link className="btn" href="/labs/valormath">ValorMath research engine</Link>
           <Link className="btn" href="/graphics">ValorGraphix engine</Link>
           <Link className="btn" href="/research">Research integrity review</Link>
         </div>
@@ -96,6 +97,22 @@ export default function LabsPage() {
           <Link href="/" className="hover:text-white" style={{ color: "var(--blue)" }}>decision feed</Link> and the{" "}
           <Link href="/research" className="hover:text-white" style={{ color: "var(--blue)" }}>research page</Link>.
         </p>
+      </section>
+
+      <section className="mt-6 surface p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div className="kicker">Second lab · finite experiments</div>
+            <h2 className="text-lg font-bold tracking-tight mt-1">VALORMATH++ Millennium Research Engine v11</h2>
+          </div>
+          <span className="badge badge-blue">Interactive · client-side</span>
+        </div>
+        <p className="text-sm muted mt-2 max-w-4xl leading-relaxed">
+          Seven local experiments: a 2D fluid solver, a finite zeta approximation, planted SAT enumeration, a 2D U(1)
+          lattice toy model, bounded BSD point search, the exact CP² Hodge diamond, and an exact round-S³ Ricci-flow
+          model. Every module states its proof obligation; none claims a Millennium Prize result.
+        </p>
+        <Link className="btn mt-4" href="/labs/valormath">Open the ValorMath lab</Link>
       </section>
 
       <div className="mt-6 flex flex-wrap gap-2">
