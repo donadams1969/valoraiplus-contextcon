@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import ValorFlowDemo from "./ValorFlowDemo";
 
 export const metadata: Metadata = {
   title: "ValorGraphix Engine — Aquarium & Waterfall Codex | ValorAiAgent++",
@@ -96,6 +97,61 @@ export default function GraphicsPage() {
         ))}
       </section>
 
+      <section className="mt-6 surface-strong p-5 md:p-6" id="valorflow">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div className="kicker">ValorFlow · TypeScript core</div>
+            <h2 className="text-2xl md:text-3xl font-bold tracking-tight mt-1">
+              A typed stable-fluids engine with a full-state hash chain
+            </h2>
+          </div>
+          <span className="badge badge-blue">Runs in this page</span>
+        </div>
+        <p className="text-sm muted mt-3 max-w-3xl leading-relaxed">
+          The committed module <span className="mono">apps/web/lib/valorflow_engine.ts</span> implements the same
+          fixed-domain solver in TypeScript: semi-Lagrangian transport, iterative diffusion, a masked pressure
+          projection, circular obstacle management, live kinetic-energy and enstrophy diagnostics, and SHA-256
+          VALORCHAIN-C blocks. This demo runs it at 96 × 96 in your browser. Drag on the tank to add dye and velocity.
+        </p>
+        <ValorFlowDemo />
+        <div className="grid md:grid-cols-3 gap-4 mt-5 text-sm muted">
+          <p>
+            <strong style={{ color: "var(--ink)" }}>Boundary fix.</strong> The original listing reused the name
+            <span className="mono"> x </span>for both the field array and the inner loop index, so the obstacle mask
+            indexed a number instead of the field. The integrated module keeps the field named
+            <span className="mono"> field </span>and zeroes solid cells correctly.
+          </p>
+          <p>
+            <strong style={{ color: "var(--ink)" }}>Real enstrophy.</strong> The placeholder zero is replaced by a
+            discrete vorticity proxy: central differences of the velocity field, summed as 0.5 ω² over fluid cells.
+            It is a relative diagnostic, not a calibrated physical quantity.
+          </p>
+          <p>
+            <strong style={{ color: "var(--ink)" }}>Full-state commitment.</strong> Each block hashes the frame,
+            resolution, viscosity, gravity, diagnostics, the previous hash, and the complete velocity and dye arrays.
+            It is stronger than a scalar-only chain, but still integrity metadata rather than a proof of correctness.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2 mt-4">
+          <a
+            className="btn"
+            href="https://github.com/donadams1969/valoraiplus-contextcon/blob/main/apps/web/lib/valorflow_engine.ts"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Read the engine source ↗
+          </a>
+          <a
+            className="btn"
+            href="https://github.com/donadams1969/valoraiplus-contextcon/blob/main/tests/valorflow_engine.test.ts"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Read the tests ↗
+          </a>
+        </div>
+      </section>
+
       <section className="mt-6 surface p-5">
         <div className="kicker">Scientific boundary</div>
         <div className="grid md:grid-cols-3 gap-4 mt-3 text-sm muted">
@@ -110,8 +166,8 @@ export default function GraphicsPage() {
           </p>
           <p>
             <strong style={{ color: "var(--ink)" }}>Hashes are integrity metadata.</strong> The SHA-256 chain covers
-            selected scalar diagnostics only. It does not hash full velocity fields, record every input, or prove
-            correctness.
+            selected scalar diagnostics in the standalone Codex; the TypeScript ValorFlow module additionally commits
+            to the full velocity and dye state. Neither records every input or proves correctness.
           </p>
         </div>
       </section>
