@@ -15,10 +15,12 @@ function ModePill({ mode }: { mode: "live" | "mock" | "snapshot" }) {
     mock: { label: "Mock Meko — labelled", className: "badge-amber" },
     snapshot: { label: "Snapshot mode — read only", className: "badge-gray" },
   }[mode];
+  const short = { live: "Live", mock: "Mock", snapshot: "Snapshot" }[mode];
   return (
-    <span className={`badge ${copy.className}`} title="Data mode is always shown; mock numbers are never presented as real.">
+    <span className={`badge ${copy.className} shrink-0 whitespace-nowrap`} title="Data mode is always shown; mock numbers are never presented as real.">
       <span className="badge-dot" />
-      {copy.label}
+      <span className="hidden sm:inline">{copy.label}</span>
+      <span className="sm:hidden">{short}</span>
     </span>
   );
 }
