@@ -20,6 +20,8 @@ interface Stats {
   frame: number;
   kineticEnergy: number;
   enstrophy: number;
+  enclosureMin: number;
+  enclosureMax: number;
   lastHash: string;
 }
 
@@ -63,7 +65,14 @@ export default function ValorFlowDemo() {
   const [viscosity, setViscosity] = useState(0.001);
   const [gravity, setGravity] = useState(0.15);
   const [pressureIterations, setPressureIterations] = useState(6);
-  const [stats, setStats] = useState<Stats>({ frame: 0, kineticEnergy: 0, enstrophy: 0, lastHash: ZERO_HASH });
+  const [stats, setStats] = useState<Stats>({
+    frame: 0,
+    kineticEnergy: 0,
+    enstrophy: 0,
+    enclosureMin: 0,
+    enclosureMax: 0,
+    lastHash: ZERO_HASH,
+  });
   const [chain, setChain] = useState<SimulationState[]>([]);
   const [error, setError] = useState<string | null>(null);
 
@@ -75,7 +84,14 @@ export default function ValorFlowDemo() {
     setChain([]);
     setError(null);
     const diag = engine.computeDiagnostics();
-    setStats({ frame: 0, kineticEnergy: diag.kineticEnergy, enstrophy: diag.enstrophy, lastHash: ZERO_HASH });
+    setStats({
+      frame: 0,
+      kineticEnergy: diag.kineticEnergy,
+      enstrophy: diag.enstrophy,
+      enclosureMin: diag.enclosure.min,
+      enclosureMax: diag.enclosure.max,
+      lastHash: ZERO_HASH,
+    });
     drawRef.current();
   }, []);
 
@@ -134,6 +150,8 @@ export default function ValorFlowDemo() {
         frame: engine.frameCount,
         kineticEnergy: diag.kineticEnergy,
         enstrophy: diag.enstrophy,
+        enclosureMin: diag.enclosure.min,
+        enclosureMax: diag.enclosure.max,
         lastHash: engine.lastHash,
       });
     };
@@ -366,6 +384,12 @@ export default function ValorFlowDemo() {
             <div className="text-xs muted">Blocks</div>
             <div className="mono">{chain.length}</div>
           </div>
+        </div>
+        <div className="mt-3 text-xs muted">
+          Observed speed² range{" "}
+          <span className="mono" style={{ color: "var(--ink)" }}>
+            {stats.enclosureMin.toExponential(2)} – {stats.enclosureMax.toExponential(2)}
+          </span>
         </div>
 
         <div className="kicker mt-4">Latest VALORCHAIN-C block</div>

@@ -110,8 +110,9 @@ export default function GraphicsPage() {
         <p className="text-sm muted mt-3 max-w-3xl leading-relaxed">
           The committed module <span className="mono">apps/web/lib/valorflow_engine.ts</span> implements the same
           fixed-domain solver in TypeScript: semi-Lagrangian transport, iterative diffusion, a masked pressure
-          projection, circular obstacle management, live kinetic-energy and enstrophy diagnostics, and SHA-256
-          VALORCHAIN-C blocks. This demo runs it at 96 × 96 in your browser. Drag on the tank to add dye and velocity.
+          projection, circular obstacle management, live kinetic-energy, enstrophy, and observed speed²-range
+          diagnostics, and SHA-256 VALORCHAIN-C blocks. This demo runs it at 96 × 96 in your browser. Drag on the
+          tank to add dye and velocity.
         </p>
         <ValorFlowDemo />
         <div className="grid md:grid-cols-3 gap-4 mt-5 text-sm muted">
@@ -132,6 +133,13 @@ export default function GraphicsPage() {
             It is stronger than a scalar-only chain, but still integrity metadata rather than a proof of correctness.
           </p>
         </div>
+        <p className="text-sm muted mt-3 leading-relaxed">
+          <strong style={{ color: "var(--ink)" }}>Enclosure, not proof.</strong> The speed² range is the observed
+          minimum and maximum over fluid cells. The supplied revision called this a “rigorous interval-arithmetic
+          enclosure” and a “Lean-compatible state proof manifest,” but the listing computes a padded min/max and
+          bundles no Lean theorem or machine-checked proof. The site keeps the range as a diagnostic and does not
+          repeat those proof claims.
+        </p>
         <div className="flex flex-wrap gap-2 mt-4">
           <a
             className="btn"

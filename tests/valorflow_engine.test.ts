@@ -22,6 +22,16 @@ describe("ValorFlowEngine", () => {
     expect(Number.isFinite(diagnostics.enstrophy)).toBe(true);
     expect(diagnostics.kineticEnergy).toBeGreaterThan(0);
     expect(diagnostics.enstrophy).toBeGreaterThan(0);
+    expect(diagnostics.enclosure.min).toBeGreaterThanOrEqual(0);
+    expect(diagnostics.enclosure.max).toBeGreaterThanOrEqual(diagnostics.enclosure.min);
+  });
+
+  it("reports an observed speed-squared range that contains a known cell", () => {
+    const engine = new ValorFlowEngine(32);
+    engine.addVelocity(16, 16, 0.5, 0);
+    const diagnostics = engine.computeDiagnostics();
+    expect(diagnostics.enclosure.min).toBe(0);
+    expect(diagnostics.enclosure.max).toBeGreaterThanOrEqual(0.25);
   });
 
   it("keeps the aquarium walls solid and density out of the boundary", () => {
@@ -62,6 +72,7 @@ describe("ValorFlowEngine", () => {
 
     expect(blockA.stateHash).toMatch(HEX_64);
     expect(blockA.stateDigest).toMatch(HEX_64);
+    expect(blockA.intervalEnclosure.max).toBeGreaterThanOrEqual(blockA.intervalEnclosure.min);
     expect(blockA.stateHash).toBe(blockB.stateHash);
     expect(blockA.stateDigest).toBe(blockB.stateDigest);
     expect(blockA.stateHash).toBe(a.lastHash);

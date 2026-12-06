@@ -20,6 +20,7 @@ export interface SimulationState {
   gravity: number;
   kineticEnergy: number;
   enstrophy: number;
+  intervalEnclosure: IntervalEnclosure;
   stateHash: string;
   stateDigest: string;
 }
@@ -312,23 +313,39 @@ export class ValorFlowEngine {
    * summed as 0.5 * omega^2 over fluid cells. These are relative diagnostics,
    * not calibrated physical units.
    */
-  public computeDiagnostics(): { kineticEnergy: number; enstrophy: number } {
+  public computeDiagnostics(): {
+    kineticEnergy: number;
+    enstrophy: number;
+    enclosure: IntervalEnclosure;
+  } {
     let ke = 0;
     let ens = 0;
+    let minSpeedSq = Infinity;
+    let maxSpeedSq = 0;
     for (let j = 1; j < this.N - 1; j++) {
       for (let i = 1; i < this.N - 1; i++) {
         const id = this.idx(i, j);
         if (this.obstacles[id]) continue;
         const ux = this.u[id] ?? 0;
         const vy = this.v[id] ?? 0;
-        ke += 0.5 * (ux * ux + vy * vy);
+        const speedSq = ux * ux + vy * vy;
+        ke += 0.5 * speedSq;
+        if (speedSq < minSpeedSq) minSpeedSq = speedSq;
+        if (speedSq > maxSpeedSq) maxSpeedSq = speedSq;
         const dvdx = 0.5 * ((this.v[this.idx(i + 1, j)] ?? 0) - (this.v[this.idx(i - 1, j)] ?? 0));
         const dudy = 0.5 * ((this.u[this.idx(i, j + 1)] ?? 0) - (this.u[this.idx(i, j - 1)] ?? 0));
         const omega = dvdx - dudy;
         ens += 0.5 * omega * omega;
       }
     }
-    return { kineticEnergy: ke, enstrophy: ens };
+    // This is the observed range of computed cell speeds, not a verified
+    // floating-point error bound. The original revision's "rigorous" label
+    // and fixed 1e-15 padding overstated what the code actually computes.
+    const enclosure: IntervalEnclosure = {
+      min: Number.isFinite(minSpeedSq) ? minSpeedSq : 0,
+      max: maxSpeedSq,
+    };
+    return { kineticEnergy: ke, enstrophy: ens, enclosure };
   }
 
   private stateBytes(): Uint8Array<ArrayBuffer> {
@@ -372,6 +389,7 @@ export class ValorFlowEngine {
       gravity: this.gravity,
       ke: diag.kineticEnergy.toFixed(6),
       enstrophy: diag.enstrophy.toFixed(6),
+      speedRange: [diag.enclosure.min.toFixed(9), diag.enclosure.max.toFixed(9)],
       prevHash: this.lastHash,
       stateDigest,
     });
@@ -386,6 +404,7 @@ export class ValorFlowEngine {
       gravity: this.gravity,
       kineticEnergy: diag.kineticEnergy,
       enstrophy: diag.enstrophy,
+      intervalEnclosure: diag.enclosure,
       stateHash: hashHex,
       stateDigest,
     };
