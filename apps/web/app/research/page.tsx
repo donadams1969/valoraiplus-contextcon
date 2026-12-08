@@ -180,6 +180,32 @@ export default function ResearchPage() {
         </a>
       </section>
 
+      <section className="mt-6 surface p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div className="kicker">Deposit preparation · 2026.6 preprint</div>
+            <h2 className="text-lg font-bold tracking-tight mt-1">Zenodo metadata record</h2>
+          </div>
+          <span className="badge badge-gray">Not uploaded · no DOI</span>
+        </div>
+        <p className="text-sm muted mt-2 max-w-4xl leading-relaxed">
+          A prepared DataCite/Zenodo JSON record for the 2026.6 preprint is available to preview, copy, and download.
+          It has not been uploaded to Zenodo, no DOI is claimed, and the supplied record title differs from the
+          published PDF title; reconcile both before deposit. The record&apos;s abstract describes a conditional
+          reduction and disclaims an unconditional proof.
+        </p>
+        <div className="flex flex-wrap gap-2 mt-4">
+          <Link className="btn btn-primary" href="/research/zenodo">Open the metadata page</Link>
+          <a
+            className="btn"
+            href={`${basePath}/research/zenodo_navier_stokes_metadata.json`}
+            download
+          >
+            Download JSON
+          </a>
+        </div>
+      </section>
+
       <div className="mt-6 flex flex-wrap gap-2">
         <Link href="/" className="btn">← Back to the audited pipeline</Link>
         <a className="btn" href="https://github.com/donadams1969/valoraiplus-contextcon" target="_blank" rel="noreferrer">Repository ↗</a>

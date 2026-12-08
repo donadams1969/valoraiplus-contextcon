@@ -470,3 +470,17 @@ details > summary::-webkit-details-marker {
     height: 2800px;
   }
 }
+
+.json-preview {
+  max-height: 420px;
+  overflow: auto;
+  background: #030712;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -87,6 +87,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 <span className="faint"> · </span>
                 <Link className="hover:text-white" href="/research/theorem-d">Theorem D note →</Link>
               </div>
+              <div className="mt-1">
+                <Link className="hover:text-white" href="/research/zenodo">Zenodo metadata →</Link>
+                <span className="faint"> · </span>
+                <Link className="hover:text-white" href="/valuation">Value model →</Link>
+              </div>
             </div>
           </div>
         </footer>

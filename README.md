@@ -243,6 +243,14 @@ The [VALORCHAIN-G research page](https://donadams1969.github.io/valoraiplus-cont
 
 The [research-integrity page](https://donadams1969.github.io/valoraiplus-contextcon/research/) publishes a critical review of a supplied Navier–Stokes and spectral-zeta specification. The review finds the standard identities correct but the claimed global-regularity and Riemann-Hypothesis conclusions unsupported. The flow engine and Millennium solver are therefore labelled heuristics, not PDE solvers or Millennium Prize solutions. The full review is at [`apps/web/public/research/navier-stokes-review.pdf`](apps/web/public/research/navier-stokes-review.pdf).
 
+### Zenodo deposit metadata
+
+The [Zenodo metadata page](https://donadams1969.github.io/valoraiplus-contextcon/research/zenodo/) provides a prepared DataCite/Zenodo JSON record for the 2026.6 preprint, with a readable preview, copy button, and direct download. It is **not** an upload: no Zenodo deposit, DOI, or independent schema certification is claimed. The supplied record title differs from the published PDF title, and the record's abstract describes a conditional reduction while disclaiming an unconditional proof; both points are shown on the page so the author can reconcile them before deposit. The JSON is at [`apps/web/public/research/zenodo_navier_stokes_metadata.json`](apps/web/public/research/zenodo_navier_stokes_metadata.json).
+
+### Planning model: value and build-cost estimates
+
+The [value model page](https://donadams1969.github.io/valoraiplus-contextcon/valuation/) publishes the author-supplied USD planning model: a build-equivalent range of $38,500–$72,000, a pre-revenue IP prototype range of $85,000–$175,000, a milestone-gated commercial-ready range of $450,000–$1,250,000+, a bottom-up component replacement-cost table totalling $42,450–$71,300, and the milestones that would be required to move between tiers. **This is not an appraisal, an offer, or a verified market value.** No paying customers, verified ARR, government contract, SOC 2 report, or independent cost audit is claimed, and the tiers are not additive. The structured JSON is at [`apps/web/public/research/valoraiplus_usd_certifications_table.json`](apps/web/public/research/valoraiplus_usd_certifications_table.json).
+
 ---
 
 ## Failure, checkpoint, and resume
