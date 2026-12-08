@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-07",
+  "subject": {
+    "name": "VALOR AI+ ContextCon",
+    "repository": "https://github.com/donadams1969/valoraiplus-contextcon",
+    "public_site": "https://donadams1969.github.io/valoraiplus-contextcon/",
+    "stage": "Public static prototype / pre-revenue"
+  },
+  "currency": "USD",
+  "disclaimer": "Planning estimates supplied for internal strategy. This is not an appraisal, a broker opinion of value, an offer, or a verified market value. The ranges are not additive across tiers. No paying customers, verified ARR, government contract, SOC 2 report, or independent cost audit is claimed.",
+  "valuation_tiers_table": [
+    {
+      "tier": "build_equivalent",
+      "label": "Build-equivalent replacement cost",
+      "low_usd": 38500,
+      "high_usd": 72000,
+      "high_is_open_ended": false,
+      "status": "not_certified",
+      "certification": "Planning estimate only; no independent engineering or cost audit.",
+      "what_it_assumes": "Reproducing the public artifacts at current scope: static site, 12 synthetic scenarios, Merkle tests, benchmark, documentation, and research pages.",
+      "what_it_excludes": "Live multi-tenant backend, authentication, SOC 2, paid pilots, recurring revenue, and token-market value."
+    },
+    {
+      "tier": "pre_revenue_ip_prototype",
+      "label": "Pre-revenue IP prototype",
+      "low_usd": 85000,
+      "high_usd": 175000,
+      "high_is_open_ended": false,
+      "status": "not_certified",
+      "certification": "Planning range only; no appraisal, LOI, customer contract, or revenue multiple supports it.",
+      "what_it_assumes": "A working public prototype with a measured benchmark, reproducible tests, documentation, and a differentiated context-engineering / cognitive-accessibility narrative.",
+      "what_it_excludes": "Verified ARR, executed pilots, institutional procurement approval, and independent IP valuation."
+    },
+    {
+      "tier": "commercial_ready_saas",
+      "label": "Commercial-ready SaaS",
+      "low_usd": 450000,
+      "high_usd": 1250000,
+      "high_is_open_ended": true,
+      "status": "aspirational_milestone_gated",
+      "certification": "Not achieved. Requires the milestones below; the range is a planning target, not a current valuation.",
+      "what_it_assumes": "Live backend and authentication, persistent workspaces, security/compliance readiness, 3–5 documented pilots or LOIs, and verified recurring revenue.",
+      "what_it_excludes": "Any claim that these conditions currently exist."
+    }
+  ],
+  "component_replacement_cost_table": {
+    "method": "Bottom-up planning estimate: low/high hours multiplied by low/high blended hourly rates. Line items reconcile to the stated aggregate. Figures are not invoices and have not been independently audited.",
+    "line_items": [
+      {
+        "component": "Context pipeline & backend engineering",
+        "low_hours": 200,
+        "low_rate_usd": 100,
+        "low_cost_usd": 20000,
+        "high_hours": 300,
+        "high_rate_usd": 105,
+        "high_cost_usd": 31500,
+        "basis": "Three-agent orchestration, Meko context layer, PostgreSQL/YugabyteDB audit store, Merkle verification, trace-and-resume."
+      },
+      {
+        "component": "Instructional design (ADDIE + SAM)",
+        "low_hours": 50,
+        "low_rate_usd": 75,
+        "low_cost_usd": 3750,
+        "high_hours": 80,
+        "high_rate_usd": 80,
+        "high_cost_usd": 6400,
+        "basis": "Scenario design, learning objectives, accessibility review, and judge-facing walkthrough."
+      },
+      {
+        "component": "Frontend, static export & accessibility",
+        "low_hours": 100,
+        "low_rate_usd": 90,
+        "low_cost_usd": 9000,
+        "high_hours": 160,
+        "high_rate_usd": 95,
+        "high_cost_usd": 15200,
+        "basis": "Next.js static site, responsive layouts, decision pages, benchmark views, research pages, and iframe labs."
+      },
+      {
+        "component": "Vertical workflow research (GovTech / EdTech)",
+        "low_hours": 60,
+        "low_rate_usd": 80,
+        "low_cost_usd": 4800,
+        "high_hours": 100,
+        "high_rate_usd": 85,
+        "high_cost_usd": 8500,
+        "basis": "Compliance and procurement workflow framing, veteran-services and legal-aid use-case research, pilot design."
+      },
+      {
+        "component": "Documentation, benchmark & evidence packaging",
+        "low_hours": 70,
+        "low_rate_usd": 70,
+        "low_cost_usd": 4900,
+        "high_hours": 100,
+        "high_rate_usd": 97,
+        "high_cost_usd": 9700,
+        "basis": "README, architecture diagram, benchmark method, Merkle tests, demo script, release packaging, and provenance notes."
+      }
+    ],
+    "total": {
+      "low_hours": 480,
+      "high_hours": 740,
+      "low_usd": 42450,
+      "high_usd": 71300
+    }
+  },
+  "value_drivers": [
+    {
+      "driver": "Context-engineering specialization (ContextCon)",
+      "status": "qualitative",
+      "why_it_may_matter": "Enterprise AI is shifting from prompt generation toward structured context control, grounding, and auditability.",
+      "current_evidence": "Three-agent pipeline, Meko context layer, PostgreSQL/YugabyteDB audit store, Merkle traces, and a measured 71.0% context-token reduction in the synthetic benchmark.",
+      "limitation": "The benchmark is synthetic and the site is a static judge mirror; no enterprise deployment or customer is claimed."
+    },
+    {
+      "driver": "Cognitive accessibility and neuro-adaptive workflow (N.E.W.T.)",
+      "status": "qualitative",
+      "why_it_may_matter": "Combining accessibility with executive-function guardrails could address veteran services, public-sector legal aid, and adaptive education.",
+      "current_evidence": "Accessible static pages, keyboard-friendly controls, reduced-motion handling in the interactive labs, and explicit workflow documentation.",
+      "limitation": "No ADA certification, clinical validation, or government pilot is claimed."
+    },
+    {
+      "driver": "Instructional-design rigor (ADDIE + SAM)",
+      "status": "qualitative",
+      "why_it_may_matter": "Formal learning-science framing can improve institutional credibility for workforce and veteran education programs.",
+      "current_evidence": "Scenario design, a two-minute judge script, a demo video, and documented benchmark method.",
+      "limitation": "No grant award, university adoption, or SBIR/STTR award is claimed."
+    },
+    {
+      "driver": "Single-creator IP ownership",
+      "status": "qualitative",
+      "why_it_may_matter": "A clear ownership chain can simplify early licensing or grant applications.",
+      "current_evidence": "Repository and site identify Donny Gillson / That's Edutainment LLC as author.",
+      "limitation": "This page is not a legal title opinion or an IP assignment audit."
+    }
+  ],
+  "valuation_discounts": [
+    {
+      "discount": "Static frontend / prototype stage",
+      "current_state": "GitHub Pages static export with a read-only snapshot.",
+      "effect": "Institutional buyers may discount relative to a multi-tenant SaaS with live authentication, persistent storage, and SOC 2.",
+      "what_would_change_it": "Deploy a live API backend, authenticated workspaces, persistent PostgreSQL/YugabyteDB storage, and security/compliance documentation."
+    },
+    {
+      "discount": "No verified recurring revenue (ARR)",
+      "current_state": "No paying subscribers, executed government/enterprise pilots, or verified ARR.",
+      "effect": "Valuation relies on cost-to-duplicate and pre-revenue IP comps rather than revenue multiples.",
+      "what_would_change_it": "Documented pilots or LOIs followed by bank-verified recurring revenue."
+    },
+    {
+      "discount": "Separation of simulated tokenomics from core software IP",
+      "current_state": "The public submission labels token material as synthetic/demo and makes no token price claims.",
+      "effect": "Clear separation supports credibility with government, university, and venture evaluators.",
+      "what_would_change_it": "Keep token demonstrations sandboxed and separate from software licensing and customer contracts."
+    },
+    {
+      "discount": "No independent appraisal or cost audit",
+      "current_state": "All ranges are author-supplied planning estimates.",
+      "effect": "Third-party diligence may assign a different range or discount.",
+      "what_would_change_it": "Commission an independent appraiser, CPA, or engineering cost review."
+    }
+  ],
+  "milestone_unlock_table": [
+    {
+      "milestone": "Live backend and authenticated workspaces",
+      "status": "not_implemented",
+      "valuation_effect": "Required for the commercial-ready tier; closes the static-prototype discount.",
+      "evidence_needed": "Deployed API, persistent PostgreSQL/YugabyteDB, user authentication, workspace save/export, audit trail.",
+      "current_evidence": "Static GitHub Pages snapshot; no user accounts or persistent sessions."
+    },
+    {
+      "milestone": "3–5 documented pilot users or letters of intent (LOIs)",
+      "status": "not_started",
+      "valuation_effect": "Planning assumption: a 3x–5x re-rate for a pre-seed vertical AI prototype. This is a heuristic, not a measured multiple.",
+      "evidence_needed": "Signed non-binding LOIs from veteran advocacy groups, legal aid clinics, or educational programs.",
+      "current_evidence": "None published."
+    },
+    {
+      "milestone": "Security and compliance readiness",
+      "status": "not_started",
+      "valuation_effect": "Institutional procurement gate; supports enterprise and public-sector diligence.",
+      "evidence_needed": "SOC 2 readiness assessment, security policy, incident response plan, data processing terms.",
+      "current_evidence": "No SOC 2 report or audit."
+    },
+    {
+      "milestone": "Verified recurring revenue",
+      "status": "none",
+      "valuation_effect": "Revenue multiples (planning range 5x–10x ARR) apply only after verified ARR exists.",
+      "evidence_needed": "Audited or bank-verified subscription revenue.",
+      "current_evidence": "No ARR claim."
+    },
+    {
+      "milestone": "Separate software IP from token mockups",
+      "status": "partially_addressed",
+      "valuation_effect": "Supports credibility with government agencies, universities, and venture evaluators.",
+      "evidence_needed": "Public pages label token material as synthetic/demo and avoid price or yield claims.",
+      "current_evidence": "The submission pages label synthetic data and do not publish token prices."
+    },
+    {
+      "milestone": "Independent appraisal or cost audit",
+      "status": "not_done",
+      "valuation_effect": "Converts planning ranges into third-party estimates.",
+      "evidence_needed": "Independent appraiser, CPA, or engineering cost review.",
+      "current_evidence": "None."
+    }
+  ]
+}

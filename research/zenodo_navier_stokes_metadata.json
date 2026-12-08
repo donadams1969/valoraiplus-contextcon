@@ -1,0 +1,65 @@
+{
+  "metadata": {
+    "title": "Residual-Based Conditional Regularity, Spectral Continuation, and a Finite-Horizon Reduction of Global Smoothness for Three-Dimensional Periodic Navier-Stokes Equations",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-06",
+    "creators": [
+      {
+        "name": "Gillson, Donny E.",
+        "affiliation": "Independent Researcher, San Francisco, California, USA",
+        "orcid": "0009-0007-0768-5486"
+      }
+    ],
+    "contributors": [
+      {
+        "name": "N.E.W.T. (Neuro-Adaptive Executive Workflow Tool)",
+        "type": "Other",
+        "affiliation": "Human-Operated Assistive Drafting & Cognitive-Accessibility Workflow"
+      }
+    ],
+    "description": "This work establishes a rigorous, self-contained a posteriori certification framework and fixed-data finite-horizon reduction for the unforced incompressible three-dimensional Navier-Stokes equations on the unit periodic torus with positive kinematic viscosity and smooth, divergence-free initial data. Directed specifically toward the periodic existence alternative in Fefferman's official formulation of the Millennium Prize Problem, we prove an exact fixed-data equivalence between classical smooth existence on a prescribed closed time interval and the existence of uniformly bounded homogeneous first-order Sobolev approximations whose distributional equation residual vanishes in the time-integrated negative Sobolev norm. We derive the exact kinetic-energy dissipation balance and high-frequency residual structure for finite-dimensional Fourier-Galerkin trajectories, showing that the projected defect is supported strictly within the intermediate frequency shell between the truncation cutoff and twice that cutoff. Using an elementary three-dimensional frequency-lattice counting argument—without importing unverified Euclidean Sobolev constants—we obtain explicit, conservative rational constants for a viscosity-dependent differential inequality governing the squared homogeneous first-order Sobolev error. Retaining the exact periodic spectral gap yields a cubic scalar comparison equation, constant invariant barrier criteria, and directly verifiable piecewise-affine slab certification conditions. By combining these enclosures with a scale-invariant small-data capture criterion based on the product of kinetic-energy and enstrophy norms, we convert finite-horizon verification into global smooth continuation: for any fixed smooth initial datum, certifying a residual enclosure up to an explicit target time determined solely by initial kinetic energy and viscosity is both necessary and sufficient for global smoothness. We demonstrate the framework on an exact nonzero-residual stationary Beltrami flow using exact rational arithmetic against its independently known decaying analytical solution, derive deterministic two-sided enclosure bounds for physical diagnostics including vorticity and the Q-criterion, and formulate the precise computational and formal proof obligations required for outward-rounded interval verification and proof-assistant formalization. These results establish a conditional fixed-data reduction of the periodic Millennium Prize question, and do not assert an unconditional proof for arbitrary smooth initial data or a finite-time breakdown theorem.\n\nAbout N.E.W.T. and AI Research Assistance:\nN.E.W.T. (Neuro-Adaptive Executive Workflow Tool) is a human-operated assistive drafting, mathematical structuring, and cognitive-accessibility workflow developed and directed by Dr. Donald Ernest Gillson, Ed.D. (ORCID: 0009-0007-0768-5486). Within this workflow, AI language models (including OpenAI ChatGPT and Google Gemini) operate strictly as assistive drafting, structural editing, and consistency-checking instruments under continuous human direction. All mathematical derivations, analytical claims, scope limitations, and final manuscript texts are directed, verified, and approved solely by the named human author.\n\nCo-authored by N.E.W.T.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "language": "eng",
+    "keywords": [
+      "Navier-Stokes equations",
+      "conditional regularity",
+      "a posteriori estimates",
+      "Fourier-Galerkin approximation",
+      "validated numerics",
+      "periodic torus",
+      "enstrophy dissipation",
+      "Beltrami flow",
+      "Millennium Prize Problem",
+      "MSC 35Q30",
+      "MSC 76D05",
+      "MSC 65M70",
+      "MSC 65G20"
+    ],
+    "subjects": [
+      {
+        "term": "35Q30 - Navier-Stokes equations",
+        "identifier": "https://zbmath.org/classification/?q=35Q30",
+        "scheme": "url"
+      },
+      {
+        "term": "76D05 - Navier-Stokes equations for incompressible viscous fluids",
+        "identifier": "https://zbmath.org/classification/?q=76D05",
+        "scheme": "url"
+      },
+      {
+        "term": "65M70 - Spectral, collocation and related methods for initial value and initial-boundary value problems involving PDEs",
+        "identifier": "https://zbmath.org/classification/?q=65M70",
+        "scheme": "url"
+      },
+      {
+        "term": "65G20 - Algorithms with automatic result verification",
+        "identifier": "https://zbmath.org/classification/?q=65G20",
+        "scheme": "url"
+      }
+    ],
+    "notes": "Conditional reduction of the periodic Navier-Stokes existence alternative only. No unconditional proof for arbitrary smooth initial data, finite-time blow-up theorem, Lean kernel validation, or general-purpose 3D validated integrator output is claimed in this version.",
+    "version": "1.0.0"
+  }
+}
