@@ -251,6 +251,10 @@ export interface VerificationResult {
   signature: {
     valid: boolean;
     publicKey: string;
+    /** Independent signer trust; absent in historical verification exports. */
+    trusted?: boolean;
+    fingerprint?: string | null;
+    trustStatus?: "trusted" | "unconfigured" | "mismatch" | "invalid-signature";
     detail: string;
   };
   leafCount: number;

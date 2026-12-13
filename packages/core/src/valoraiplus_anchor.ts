@@ -197,12 +197,35 @@ export function verifyManifestSignature(manifest: MerkleManifest): boolean {
       format: "der",
       type: "spki",
     });
+    if (publicKey.asymmetricKeyType !== "ed25519") return false;
     return edVerify(
       null,
       Buffer.from(canonicalJson(unsignedManifest(manifest)), "utf8"),
       publicKey,
       Buffer.from(manifest.signature, "base64"),
     );
+  } catch {
+    return false;
+  }
+}
+
+/** SHA-256 of the canonical DER SubjectPublicKeyInfo of an Ed25519 key. */
+export function publicKeyFingerprint(publicKeyBase64Value: string): string {
+  const key = createPublicKey({
+    key: Buffer.from(publicKeyBase64Value, "base64"),
+    format: "der",
+    type: "spki",
+  });
+  if (key.asymmetricKeyType !== "ed25519") throw new Error("Expected Ed25519 public key");
+  return sha256Hex(key.export({ format: "der", type: "spki" }));
+}
+
+/** Independent key pin, never inferred from the manifest under verification. */
+export function verifyTrustedManifest(manifest: MerkleManifest, trustedFingerprint: string): boolean {
+  try {
+    if (!/^[a-f0-9]{64}$/i.test(trustedFingerprint)) return false;
+    return publicKeyFingerprint(manifest.publicKey) === trustedFingerprint.toLowerCase() &&
+      verifyManifestSignature(manifest);
   } catch {
     return false;
   }
@@ -262,6 +285,8 @@ export interface VerifyOptions {
   tamper?: boolean;
   tamperLeafIdx?: number;
   mode?: "live" | "mock" | "snapshot";
+  /** Explicit verifier-owned pin; if omitted, use the mode-specific server environment. */
+  trustedFingerprint?: string;
 }
 
 /**
@@ -348,9 +373,23 @@ export async function verifyTraceIntegrity(
   }
 
   const signatureValid = verifyManifestSignature(manifest);
+  const mode = options.mode ?? "live";
+  const configuredPin = options.trustedFingerprint ?? (
+    mode === "snapshot" ? process.env.VALOR_SNAPSHOT_TRUSTED_KEY_SHA256 :
+    mode === "mock" ? process.env.VALOR_MOCK_TRUSTED_KEY_SHA256 :
+    process.env.VALOR_TRUSTED_KEY_SHA256
+  );
+  const trustedSigner = verifyTrustedManifest(manifest, configuredPin ?? "");
+  let signerFingerprint: string | null = null;
+  try { signerFingerprint = publicKeyFingerprint(manifest.publicKey); } catch { /* invalid key */ }
+  const trustStatus = !configuredPin || !/^[a-f0-9]{64}$/i.test(configuredPin)
+    ? "unconfigured" : signerFingerprint !== configuredPin.toLowerCase()
+      ? "mismatch" : signatureValid ? "trusted" : "invalid-signature";
   const verified =
+    manifest.decisionId === decisionId &&
     rootMatches &&
     signatureValid &&
+    trustedSigner &&
     (mekoStatus === "verified" || (mekoStatus === "unavailable" && options.mode === "snapshot"));
 
   return {
@@ -374,9 +413,16 @@ export async function verifyTraceIntegrity(
     signature: {
       valid: signatureValid,
       publicKey: manifest.publicKey,
-      detail: signatureValid
-        ? "Ed25519 signature verifies against the embedded public key."
-        : "Ed25519 signature does not verify.",
+      trusted: trustedSigner,
+      fingerprint: signerFingerprint,
+      trustStatus,
+      detail: trustedSigner
+        ? "Ed25519 signature and independent key pin verified."
+        : trustStatus === "unconfigured"
+          ? "Independent signer pin missing or malformed; verification fails closed."
+          : trustStatus === "mismatch"
+            ? "Signer key does not match the independent trust pin."
+            : "Ed25519 signature does not verify.",
     },
     leafCount: leaves.length,
     tamperedLeaf,

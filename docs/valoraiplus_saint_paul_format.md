@@ -108,9 +108,7 @@ ownership in Meko.
 - Signature: Ed25519 over `canonicalJson(manifest without signature, including publicKey)`.
 - The public key is embedded in the manifest so a verifier does not need a key server.
 
-The signature covers the public key itself. This prevents an attacker from swapping
-in a new key and re-signing the same root. It does **not** provide identity or
-revocation; key distribution is out of scope for this demo.
+The signature covers the public key itself, but an attacker can replace the entire manifest and sign with a different key. The core verifier now requires an independently approved SHA-256 fingerprint of the Ed25519 SPKI public key. See [the trust model](valoraiplus_trust_model.md). Key identity, freshness and revocation still require external controls.
 
 ## Verification algorithm
 
@@ -123,7 +121,8 @@ revocation; key distribution is out of scope for this demo.
    `mekoConversationId` for older manifests) from Meko.
 5. Recompute the combined Meko digest and compare it with `manifest.mekoTraceHash`.
 6. Verify the Ed25519 signature.
-7. `verified = rootMatches && signatureValid && (mekoVerified || snapshotMode)`.
+7. Require the independently approved signer fingerprint and matching decision ID. Missing or malformed pins fail closed.
+8. `verified` requires root match, signature validity, signer trust, decision-ID match, and Meko readback (or explicitly offline snapshot mode with Meko unavailable).
 
 If `options.tamper` is true, the verifier mutates one leaf **in memory** (the gate
 leaf by default), recomputes the root, and builds an inclusion proof for the
