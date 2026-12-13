@@ -6,12 +6,17 @@ import {
   ValorPipeline,
   createMekoClient,
   verifyTraceIntegrity,
+  publicKeyFingerprint,
+  publicKeyBase64,
+  signingKeyFromSeed,
   type DecisionRecord,
   type IntegritySources,
   type MekoClient,
   type ScenarioFile,
 } from "@valoraiplus/core";
 
+const TEST_SEED = "integration-test-signing-seed-000000000000";
+const trustedFingerprint = publicKeyFingerprint(publicKeyBase64(signingKeyFromSeed(TEST_SEED)));
 const TEST_DB = process.env.TEST_DATABASE_URL || "postgresql://valor:valor@localhost:5432/valoraiplus_test";
 const file = JSON.parse(readFileSync(SCENARIOS_PATH, "utf8")) as ScenarioFile;
 
@@ -32,7 +37,7 @@ describe("ValorAiAgent++ integration", () => {
 
     meko = createMekoClient({ baseUrl: "mock://test", apiKey: "", mock: true });
     pipeline = new ValorPipeline(db, meko, {
-      signingSeed: "integration-test-signing-seed-000000000000",
+      signingSeed: TEST_SEED,
       model: "deterministic-test",
       intakeDatapackName: "valoraiplus_test_intake_dp",
       complianceDatapackName: "valoraiplus_test_compliance_dp",
@@ -107,11 +112,12 @@ describe("ValorAiAgent++ integration", () => {
       getConversationDatapack: (id) => db.getDecisionDatapack(id),
     };
     for (const decision of decisions) {
-      const result = await verifyTraceIntegrity(decision.id, sources, { mode: "mock" });
+      const result = await verifyTraceIntegrity(decision.id, sources, { mode: "mock", trustedFingerprint });
       expect(result.verified, decision.id).toBe(true);
       expect(result.root.matches, decision.id).toBe(true);
       expect(result.meko.status, decision.id).toBe("verified");
       expect(result.signature.valid, decision.id).toBe(true);
+      expect(result.signature.trusted, decision.id).toBe(true);
     }
     expect(decisions).toHaveLength(12);
   });
@@ -123,13 +129,13 @@ describe("ValorAiAgent++ integration", () => {
       getMekoConversation: (conversationId, datapackId) => meko.getConversation(datapackId, conversationId),
       getConversationDatapack: (id) => db.getDecisionDatapack(id),
     };
-    const result = await verifyTraceIntegrity("dec_VAP-001", sources, { tamper: true, mode: "mock" });
+    const result = await verifyTraceIntegrity("dec_VAP-001", sources, { tamper: true, mode: "mock", trustedFingerprint });
     expect(result.verified).toBe(false);
     expect(result.tamper).toBe(true);
     expect(result.root.matches).toBe(false);
     expect(result.tamperedLeaf?.proofValidAgainstStoredRoot).toBe(false);
 
-    const clean = await verifyTraceIntegrity("dec_VAP-001", sources, { mode: "mock" });
+    const clean = await verifyTraceIntegrity("dec_VAP-001", sources, { mode: "mock", trustedFingerprint });
     expect(clean.verified).toBe(true);
   });
 });
