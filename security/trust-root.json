@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "1.0",
+  "algorithm": "SHA-256",
+  "keyEncoding": "Ed25519 DER SubjectPublicKeyInfo (SPKI)",
+  "status": "UNENROLLED",
+  "approvedFingerprints": [],
+  "purpose": "Public enrollment record template; no key is authorized by this file. Runtime trusts independently provisioned mode-specific configuration only."
+}
