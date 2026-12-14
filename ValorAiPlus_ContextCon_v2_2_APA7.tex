@@ -1,0 +1,687 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Tinos}
+\setmonofont{Liberation Mono}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\setmathfont{STIX Math}
+\providecommand{\square}{\mdlgwhtsquare}
+\usepackage{setspace,ragged2e,booktabs,longtable,array,calc,etoolbox,enumitem,fancyhdr,titlesec,needspace,indentfirst,hyperref,xurl}
+\hypersetup{hidelinks,pdfauthor={Donny Gillson, Ed.D.},pdftitle={Show Your Work, Then Prove It: Unified Architecture for Verifiable Autonomous Intelligence (v2.2)}}
+\urlstyle{same}
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{3em}
+\doublespacing
+\RaggedRight
+\setlength{\parindent}{0.5in}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{VERIFIABLE AUTONOMOUS INTELLIGENCE}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\titleformat{\section}[block]{\normalfont\bfseries\centering}{}{0pt}{}
+\titleformat{\subsection}[block]{\normalfont\bfseries}{}{0pt}{}
+\titleformat{\subsubsection}[block]{\normalfont\bfseries\itshape}{}{0pt}{}
+\titlespacing{\section}{0pt}{12pt}{0pt}
+\titlespacing{\subsection}{0pt}{12pt}{0pt}
+\titlespacing{\subsubsection}{0pt}{12pt}{0pt}
+\setlist{nosep,leftmargin=0.5in,topsep=0pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\LTpre}{8pt}\setlength{\LTpost}{8pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.22}
+\usepackage[labelfont=bf,textfont=it,labelsep=newline,justification=raggedright,singlelinecheck=false]{caption}
+\captionsetup[table]{skip=6pt}
+\setcounter{secnumdepth}{0}
+\widowpenalty=10000\clubpenalty=10000
+\newcommand{\refentry}[1]{\par\hangindent=0.5in\hangafter=1\noindent #1\par}
+\newcommand{\pathcode}[1]{\nolinkurl{#1}}
+\begin{document}
+\begin{center}
+\vspace*{0.55in}
+\textbf{Show Your Work, Then Prove It: A Unified Neuro-Symbolic, Fluid-Dynamic, and Cryptographically Sealed Architecture for Verifiable Autonomous Intelligence}\par
+\vspace{12pt}
+Donny Gillson, Ed.D.\par
+That's Edutainment, LLC · SGAU · VALOR AI+® · ValorAiPlus//e\par
+Saint Paul Genesis Node · Vallejo, California, United States\par
+December 2026\par
+Research Manuscript v2.2\par
+Preliminary research — independent validation pending\par
+\end{center}
+\section*{Author Note}
+Donny Gillson, Ed.D., is the principal author and investigator and retains full responsibility for the research, mathematical formulations, experimental evidence and final approval. N.E.W.T. (Neural-Engineered Workflow \& Theorem-verification Co-Pilot; Autonomous Accessibility-Oriented Prosthetic Architecture) is acknowledged as an assistive computational research contributor, not a formal author. The author has a commercial interest through That's Edutainment, LLC. No NSF award or endorsement is asserted.\par
+\noindent Repository: \url{https://github.com/donadams1969/valoraiplus-contextcon}\par
+\noindent Snapshot: \url{https://donadams1969.github.io/valoraiplus-contextcon/}\par
+\noindent Source revision audited: \nolinkurl{ded29232957220279f1d042bfea3dd05e95bb51e}\par
+\clearpage
+\subsection{Prelude: From Digital Ledgers to Accessibility-Oriented Autonomy}\label{prelude-from-digital-ledgers-to-accessibility-oriented-autonomy}
+
+\emph{When an AI agent approves a software invoice, an unverified decision can cost money. When an autonomous assistive system modulates physical assistance, an unverified decision can compromise safety, dignity, independence, and human trust.}
+
+\subsubsection{P.1. The Scientific Foundation of Verifiable Autonomy}\label{p.1.-the-scientific-foundation-of-verifiable-autonomy}
+
+Across financial authorization, regulatory governance and assistive cyber-physical systems, a foundational question arises: How can intelligent systems exercise bounded autonomy while remaining efficient, constrained, recoverable and independently verifiable under human authority?
+
+The VALOR AI+® Millennium Research Core investigates this challenge through ValorAiPlus//e, a unified computational research architecture integrating six coupled layers: ValorIntellitreeFlow (Navier--Stokes-inspired context telemetry); ValorAiCoder++ (policy compilation); Millennium Solver (constraint consistency and spectral graph scoring); ValorAiEngine++ (checkpointed execution); ValorAiAgent++ (three-agent governance and cryptographic sealing); and ValorAiChip++ (proposed hardware root of trust and software emulator). VALORCHAIN and VALORCHAIN-G provide the broader provenance research setting. The Saint Paul Genesis Node identifies the research integration node. All layers share one testable engineering principle: \textbf{Show your work. Then prove it.}
+
+\subsubsection{P.2. Research Contribution and AI-Assistance Disclosure}\label{p.2.-research-contribution-and-ai-assistance-disclosure}
+
+N.E.W.T. (Neural-Engineered Workflow \& Theorem-verification Co-Pilot; Autonomous Accessibility-Oriented Prosthetic Architecture) supports accessible scientific authoring, mathematical formalization, documentation, research organization, and methodological critique. Donny Gillson, Ed.D., retains full responsibility for the research methodology, mathematical formulations, experimental evidence, scientific conclusions, and final manuscript approval. N.E.W.T. is acknowledged as an assistive computational research contributor, not a formal author.
+
+\subsubsection{P.3. Bridging Digital Governance and Accessibility-Oriented Assistive Systems}\label{p.3.-bridging-digital-governance-and-accessibility-oriented-assistive-systems}
+
+In digital governance, an autonomous pipeline retrieves evidence, evaluates policy rules, verifies formal invariants, and seals an authenticated decision manifest. In prospective accessibility-oriented assistive systems, an intelligent controller may evaluate environmental sensor observations, user intent, and biomechanical operating envelopes before authorizing bounded physical assistance. Five principles motivate both domains: deterministic safety gates under explicit constraints; authenticated decision evidence; checkpointed resilience and graceful recovery; context-efficient intelligence; and human sovereignty and accessibility.
+
+Physical assistive systems require local, independently validated safety controls, fresh sensor observations, human override, and domain-appropriate fallback states. A controller must not automatically replay stale actuator commands simply because a historical checkpoint verifies. Remote retrieval or cryptographic sealing must not be a prerequisite for meeting a safety-critical deadline. Procurement experiments do not establish physical safety, real-time control stability, or clinical effectiveness.
+
+\subsubsection{P.4. Unified Research Hypothesis}\label{p.4.-unified-research-hypothesis}
+
+A computational architecture integrating targeted contextual retrieval, deterministic constraint verification, authenticated evidence, transactionally consistent recovery, and human-centered supervisory control may provide a transferable foundation for independently verifiable autonomous systems. The manuscript evaluates a narrow digital governance case using archived observations and a separate synthetic harness. Physical mobility, embodied intelligence, and clinical use remain separate future research programs.
+
+\subsubsection{P.5. Research Mission}\label{p.5.-research-mission}
+
+The objective is to investigate systems that demonstrate the evidence, constraints, decisions, integrity, recovery and human authority governing each consequential state transition. The goal is human agency, transparency, accessibility and accountability.
+
+\clearpage
+
+\section*{Abstract}\label{abstract}
+\noindent
+
+Autonomous multi-agent artificial intelligence in regulated environments faces context inflation, unverified reasoning, and mutable execution records. ValorAiPlus//e integrates six research layers, including a three-agent governance pipeline, fluid-inspired telemetry, policy compilation, constraint verification, checkpointed orchestration, and a prospective hardware trust boundary. A source audit of the public ContextCon implementation distinguishes its seven-leaf, odd-promotion SHA-256 Merkle format and Ed25519 signatures from a proposed version-addressed lineage protocol. Reanalysis of the repository's December 6, 2026 benchmark contains 240 recorded executions: 120 per arm across 12 synthetic scenarios. Mean context consumption decreased from 4,150 to 1,202.5 tokens per task (71.024\%), eliminating 353,700 tokens across the optimized arm. Both arms matched all 120 expected verdicts. Mean context assembly latency increased from 7.334 to 717.892 ms; the empirical 95th percentiles were 9.376 and 928.145 ms. Twelve exported verification records report matching roots and valid signatures; all twelve simulated mutations were rejected, while live Meko verification was unavailable in snapshot mode. Four conditional theorems formalize evidence integrity, context sufficiency, supervisory invariance, and idempotent recovery. A separate local reference harness tests proposed protocol mechanics, not production deployment. These results support a bounded digital-governance research program without establishing generalized policy correctness, physical safety, or hardware readiness. The recorded data were recalculated, not independently regenerated using live services.
+
+\emph{Keywords:} trustworthy artificial intelligence, multi-agent governance, context engineering, fluid-inspired telemetry, neuro-symbolic verification, Merkle trees, Ed25519, hardware root of trust, distributed recovery, accessibility-oriented autonomy
+
+\clearpage
+
+\subsection{1. Diagnostic Audit and Research Motivation}\label{diagnostic-audit-and-research-motivation}
+
+Autonomous agents that repeatedly load complete policy corpora incur unnecessary context expenditure and may omit important rules despite large prompts. Retrieval-augmented generation provides a relevant foundation for targeted information access (Lewis et al., 2020), but retrieval alone does not prove completeness, policy correctness, or integrity. Mutable logs also offer limited assurance of evidence authenticity. A failed workflow can duplicate effects or introduce discontinuities in recorded execution if recovery is not transactionally coordinated.
+
+This revision reconciles the earlier manuscript and standalone research harness with the actual public ContextCon repository at the pinned source revision identified on the title page (Gillson, 2026). The source inspection covers the anchor, solver, flow and compiler modules, orchestration, CI configuration, benchmark records, and static verification export. The primary implementation and standalone experimental companion are different protocols and must not be conflated. Three classes of evidence are used throughout: source-inspected behavior, recalculated archived observations, and proposed research extensions. Source inspection is not a live rerun, a formal verification of the entire codebase, or an independent clinical or hardware assessment.
+
+\Needspace{1.8in}
+\begin{singlespace}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\caption{Diagnostic audit and corrective actions}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Audit dimension
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+v2.2 resolution
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Mathematical integrity & Native typeset equations, explicit encodings, and qualified proof assumptions. \\
+Cross-layer formalism & Typed operator composition and clearly identified trust boundaries. \\
+Theorems and bounds & Four conditional results, complexity analysis, and counterexamples to overbroad interpretations. \\
+Readiness & Component-by-component distinction among applicant-reported prototype, local harness, and research target. \\
+Reproducibility & Isolated generator, source modules, public test artifacts, and verification instructions. Archived benchmark recalculated; live rerun remains open. \\
+\end{longtable}
+\end{singlespace}
+
+\subsection{2. Unified Six-Layer Architecture}\label{unified-six-layer-architecture}
+
+Let \(\mathcal X_i\) be the request and operational snapshot, \(\mathcal K_i\) the semantic context and memory state, and \(\mathcal P\) the versioned policy corpus. The proposed conceptual composition is
+
+\[\begin{aligned}
+\mathcal Y_i &= \mathcal G(\mathcal X_i,\mathcal K_i,\mathcal P),\\
+\mathcal G &= \Phi_{\mathrm{Chip}}\circ\Phi_{\mathrm{Anchor}}\circ\Phi_{\mathrm{Engine}}\\
+&\quad\circ\Phi_{\mathrm{Solver}}\circ\Phi_{\mathrm{Coder}}\circ\Phi_{\mathrm{Flow}}.
+\end{aligned}\]
+
+Each operator receives an augmented state envelope carrying the preceding artifacts, configuration, request identity, and policy version. The composition describes dependencies rather than a literal one-pass schedule: the runtime invokes compilation and constraint evaluation, handles checkpointing and persistence, and requests signing; a proposed hardware trust boundary would mediate sensitive operations across layers. A real implementation therefore requires explicit interface contracts and orchestration semantics rather than simply multiplying six independent operators.
+
+\Needspace{1.8in}
+\begin{singlespace}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Six-layer architecture and evidence status}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Layer
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Component and formal role
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidence and readiness
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+L1 & ValorIntellitreeFlow: context flux, pressure, and pruning telemetry & Source-inspected token and duplicate telemetry; separate local fixture; continuum PDE research proposed. \\
+L2 & ValorAiCoder++: policy IR and query-plan synthesis & Source-inspected curated validators and catalog fallback; generic natural-language formalization proposed. \\
+L3 & Millennium Solver: constraints and spectral-risk model & Source-inspected nine constraints and similarity-graph power iteration; formal SAT/SMT research proposed. \\
+L4 & ValorAiEngine++: three-stage execution and checkpoints & Source-inspected persisted VAP-012 checkpoint and resume; distributed fault tolerance remains unvalidated. \\
+L5 & ValorAiAgent++: trace, memory, and lineage commitments & Source-inspected v1.0 odd-promotion format; twelve archived snapshot checks; stronger lineage protocol proposed. \\
+L6 & ValorAiChip++: isolated keys, counters, and attestation & Local software key object only; physical hardware, trusted counters, and performance not established. \\
+\end{longtable}
+\end{singlespace}
+
+\subsubsection{2.1. Dual-store substrate and execution interfaces}\label{dual-store-substrate-and-execution-interfaces}
+
+Meko is the shared context layer in the repository implementation for intake and compliance datapacks, targeted policy chunks, historical memory, and agent-owned conversations. PostgreSQL/YugabyteDB is the transactional substrate for vendor records, request state, decision records, checkpoints, seven canonical leaves, and signed manifests. The architecture separates mutable semantic records from the evidence used to verify a historical decision. A content hash detects a mismatch but does not guarantee historical availability; versioned immutable retrieval or archival storage is therefore necessary.
+
+Agent 1 (Intake) normalizes the request, reads the vendor and precedent snapshot, and persists a checkpoint. Agent 2 (Compliance and Risk) retrieves targeted policies and evaluates deterministic gates, cross-checking the policy representation and constraints. Agent 3 (Decision and Audit) produces APPROVE, REJECT, or ESCALATE, records a rationale and memory pointers, then constructs and authenticates the trace. The pinned implementation uses intake, compliance and coder datapacks. Its agents own separate conversations; the source and documentation show a combined conversation digest, typed policy catalog and nine named constraint checks. The standalone research harness uses a simplified rule and is not a drop-in replacement for the deployed pipeline.
+
+\subsection{3. Mathematical Foundations Across the Six Coupled Layers}\label{mathematical-foundations-across-the-six-coupled-layers}
+
+\subsubsection{3.1. ValorIntellitreeFlow: Navier--Stokes-Inspired Context Dynamics}\label{valorintellitreeflow-navierstokes-inspired-context-dynamics}
+
+A prospective continuum analogy models context advection, smoothing, and forcing through the nondimensional incompressible equation
+
+\[\begin{aligned}
+\partial_t\mathbf u+(\mathbf u\cdot\nabla)\mathbf u
+&=-\rho_c^{-1}\nabla p+\nu\Delta\mathbf u+\mathbf f_{\mathrm{sem}},\\
+\nabla\cdot\mathbf u&=0.
+\end{aligned}\]
+
+Here \(\mathbf u\) is a hypothetical field, \(p\) a pressure-like potential, \(\rho_c\) a positive density parameter, \(\nu\geq0\) a diffusion coefficient, and \(\mathbf f_{\mathrm{sem}}\) a forcing function dependent on the request and policies. A genuine PDE model would need a defined spatial domain \(\Omega\), regularity, units or nondimensionalization, initial and boundary conditions, and a mapping from the policy graph into the continuum domain. A directed dependency graph is not automatically a differentiable manifold; nor does token pruning conserve mass without explicit source and sink accounting. No Navier--Stokes solution, convergence result, or global regularity claim is asserted here.
+
+The source-inspected ContextCon module is a discrete instrument rather than a numerical solution of the preceding PDE. Let $I$ and $O$ denote input and output token counts for an agent turn, $\ell$ the positive assembly duration in seconds, $C=8192$ the design context budget, $a$ the number of retrieved items, and $d$ the number pruned. The implemented definitions, before rounding, are
+\[v_{\rm ctx}=\frac{I+O}{\max(\ell,0.001)},\qquad p_{\rm ctx}=\min\left(1,\frac{I+O}{C}\right),\]
+\[\mu_{\rm ctx}=\begin{cases}\max(0,a-d)/a,&a>0,\\1,&a=0.\end{cases}\]
+The viscosity label denotes the retained unique share of retrieved items, not a physical viscosity or a latency-based coefficient. Pruning removes repeated IDs or repeated lowercased whitespace-normalized text; saved tokens are counted with the tokenizer. A versioned duplicate must not be discarded solely because an identifier or normalized text matches if its semantic role differs. A coverage-preserving deduplication invariant is therefore a proposed research requirement, not a theorem established by this code. The archived benchmark records approximately 310.17 pruned tokens per task, which is distinct from the overall context savings of 2,947.5 tokens per task. The standalone companion retains its earlier latency-derived fixture proxy only for regression testing; those fixture values are not the measurements from the original flow module.
+
+Phase I may investigate graph-based diffusion and discrete constrained context selection, with mandatory policy coverage as a hard condition and token cost as an objective. Any connection to a continuum PDE requires a separate convergence study.
+
+\subsubsection{3.2. ValorAiCoder++ and Millennium Solver: Policy Compilation and Constraint Satisfaction}\label{valoraicoder-and-millennium-solver-policy-compilation-and-constraint-satisfaction}
+
+Let \(\mathcal P=\{r_1,\ldots,r_M\}\) and let the compiler construct a reviewable policy intermediate representation
+
+\[\Pi_{\mathcal P}=\Phi_{\mathrm{Coder}}(\mathcal P),\] \[H_\Pi=H(\operatorname{JCS}(\Pi_{\mathcal P})).\]
+
+The production-oriented ContextCon compiler maps recognized rule IDs to curated validator templates, extracts numerical thresholds, merges missing catalog rules into the retrieved set, and records a policy hash and query plan. This is constrained compilation, not unrestricted natural-language-to-formal-logic translation. Catalog fallback is a significant design feature: the benchmark's equal verdicts do not prove that semantic retrieval alone contains every applicable rule. Unrecognized mandatory rules should trigger escalation rather than fall through to an advisory validator. The proposed general compiler must preserve rule precedence, exceptions, aggregation windows, missing-data semantics and source citations. The separate local reference compiler accepts structured rules and does not implement the actual query planner.
+
+For request features \(\mathbf z_i\), retrieved evidence \(\mathcal C_i\), and candidate decision \(u_i\), an approval must satisfy all applicable mandatory predicates. A prospective spectral-risk model may impose an additional bound:
+
+\[\begin{aligned}
+&u_i\in\{\mathrm{APPROVE},\mathrm{REJECT},\mathrm{ESCALATE}\},\\
+&u_i=\mathrm{APPROVE}\ \Longrightarrow\\
+&\quad g_j(\mathbf z_i,\mathcal C_i,u_i)\leq 0\quad\text{for all active }j,\\
+&\quad\text{and }\rho(W_i)\leq\tau_{\mathrm{risk}}.
+\end{aligned}\]
+
+Here \(\rho(W_i)=\max_k|\lambda_k(W_i)|\). The bound \(\rho(W_i)\leq1\) follows, for example, if \(W_i\) is nonnegative and row-substochastic, since its maximum absolute row sum is at most one. Merely labeling a matrix normalized does not establish that property. A scalar ratio of cumulative spend to twice an approval threshold is a risk proxy, not a computed spectral radius. The local harness uses this scalar proxy. In contrast, the inspected Millennium Solver constructs a symmetric weighted adjacency matrix over the request and at most eight retrieved memories; the weights are cosine similarities between token sets, with edges retained at similarity at least 0.08. It runs 60 iterations of power iteration to estimate the dominant adjacency eigenvalue. The reported risk index is a separate heuristic combining average similarity, request-node connectivity and a contradiction ratio, clamped to $[0,1]$; it is not simply the spectral radius, a calibrated probability, or a formal approval bound. The implementation checks nine named policy constraints and compares a derived verdict with the gate's verdict. Because the modules share facts and policy assumptions, agreement is a consistency check, not independent ground truth. Neither implementation is a general SAT/SMT solver or a proof of statutory compliance. Contradictory, missing, or ambiguous mandatory information must preclude automatic approval. Rejection and escalation follow explicit decision-priority semantics rather than the approval inequality alone.
+
+\subsubsection{3.3. ValorAiEngine++: Checkpointed Transactional Execution}\label{valoraiengine-checkpointed-transactional-execution}
+
+Let \(s\in\{1,2,3\}\) identify Intake, Compliance, and Decision/Audit. A proposed durable checkpoint includes workflow identity, request sequence, stage, frozen input and policy versions, completed output, and an authenticated digest:
+
+\[\mathcal K_{i,s}=(\mathrm{wf},i,s,\mathrm{state}_{i,s},H(\mathrm{state}_{i,s})).\]
+
+For a timeout at stage \(s^*\), the runtime retrieves the last authorized checkpoint, validates its input binding, and resumes at \(s^*\); preceding completed stages are marked SKIPPED\_ON\_RESUME. A digest by itself does not authenticate a mutable checkpoint. The design requires an authenticated expected commitment, transactionally enforced unique stage keys, and fencing or compare-and-swap for concurrent workers. Distributed transaction processing and crash consensus provide background (Ongaro \& Ousterhout, 2014), but the proposed implementation must be evaluated separately.
+
+External effects require transactional coupling or a transactional outbox with an idempotent receiving system. A local ACID transaction cannot alone guarantee exactly-once effects at an external API. The inspected ContextCon agents persist the intake checkpoint, deliberately interrupt VAP-012 after retrieval, preserve a failed record, and resume using the previous root and workflow ID; the original intake turn is reused. The source does not by itself establish atomic exactly-once effects across Meko and SQL or Byzantine tolerance. The separate reference harness pauses after intake and retains the snapshot in process memory. It rejects an input change under the same request identifier and returns an existing committed result on repeated calls; it has no durable database or external effect implementation.
+
+\subsubsection{3.4. ValorAiAgent++: Domain-Separated Merkle Commitment, Memory Binding, and Lineage}\label{valoraiagent-domain-separated-merkle-commitment-memory-binding-and-lineage}
+
+Let the ordered trace \(T_i=(L_{i,0},\ldots,L_{i,6})\) consist of seven records with schema-specific identifiers.
+
+\Needspace{1.8in}
+\begin{singlespace}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Implemented ContextCon decision trace (schema 1.0)}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Leaf
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Canonical identifier
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidence payload
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & \nolinkurl{agent1_turn} & Intake input/output, plan, tool calls, and context. \\
+1 & \nolinkurl{retrieved_memory_ids} & Retrieved intake memory identifiers. \\
+2 & \nolinkurl{retrieved_rule_ids} & Retrieved compliance rule identifiers. \\
+3 & \nolinkurl{postgres_row_ids} & Vendor, request and prior decision row IDs. \\
+4 & \nolinkurl{agent2_turn} & Compliance turn and gate findings. \\
+5 & \nolinkurl{gate_verdict} & Verdict, authority, precedent, solver summary and policy hash. \\
+6 & \nolinkurl{agent3_turn} & Decision rationale and memory writes. \\
+\end{longtable}
+\end{singlespace}
+
+With SHA-256 denoted $H$ (National Institute of Standards and Technology [NIST], 2015), let $C_{\rm impl}$ denote the repository's sorted-key JSON serializer. Its implemented commitments are
+\[\begin{aligned}h_{i,k}&=H(\mathtt{0x00}\Vert C_{\rm impl}(L_{i,k})),\\h_{u,v}&=H(\mathtt{0x01}\Vert h_u\Vert h_v).\end{aligned}\]
+The seven-leaf tree promotes the unpaired node unchanged: it never duplicates the final leaf. Writing $N(a,b)=H(\mathtt{0x01}\Vert a\Vert b)$ and omitting the workflow subscript, its root is
+\[\begin{aligned}
+a&=N(h_0,h_1),\quad b=N(h_2,h_3),\quad c=N(h_4,h_5),\\R&=N\big(N(a,b),N(c,h_6)\big).
+\end{aligned}\]
+There are seven leaf hashes and six internal hashes. Leaves 0--5 use three sibling hashes; leaf 6 uses two sibling hashes and a promotion step. The maximum raw sibling payload is 96 bytes, excluding directions and metadata. For nonempty trees the promotion rule agrees with the recursive split shape of RFC 9162 (Laurie et al., 2021); the implementation's empty root $H(\mathtt{0x00})$ differs from RFC 9162's hash of the empty string. It must not be described as complete RFC 9162 compliance. The serializer recursively sorts keys and drops undefined object fields, but is not certified RFC 8785 JCS. The proposed interoperable protocol specifies JCS (Rundgren et al., 2020), validates its input domain, and binds the serializer and tree convention. The standalone companion uses duplicate-last padding and a different leaf schema; its root is not interchangeable with the actual ContextCon root.
+
+The implemented Meko commitment uses selected stable turn fields (conversation and message IDs, agent identity, input, output, rationale, plan, tool-call summaries) to hash each of three conversations. It then hashes the canonical object containing the ordered list of conversation digests. Its manifest includes the root, schema and leaf order, combined Meko digest, embedded public key, signature, and optional previousRoot and resumedFrom. Ed25519 signs the unsigned manifest including the public key. A verifier using only the embedded key checks internal signature consistency but cannot detect replacement of the whole manifest with a new attacker-controlled key. The production trust model must anchor the key externally, enforce schema/index/order and expected lineage, and bind exact retrieved memory and policy content. Snapshot mode authenticates recorded SQL leaves against the embedded-key signature but cannot re-fetch live Meko. This is an explicitly weaker verification mode.
+
+\textbf{Proposed extension (not schema 1.0).} The remaining formulas and manifest field requirements define the strengthened research protocol, using $\operatorname{JCS}$ and version-addressed evidence. Both padding conventions must have distinct protocol identifiers. No historical root should be rewritten or interpreted under the other convention.
+
+The proposed version-addressed semantic memory digest is
+
+\[D_i=H(\mathtt{0x02}\Vert\operatorname{JCS}(B_i)),\] \[B_i=(C_1,C_2,C_3,V_i,P_i),\]
+
+where \(C_1,C_2,C_3\) are agent conversation transcripts, \(V_i\) contains exact version identifiers and content hashes, and \(P_i\) identifies the policy-corpus version. The production verifier must retrieve the corresponding immutable bytes and recompute the content hashes, not merely trust the claimed version IDs. The harness uses a synthetic memory envelope without a Meko connection.
+
+For a fixed workflow identifier \(w\) and protocol version \(v\), define the genesis commitment
+
+\[Q_0=H(\mathtt{0x04}\Vert\operatorname{JCS}(\{\mathrm{workflow}:w,\mathrm{protocol}:v\})).\]
+
+For each successive signed entry \(i\geq1\), define
+
+\[\begin{aligned}
+Q_i=H(&\mathtt{0x03}\Vert Q_{i-1}\Vert R_i\Vert D_i\\
+&\Vert\operatorname{Enc}_{64}(i)\Vert\operatorname{EncWF}(w)).
+\end{aligned}\]
+
+The sequence encoding is an unsigned 64-bit big-endian integer. The workflow encoding is a four-byte unsigned big-endian length followed by UTF-8 bytes. Hashes in this construction are raw 32-byte values; hexadecimal strings are a transport representation only. Sequence numbers in the local JSON harness are restricted to positive safe integers. The workflow head comprises the workflow ID, last accepted sequence, predecessor Merkle root, and predecessor lineage commitment. The genesis predecessor Merkle root is null; \(Q_0\) is not null. The head must be obtained from an independently authenticated source rather than accepted solely from the evidence under review.
+
+The complete manifest is a canonical JSON object with the following explicit fields. The local companion uses a restricted plain-JSON serializer labeled JCS-JSON-subset; full RFC 8785 conformance is a research acceptance requirement, not a current certification.
+
+\Needspace{1.8in}
+\begin{singlespace}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\caption{Signed manifest fields}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Field group
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Required commitments
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Protocol & Schema, protocol version, serializer, tree convention, leaf count, ordered leaf identifiers. \\
+Identity & Workflow identifier, sequence, trusted signing-key identifier. \\
+Evidence & Merkle root, memory digest, input or artifact commitment. \\
+Lineage & Previous Merkle root, previous lineage hash, current lineage hash. \\
+Operational metadata & Timestamp, conversation identifiers, turn statuses. \\
+\end{longtable}
+\end{singlespace}
+
+The signature uses pure Ed25519 over the exact canonical manifest bytes (Josefsson \& Liusvaara, 2017):
+
+\[\sigma_i=\operatorname{Ed25519.Sign}_{sk}(\operatorname{JCS}(\mathcal M_i)).\]
+
+Signing a separately hashed digest would constitute a different protocol and must not be silently substituted. A key identifier selects an independently trusted public key; an embedded public key alone is not a trust anchor. Verification first validates schema, identity, sequence increment, predecessor values, and key selection. It then recomputes the commitments and checks
+
+\[\begin{aligned}
+R'_i&=R_i,\qquad D'_i=D_i,\qquad Q'_i=Q_i,\\
+\operatorname{Ed25519.Verify}_{pk}&(\operatorname{JCS}(\mathcal M_i),\sigma_i)=\mathrm{true}.
+\end{aligned}\]
+
+The verifier must also check any independently supplied artifact bytes, memory contents and semantic consistency relations that its security claim covers. The companion verifies the trace, synthetic memory envelope, and signed lineage against a caller-supplied head and trusted key; it does not independently fetch original external evidence. A changed trace can invalidate its evidence binding while the unchanged signed manifest remains a valid signature. This is the expected cryptographic behavior, not a contradiction.
+
+\subsubsection{3.5. ValorAiChip++: Proposed Hardware Root of Trust}\label{valoraichip-proposed-hardware-root-of-trust}
+
+Software-only signing exposes trust to host compromise. ValorAiChip++ specifies a future hardware-isolated signing boundary with non-exportable keys, attestation of the measured execution and policy configuration, durable monotonic sequence enforcement, and controlled signing authorization. The proposed accelerator target is less than 1 ms for a defined leaf-commitment and Merkle-verification workload. This is not a measured hardware result. Input-dependent serialization and variable-size hashing are not constant-time in total input length. Side-channel resistance, secure boot, key provisioning, rotation, revocation, rollback protection, concurrency, and power-loss behavior require separate design and verification.
+
+The supplied script stored PEM keys in process memory and used an in-memory counter. The revised harness uses a private software key object and signs canonical bytes; its sequence resides in an in-memory workflow head. Neither mechanism is a hardware enclave, a non-exportable physical root of trust, nor a nonvolatile monotonic counter. A valid signature from an authorized but compromised signer is not proof of truthful execution. Hardware attestation can narrow the trust assumptions but cannot establish the truth of external inputs.
+
+\subsubsection{3.6. Constrained Autonomous State Transitions}\label{constrained-autonomous-state-transitions}
+
+Unify digital authorization and prospective assistive control with the discrete-time model
+
+\[x_{t+1}=F_\theta(x_t,u_t,w_t),\] \[\mathcal S=\{x:g_j(x)\leq0,\ j=1,\ldots,m\}.\]
+
+The state \(x_t\), candidate action \(u_t\), and disturbance \(w_t\) have application-specific domains. Let \(V_t(x_t,u_t)\) denote the supervisory predicate assessing mandatory constraints, evidence freshness, uncertainty bounds, and human authority. The authorization rule is
+
+\[u_t^{\mathrm{auth}}=\begin{cases}u_t,& V_t(x_t,u_t)=\mathrm{true},\\u_t^{\mathrm{safe}},&\text{otherwise}.\end{cases}\]
+
+The fallback must itself preserve the admissible set under the modeled disturbances. For physical systems, this cannot be assumed merely because an action is labeled safe; robust invariant sets, verified deadlines, state estimation error and human factors require independent analysis. A sampled-state result does not necessarily constrain intersample trajectories.
+
+\Needspace{1.8in}
+\begin{singlespace}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Cross-domain research matrix}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Principle
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Digital governance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Prospective N.E.W.T. application
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Retrieval & Policies and vendor evidence & Sensor and user-state observations \\
+Constraints & Procurement rules & Biomechanical and operational limits \\
+Transition & Digital authorization & Bounded assistive action \\
+Evidence & Seven canonical leaves & Sensor and control events \\
+Integrity & Merkle and Ed25519 & Authenticated operational provenance \\
+Recovery & Transactional checkpoints & Safe fallback and fresh state validation \\
+Authority & Approval and escalation & User control and override \\
+Efficiency & Context-token reduction & Resource-conscious computation \\
+\end{longtable}
+\end{singlespace}
+
+\subsection{4. Conditional Theorems and Proofs}\label{conditional-theorems-and-proofs}
+
+\subsubsection{Theorem 1. Authenticated Decision Evidence and Lineage Integrity}\label{theorem-1.-authenticated-decision-evidence-and-lineage-integrity}
+
+\textbf{Statement.} Assume collision resistance of \(H\), existential unforgeability under chosen-message attack of the signature scheme, a fixed unambiguous canonical encoding, the fixed seven-leaf schema, a trusted verification key, and an independently authenticated expected workflow head. Fix an authentic accepted manifest at the next sequence. Suppose the authorized signer does not issue a conflicting manifest for that same workflow and sequence, or an independently authenticated non-equivocation mechanism selects the unique authorized commitment. Then an efficient adversary cannot substitute different canonical committed evidence or an unauthorized next lineage while satisfying the complete verification predicate, except with negligible probability under the stated cryptographic assumptions.
+
+\textbf{Proof.} If two different canonical evidence sequences yield the same trace root, comparison of their equal roots and unequal underlying leaves identifies a first differing input to a leaf or internal hash with equal output. This yields a hash collision. Different canonical memory envelopes with the same digest likewise imply a collision. With the fixed-length encodings and workflow prefix, a distinct lineage preimage with the same hash also implies a collision. A replacement manifest not authorized by the signer requires forging a valid signature under the trusted key. A legitimately signed conflicting manifest is not a forgery, hence the non-equivocation condition. An earlier manifest is rejected by the exact workflow, predecessor and sequence checks against the independently authenticated head. Thus acceptance of an unauthorized substitution contradicts one of the assumptions. \(\square\)
+
+The claim concerns SHA-256 as a collision-resistant hash function, not a claim to have proved collision resistance of its internal compression function. It does not establish completeness of event recording, initial input truth, trustworthy timestamps, policy correctness, or availability of committed evidence. With a fixed authentic manifest, evidence binding relies primarily on collision resistance; signatures authenticate the commitment.
+
+\subsubsection{Theorem 2. Context Sufficiency and Verdict Equivalence Under Complete Dependency Closure}\label{theorem-2.-context-sufficiency-and-verdict-equivalence-under-complete-dependency-closure}
+
+\textbf{Statement.} Let \(\mathcal P\) be a finite policy corpus and \(G_{\mathcal P}\) its complete directed dependency graph, including rule activation, overrides, exceptions, aggregation, missing-data semantics, and every dependency influencing global risk or verdict priority. Let \(A_i\) contain all potentially applicable rules for the frozen request and snapshot. Assume the full-context evaluator is deterministic and that removing rules outside the dependency closure of \(A_i\) leaves the semantics of every active predicate, evidence input, global aggregate, and final decision priority unchanged. If the reduced-context evaluator receives all those rules and the same required data versions, then its verdict equals the full-context verdict:
+
+\[\begin{aligned}
+\mathcal C_i&\supseteq\operatorname{Cl}_{G_{\mathcal P}}(A_i),\\
+E(\mathcal X_i,\mathcal C_i)&=E(\mathcal X_i,\mathcal P).
+\end{aligned}\]
+
+\textbf{Proof.} Evaluate the active dependency closure under the common frozen input. Every required rule, exception, aggregate, and precedence relationship is preserved. By the semantic preservation assumption, removed rules cannot affect the value of any active predicate or global decision term. The deterministic decision aggregation therefore receives equivalent values and returns the same verdict. For cyclic dependencies the same defined fixed-point semantics and termination assumptions must hold in both evaluators. \(\square\)
+
+Dependency recall by itself is insufficient if omitted evidence changes a global risk score or if rule applicability is decided by the very context being pruned. The theorem does not establish that Meko retrieval or any current policy compiler satisfies its assumptions. A practical research design uses conservative dependency closure and fail-closed escalation for unresolved coverage.
+
+\subsubsection{Theorem 3. Neuro-Symbolic Supervisory Safety Invariance}\label{theorem-3.-neuro-symbolic-supervisory-safety-invariance}
+
+\textbf{Statement.} Let \(\mathcal S\) be admissible and \(\mathcal W\) a specified disturbance set. Suppose the fallback policy is robustly forward-invariant on \(\mathcal S\). Suppose further that \(V_t(x,u)=\mathrm{true}\) only if, for every \(w\in\mathcal W\), \(F_\theta(x,u,w)\in\mathcal S\). If \(x_0\in\mathcal S\) and disturbances remain within \(\mathcal W\), then the authorized discrete-time trajectory satisfies \(x_t\in\mathcal S\) for all \(t\geq0\).
+
+\textbf{Proof.} The initial state is admissible by hypothesis. Assume the state at time \(t\) is admissible. If the candidate action is authorized, the universal disturbance condition gives an admissible successor. Otherwise the invariant fallback gives an admissible successor. Induction completes the argument. \(\square\)
+
+The result is conditional on a valid model, disturbance bounds, observations sufficient for the predicate, correct execution, and a verified fallback. The assumptions are not demonstrated for a physical N.E.W.T. device. The theorem is a discrete-time safety argument rather than clinical validation or a claim that the proposed cryptographic system ensures physical safety.
+
+\subsubsection{Theorem 4. Idempotent Checkpoint Recovery Under Fail-Stop Faults}\label{theorem-4.-idempotent-checkpoint-recovery-under-fail-stop-faults}
+
+\textbf{Statement.} Assume a finite deterministic stage sequence, frozen input and policy versions, atomic durable stage commits with unique idempotency keys, mutually exclusive or fenced workers, authenticated checkpoint recovery, and eventual successful execution after a finite number of fail-stop faults. For external effects assume either atomic coupling to the stage transaction or a receiving system that deduplicates stable effect identifiers. Then the logical committed stage effects occur at most once, and the terminal decision and deterministic semantic projection equal those of an uninterrupted execution.
+
+\textbf{Proof.} Consider the next stage after the latest valid checkpoint. A crash before a commit leaves no committed stage record; a successful transaction records exactly one stage result and its effect identity. Duplicate or competing attempts cannot create a second committed record under the uniqueness and fencing assumptions. An outbox may deliver repeatedly, but the idempotent receiver applies the stable logical effect at most once. With frozen inputs and deterministic computation the next logical result matches uninterrupted execution. Induct over the finite stages. Eventual progress after the last fault ensures termination. \(\square\)
+
+The original claim of identical full trace and Merkle root is too strong: retry diagnostics, skip flags, timestamps, and lineage are intentionally different after resumption. Equality applies to a specified semantic projection, not to recovery-specific audit records or signatures. The local harness tests in-memory request deduplication and pause/resume only; it does not demonstrate the durable or distributed premises.
+
+\subsubsection{4.1. Complexity and research implications}\label{complexity-and-research-implications}
+
+For \(n\) ordered leaf commitments of total canonical byte size \(B\), a binary Merkle root requires \(O(B+n)\) byte-level hash work (excluding serialization); there are \(O(n)\) hash invocations and an inclusion proof contains \(O(\log n)\) siblings. The implemented seven-leaf promotion convention has three proof levels and two or three sibling hashes per leaf; the separate padded harness uses three. Full memory verification also depends on the number and size of committed memory records and the cost of retrieving them. Dependency closure on an explicit graph with \(M\) nodes and \(|E|\) edges is \(O(M+|E|)\) in a conventional traversal; index access and determining applicable rules add separate costs. General SAT/SMT problems have complexity determined by their selected theories and cannot be promised polynomial runtime. The four theorems characterize conditions to investigate, not independently demonstrated properties of the entire six-layer stack.
+
+\subsection{5. Preliminary Experimental Evaluation and Latency-Compression Analysis}\label{preliminary-experimental-evaluation-and-latency-compression-analysis}
+
+\subsubsection{5.1. Applicant-reported benchmark}\label{applicant-reported-benchmark}
+
+The pinned repository contains the full archived dataset (\nolinkurl{output/benchmark.json}) generated December 6, 2026, and its method note. The reanalysis groups all 240 recorded rows by arm, sums exact token counts, checks each recorded correctness flag, pairs observations by repetition and scenario ID, and computes latency summaries directly from the 120 task observations per arm. All 120 matched pairs agree; each arm contains 60 APPROVE, 30 REJECT, and 30 ESCALATE records. The ten repetitions of the same twelve scenarios do not constitute 120 independent scenarios. This is an audit of published observations, not a rerun of Meko or an independent validation of the supplied expected labels. The baseline loads the full policy and ledger; both arms use the same deterministic gate. No LLM inference is performed in this benchmark, and mock-mode observations are excluded according to the method note.
+
+\Needspace{1.8in}
+\begin{singlespace}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{Recalculated ContextCon benchmark (240 archived task records)}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Metric
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Full-context baseline
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+ValorAiAgent++
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Interpretation
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Tokens/task & 4,150 & 1,202.5 & 2,947.5 saved (71.024\%). \\
+Tokens/12 tasks & 49,800 & 14,430 & 35,370 saved. \\
+Tokens/120 tasks & 498,000 & 144,300 & 353,700 saved. \\
+Estimated batch cost & \$0.01245 & \$0.0036075 & 71.024\% at \$0.25/M tokens. \\
+Mean assembly & 7.334 ms & 717.892 ms & 710.558 ms additional overhead. \\
+Median assembly & 7.018 ms & 631.483 ms & Task-level median. \\
+95th percentile & 9.376 ms & 928.145 ms & Nearest-rank empirical p95. \\
+Reference verdicts & 120/120 & 120/120 & 12 scenarios repeated ten times. \\
+Executions & 120 & 120 & 240 total. \\
+\end{longtable}
+\end{singlespace}
+
+The exact reduction is $(498000-144300)/498000=0.7102409639$. Estimated cost is computed using the archived input price of \$0.25 per million tokens; its exact percentage reduction equals the token reduction. Earlier draft totals used rounded means, explaining the change from 353,640 to 353,700. The baseline is intentionally generous and does not establish superiority to optimized retrieval alternatives. The maximum assembly latencies are 14.309 and 995.736 ms. The empirical p95 uses rank $\lceil0.95n\rceil$, not a confidence interval or a run-level standard deviation. These are assembly times, not model inference speeds.
+
+\Needspace{1.8in}
+\begin{singlespace}
+\begin{longtable}{@{}lrrr@{}}
+\caption{Scenario-level context token counts (first recorded repetition)}\\
+\toprule Scenario & Baseline & Targeted & Reduction (\%)\\\midrule\endhead\bottomrule\endlastfoot
+VAP-001 & 3,645 & 1,134 & 68.89 \\
+VAP-002 & 3,643 & 1,338 & 63.27 \\
+VAP-003 & 3,709 & 1,241 & 66.54 \\
+VAP-004 & 3,781 & 1,125 & 70.25 \\
+VAP-005 & 3,993 & 1,108 & 72.25 \\
+VAP-006 & 4,126 & 1,368 & 66.84 \\
+VAP-007 & 4,157 & 1,101 & 73.51 \\
+VAP-008 & 4,380 & 1,292 & 70.50 \\
+VAP-009 & 4,368 & 1,057 & 75.80 \\
+VAP-010 & 4,583 & 1,350 & 70.54 \\
+VAP-011 & 4,664 & 734 & 84.26 \\
+VAP-012 & 4,751 & 1,582 & 66.70 \\
+\end{longtable}
+\end{singlespace}
+
+The scenario-level compression varies substantially; a single aggregate hides this heterogeneity. A stronger Phase I comparison should include a structured-policy baseline, conventional retrieval, dependency-closed retrieval, and the full integrated architecture with ablations. Hold out policy families and request types; report paired effects and scenario-clustered uncertainty, not precision inflated by deterministic repetitions.
+
+\subsubsection{5.2. Prefill break-even and end-to-end latency trade-off}\label{prefill-break-even-and-end-to-end-latency-trade-off}
+
+Under a simplified linear prefill model with effective rate \(r\) in tokens per second, and all other time components equal,
+
+\[\Delta t_{\mathrm{net}}(r)=0.71055816-2947.5/r\quad\text{seconds}.\]
+
+The break-even throughput is approximately 4,148 tokens/s. At 3,000 tokens/s the modeled net savings are approximately 271.94 ms per task. This is a counterfactual calculation, not an observed end-to-end speedup. The reported retrieval p95 of 928.145 ms is more than six times the proposed 150-ms target. Reducing it requires a separate matched-workload experiment; mean and percentile estimates cannot be combined to infer a p95 total latency. End-to-end experiments must measure prefill, generation, caching, batching, network transfer, retrieval and verification.
+
+\subsubsection{5.3. Illustrative commercial scalability model}\label{illustrative-commercial-scalability-model}
+
+At one million monthly workflows and a hypothetical input price of \$2.50 per million tokens, the following is an arithmetic illustration, not a revenue forecast or a validated return on investment.
+
+\Needspace{1.8in}
+\begin{singlespace}
+\begin{longtable}[]{@{}lrrr@{}}
+\caption{Illustrative input-token cost model}\\
+\toprule\noalign{}
+Metric & Full-context & Optimized & Savings \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Monthly tokens & 4.150 B & 1.2025 B & 2.9475 B \\
+Monthly input cost & \$10,375.00 & \$3,006.25 & \$7,368.75 \\
+Annual input cost & \$124,500.00 & \$36,075.00 & \$88,425.00 \\
+\end{longtable}
+\end{singlespace}
+
+The model assumes unchanged workload and compression and excludes retrieval, hosting, database, output-token, caching, verification, integration, and operational expenses. Customer discovery and cost measurement are needed before claiming economic feasibility at scale.
+
+\subsubsection{5.4. Local reproducibility companion: actual execution results}\label{local-reproducibility-companion-actual-execution-results}
+
+A revised generator, \nolinkurl{sync_v2_unified_stack.sh}, creates a fresh isolated reference directory, fails rather than overwriting an existing path, and runs a dependency-free TypeScript test harness using Node.js 22.16.0. The supplied original script was reconstructed with proper shell heredocs and revised to align the software subset with the proposed commitment specification. The reference execution completed four test groups with zero failures; the prior packaged companion was rerun locally with the same result. This is a separate local smoke test, not a reproduction of the 240-execution study.
+
+\Needspace{1.8in}
+\begin{singlespace}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\caption{Local reference test results}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Test group
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Locally observed result
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Canonical ordering and invalid input & Pass; sorted keys, nonfinite number and unpaired surrogate rejection. \\
+RFC 8032 test vector & Pass; published empty-message Ed25519 signature vector. \\
+Unified reference checks & Pass; three decision classes, split aggregation, seven inclusion proofs per normal case, tampered trace and memory rejection, lineage checks, replay and untrusted-key rejection, pause/resume and duplicate request behavior. \\
+Telemetry fixture & Pass; 2,947 pruned tokens, invalid input rejected. \\
+\end{longtable}
+\end{singlespace}
+
+The new source modules and test-generated signed manifests are supplied in a separate reproducibility archive. Generated signing keypairs vary per run; their signatures are independently verifiable with the corresponding exported public key but not necessarily byte-identical across runs. The test vectors are synthetic and not production credentials. No claim of full RFC 8785 conformance or production readiness is made.
+
+\subsubsection{5.5. Snapshot verification and adversarial evidence}
+
+The public export \nolinkurl{apps/web/data/static_verification.json}, generated December 8, 2026 at 03:31:36 UTC, contains twelve decision records and paired normal/tampered verification outcomes. The archive was inspected programmatically. All twelve normal results report a matching root and valid embedded-key signature; all twelve tampered results report root mismatch and a failed proof against the stored root. The signed manifest remains unchanged, so all twelve tamper cases continue to report a valid signature. Meko was unavailable in all twelve snapshot records. These are counts of exported verification results, not new independent cryptographic executions or live dual-store verifications.
+
+\Needspace{1.8in}
+\begin{singlespace}
+\begin{longtable}{@{}p{0.70\linewidth}r@{}}
+\caption{Archived snapshot outcomes, audited at the pinned revision}\\
+\toprule Metric & Count\\\midrule\endhead\bottomrule\endlastfoot
+Normal root and signature checks recorded as valid & 12/12\\
+Simulated tampering rejected, proof failed & 12/12\\
+Signature remained valid in tampered cases & 12/12\\
+Live Meko conversation re-fetch available & 0/12\\
+\end{longtable}
+\end{singlespace}
+
+\subsection{6. Related Research Instruments and Cross-Layer Extensions}
+
+The ContextCon repository contains additional research instruments. These are separate evidence populations and must not be pooled with the procurement benchmark. Their significance is architectural: an authenticated computational record can document finite numerical or policy experiments while leaving substantive mathematical correctness to separate validation.
+
+\subsubsection{6.1. Context-theory accounting identity}
+
+The repository's Theorem D research note compares hypothetical siloed replay, costing $N^2KT_0$ tokens, with shared bounded context costing $T_0$, under explicit stipulated accounting assumptions. The ratio $N^2K=144000$ at $N=12$ and $K=1000$ is an algebraic identity, not an observed acceleration, information-theoretic lower bound, proof of zero drift, or constant-time retrieval. A more realistic research model should account for per-agent query cost, cache misses, context updates, dependency closure and verification overhead. The interactive model is linked from the public ContextCon research page.
+
+\subsubsection{6.2. ValorGraphix and typed ValorFlow instruments}
+
+The repository documents a 160 by 160 staggered-grid two-dimensional flow and passive-dye educational graphics instrument, as well as a typed ValorFlow engine instantiated at 96 by 96 in the web demonstration. Source inspection of \nolinkurl{apps/web/lib/valorflow_engine.ts} and its tests confirms finite array-based fields, discrete kinetic-energy and vorticity diagnostics, observed speed-squared ranges, and full-state SHA-256 digest chaining. The test source contains six cases covering finite diagnostics, a known cell's observed range, walls, circular obstacles, deterministic blocks, and changed digests following a state mutation. These tests were inspected but not rerun here. A finite observed range is not interval-arithmetic enclosure; state hashes authenticate serialized evidence relative to a trusted reference, not the numerical accuracy or stability of the solver. The fluid graphics engine is distinct from context-flow telemetry and is not a free-surface CFD solver or a proof of the three-dimensional Navier--Stokes regularity problem.
+
+\subsubsection{6.3. VALORMATH++ finite-experiment laboratory}
+
+The repository README describes seven client-side modules: a two-dimensional flow experiment, finite Euler-transformed eta approximation, planted 3-SAT enumeration, a two-dimensional compact U(1) lattice toy model, bounded rational-point search, the Hodge diamond of $\mathbb{CP}^{2}$, and a shrinking round $S^3$ Ricci-flow model. The source archive and its test reports are identified in the repository; the present study has not executed or verified those seven experiments. They illustrate how finite experiments can expose proof obligations, not establish general Millennium Prize solutions. The metadata-only Zenodo preparation is not an actual deposit or DOI.
+
+\subsubsection{6.4. VALORCHAIN and VALORCHAIN-G provenance research}
+
+A separate VALORCHAIN-G v4 prototype is documented in \nolinkurl{docs/valorchain_benchmark.md}. Its reported 120 paired synthetic executions reduced UTF-8 byte volume from 269,350 to 158,430 (41.1806\%), with SHA3-256 commitments and classical Ed25519 signing. Its reported mean full-chain verification time is 0.5779 ms. Tokenizer measurements and ML-DSA-65 signing are marked blocked; consensus latency was not measured. These byte-level results were not rerun against the live ContextCon pipeline and cannot be substituted for the 71.024\% token reduction. VALORCHAIN and VALORCHAIN-G remain broader provenance research settings, not claims of deployed consensus, quantum resistance, or certification. Distinct algorithm and encoding identifiers are required when interoperating between research protocols.
+
+\subsection{7. NSF SBIR Phase I Research Objectives and Acceptance Criteria}\label{nsf-sbir-phase-i-research-objectives-and-acceptance-criteria}
+
+The following are proposed feasibility targets, not achievements or a representation of NSF funding. The research should prioritize the digital governance prototype rather than attempting to deliver a physical prosthetic system or custom chip within the same Phase I effort.
+
+\Needspace{1.8in}
+\begin{singlespace}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Phase I objectives and acceptance criteria}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Objective
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Layer(s) and deliverable
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Proposed acceptance criterion
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+RO-01 & ValorAiAgent++; ValorAiChip++ specification: versioned evidence and trust boundary & Detect all injected leaf, memory-version and policy-corpus mutations in a predefined suite; under 10 ms combined verification on specified reference hardware, reporting byte sizes and retrieval separately. \\
+RO-02 & ValorIntellitreeFlow and Meko: indexed retrieval and coverage & At least 70\% mean token reduction; under 150 ms p95 retrieval; over 500 rules; complete closure recall on the defined held-out suite. \\
+RO-03 & Millennium Solver and ValorAiCoder++: formal policy representations & Zero false approvals across 50 or more predefined adversarial cases with independently reviewed expected outcomes. Report false rejections and escalation rates too. \\
+RO-04 & ValorAiEngine++ and YugabyteDB: durable recovery & Zero duplicate committed logical effects and full lineage verification across defined timeout and failover tests. \\
+RO-05 & Full stack: version-pinned reproducibility & Independent reproduction of benchmark scripts, canonical serialization tests, Ed25519 vectors, signed manifests and fault tests. \\
+\end{longtable}
+\end{singlespace}
+
+The methodology should pre-register datasets, comparison arms, dependency closure ground truth, reference hardware, concurrency, failure injection and acceptance thresholds. Hold-out workloads should include conflicting rules, missing evidence, threshold boundaries, split-purchase aggregation, stale memory and revoked keys. Record distributions rather than means alone. Measure costs and runtime independently from correctness, and disclose exclusions. Hardware development, physically isolated signing, and assistive-system safety validation are separate longer-term work packages. No numerical technology readiness level is assigned without independent evidence and a documented assessment framework.
+
+\subsection{8. Ethics, Accessibility, Data Availability, and Conflicts of Interest}\label{ethics-accessibility-data-availability-and-conflicts-of-interest}
+
+\subsubsection{8.1. Research ethics and accessibility}\label{research-ethics-and-accessibility}
+
+ValorAiPlus//e and N.E.W.T. are intended to augment human accountability, accessibility and oversight rather than displace human authority. In accordance with the broad risk-management approach of NIST (2023), cryptographic verification does not substitute for legal review, fairness auditing, informed consent, clinical evaluation, or biomechanical safety validation. A transparent decision can still be erroneous. Consequential approvals require appropriate human escalation, and proposed physical-system controls require independent local safety validation.
+
+\subsubsection{8.2. Data and software availability}\label{data-and-software-availability}
+
+The sole source repository for this manuscript is \url{https://github.com/donadams1969/valoraiplus-contextcon}, with the read-only demonstration at \url{https://donadams1969.github.io/valoraiplus-contextcon/}. Source observations refer to the pinned revision \nolinkurl{ded29232957220279f1d042bfea3dd05e95bb51e}. The core implementation resides under \nolinkurl{packages/core/src/}; benchmark records are in \nolinkurl{output/benchmark.json}. The exported snapshot verification data are distinct from the live pipeline. The documented workflow uses Node.js 22 or later, pnpm 11.25.0, PostgreSQL 16 or a configured YSQL endpoint, and Meko 1.20261126.1 for the reported live build. Use an isolated disposable environment and synthetic data. The repository CI uses PostgreSQL and labelled mock Meko; the workflow configuration was inspected, but its latest run and live database integration were not rerun in this review. The separate standalone companion is a research harness and must not replace the repository implementation. No release tag, DOI, external endorsement, or independent reproduction is asserted.
+
+\subsubsection{8.3. Funding and conflicts of interest}\label{funding-and-conflicts-of-interest}
+
+This work is associated with That's Edutainment, LLC (Vallejo, California), in preparation for a possible NSF SBIR Phase I submission. No NSF award, endorsement, or funding commitment is asserted. Donny Gillson, Ed.D., holds a commercial interest in the technology and retains responsibility for the manuscript. N.E.W.T. is acknowledged for assistive computational research and authoring support.
+
+\subsection{9. Conclusion}\label{conclusion}
+
+ValorAiPlus//e unites fluid-inspired context telemetry (ValorIntellitreeFlow), policy compilation (ValorAiCoder++), constraint verification (Millennium Solver), checkpointed orchestration (ValorAiEngine++), cryptographic trace provenance (ValorAiAgent++), and a prospective hardware root of trust (ValorAiChip++) in a single research architecture. Reanalysis of archived results indicates a 71.024\% context-token reduction and complete reference-verdict agreement on a narrow synthetic workload. Source inspection establishes the actual promotion-tree convention and the distinct proposed lineage design; archived snapshot results do not establish live memory verification. Four conditional mathematical results define the assumptions needed to justify evidence integrity, context sufficiency, robust supervisory invariance and idempotent recovery. A separate local reference harness provides executable checks of a subset of these mechanisms without establishing the full distributed, hardware, fluid-dynamic, or physical safety claims. Phase I research should test the outstanding scientific and engineering questions using version-pinned evidence and independent evaluation.
+
+\textbf{Show your work. Then prove it.}
+
+\clearpage
+
+\subsection{References}\label{references}
+
+\refentry{Gillson, D. (2026). \textit{ValorAiPlus//e ContextCon reference implementation} [Computer software and archived benchmark data, commit \nolinkurl{ded29232957220279f1d042bfea3dd05e95bb51e}]. GitHub. \url{https://github.com/donadams1969/valoraiplus-contextcon}}
+
+\refentry{Josefsson, S., \& Liusvaara, I. (2017). \textit{Edwards-curve digital signature algorithm (EdDSA)} (RFC 8032). RFC Editor. \url{https://doi.org/10.17487/RFC8032}}
+
+\refentry{Laurie, B., Messeri, E., \& Stradling, R. (2021). \textit{Certificate transparency version 2.0} (RFC 9162). RFC Editor. \url{https://doi.org/10.17487/RFC9162}}
+
+\refentry{Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., Riedel, S., \& Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. \textit{Advances in Neural Information Processing Systems, 33}, 9459–9474.}
+
+\refentry{National Institute of Standards and Technology. (2015). \textit{Secure hash standard (SHS)} (FIPS PUB 180-4). \url{https://doi.org/10.6028/NIST.FIPS.180-4}}
+
+\refentry{National Institute of Standards and Technology. (2023). \textit{Artificial intelligence risk management framework (AI RMF 1.0)} (NIST AI 100-1). \url{https://doi.org/10.6028/NIST.AI.100-1}}
+
+\refentry{Ongaro, D., \& Ousterhout, J. (2014). In search of an understandable consensus algorithm. In \textit{2014 USENIX annual technical conference} (pp. 305–319). USENIX Association.}
+
+\refentry{Rundgren, A., Jordan, B., \& Erdtman, S. (2020). \textit{JSON canonicalization scheme (JCS)} (RFC 8785). RFC Editor. \url{https://doi.org/10.17487/RFC8785}}
+
+\clearpage
+
+\subsection{Appendix A: Reference Companion File Manifest}\label{appendix-a-reference-companion-file-manifest}
+
+The companion archive contains the generator and generated reference tree. From the generated directory, run \texttt{npm\ test} with Node.js 22.13 or later. The generator creates a new directory and refuses to overwrite an existing one. Test output and signed artifacts from the local execution are included; re-running creates fresh signing keys. No installation of third-party packages is required.
+
+\Needspace{1.8in}
+\begin{singlespace}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\caption{Reference companion file manifest}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+File under reference directory
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Role
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\nolinkurl{packages/core/valoraiplus_flow.ts} & Telemetry proxy calculation. \\
+\nolinkurl{packages/core/valoraiplus_coder_pp.ts} & Structured policy compilation and hash. \\
+\nolinkurl{packages/core/valoraiplus_millennium_solver.ts} & Deterministic checks and scalar risk proxy. \\
+\nolinkurl{packages/core/valoraiplus_agents.ts} & Intake, compliance and audit functions. \\
+\nolinkurl{packages/core/valoraiplus_engine.ts} & In-memory reference runtime and deduplication. \\
+\nolinkurl{packages/core/valoraiplus_anchor.ts} & Canonical subset, Merkle tree, proofs, memory digest, lineage and verification. \\
+\nolinkurl{packages/core/valoraiplus_chip.ts} & Software-only Ed25519 key object. \\
+\nolinkurl{packages/tests/valoraiplus_v2_unified.test.ts} & Four test groups. \\
+\nolinkurl{artifacts/signed-demo-manifests.json} & Test-generated signed evidence and expected heads. \\
+\nolinkurl{artifacts/test-results.txt} & Local test run output. \\
+\nolinkurl{artifacts/SHA256SUMS.txt} & Checksums of test artifacts. \\
+\end{longtable}
+\end{singlespace}
+
+\textbf{Reproducibility boundary.} The archive is an illustrative standalone implementation, not a confirmed remote release of the canonical repository. Its tests do not measure the recalculated 71.024\% reduction, real retrieval latency, distributed storage, hardware performance, or assistive control. Those results require the independent research program described above.
+\end{document}
